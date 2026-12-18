@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日信息日报</title>
+<meta name="claude:search" content="A daily Chinese-language intelligence digest built from a curated RSS whitelist of 32 high-quality sources across AI, startups, macro and software engineering. Opens with three sentences summarizing the day, then detailed entries grouped by field with a reason each one matters, a skim list, and a note on what was filtered out. Reads like a one-page newspaper with narrow columns, hairline rules and numbered entries. Also called 信息日报, daily brief, news digest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* 布局：单栏窄幅阅读页，细线分节，左侧编号槽。配色为冷调纸面 + 单一靛青强调色。 */
+:root {
+  --paper:      #f7f7f5;
+  --surface:    #ffffff;
+  --ink:        #17191c;
+  --ink-soft:   #5b6168;
+  --ink-faint:  #8d9399;
+  --rule:       #d9dad6;
+  --accent:     #1e5f6e;
+  --accent-soft:#e3eef0;
+  --warn:       #8a5a12;
+
+  --display: "Newsreader", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", Georgia, serif;
+  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:      #131517;
+    --surface:    #1a1d20;
+    --ink:        #e8e9e6;
+    --ink-soft:   #a3a9ad;
+    --ink-faint:  #747b80;
+    --rule:       #2d3135;
+    --accent:     #6fb8c6;
+    --accent-soft:#1d3238;
+    --warn:       #d0a258;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper:      #131517;
+  --surface:    #1a1d20;
+  --ink:        #e8e9e6;
+  --ink-soft:   #a3a9ad;
+  --ink-faint:  #747b80;
+  --rule:       #2d3135;
+  --accent:     #6fb8c6;
+  --accent-soft:#1d3238;
+  --warn:       #d0a258;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 50rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+
+/* ---- 报头 ---- */
+.masthead { border-bottom: 2px solid var(--ink); padding-bottom: .9rem; }
+.masthead h1 {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2rem, 6vw, 2.9rem);
+  letter-spacing: -.01em;
+  margin: 0;
+  text-wrap: balance;
+}
+.dateline {
+  display: flex; flex-wrap: wrap; gap: .5rem 1.25rem;
+  margin-top: .7rem;
+  font-family: var(--mono);
+  font-size: .76rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.dateline b { color: var(--ink-soft); font-weight: 500; }
+
+/* ---- 章节 ---- */
+section { margin-top: 2.75rem; }
+.sec-head {
+  display: flex; align-items: baseline; gap: .75rem;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: .4rem; margin-bottom: 1.4rem;
+}
+.sec-head h2 {
+  font-family: var(--display);
+  font-size: 1.35rem; font-weight: 600; margin: 0;
+  letter-spacing: -.005em;
+}
+.sec-head .count {
+  font-family: var(--mono); font-size: .72rem;
+  color: var(--ink-faint); font-variant-numeric: tabular-nums;
+  margin-left: auto; white-space: nowrap;
+}
+
+/* ---- 三句话 ---- */
+.lede { display: flex; flex-direction: column; gap: 1.1rem; }
+.lede-item { display: grid; grid-template-columns: 2rem 1fr; gap: .25rem 0; }
+.lede-item .n {
+  font-family: var(--display); font-size: 1.5rem; font-weight: 700;
+  color: var(--accent); line-height: 1.1; font-variant-numeric: tabular-nums;
+}
+.lede-item p { margin: 0; font-size: 1.06rem; line-height: 1.6; }
+
+/* ---- 条目 ---- */
+.entries { display: flex; flex-direction: column; gap: 1.6rem; }
+.entry { display: flex; flex-direction: column; gap: .4rem; }
+.entry h3 {
+  margin: 0; font-size: 1.04rem; font-weight: 600; line-height: 1.45;
+  text-wrap: balance;
+}
+.entry h3 a { color: var(--ink); text-decoration: none; background-image: linear-gradient(var(--accent), var(--accent)); background-size: 100% 1px; background-repeat: no-repeat; background-position: 0 100%; padding-bottom: 1px; }
+.entry h3 a:hover { color: var(--accent); }
+.meta {
+  font-family: var(--mono); font-size: .72rem; letter-spacing: .03em;
+  color: var(--ink-faint); font-variant-numeric: tabular-nums;
+  display: flex; flex-wrap: wrap; gap: .3rem .7rem;
+}
+.meta .src { color: var(--ink-soft); }
+.hot { color: var(--warn); }
+.entry p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+.why {
+  margin: .15rem 0 0; padding: .55rem .75rem;
+  background: var(--accent-soft); border-left: 2px solid var(--accent);
+  font-size: .93rem; color: var(--ink);
+}
+.why b { font-weight: 600; color: var(--accent); font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; font-family: var(--mono); display: block; margin-bottom: .1rem; }
+
+/* 领域小标 */
+.field {
+  font-family: var(--mono); font-size: .7rem; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--ink-faint);
+  margin: 2rem 0 .9rem; padding-bottom: .3rem;
+  border-bottom: 1px dashed var(--rule);
+}
+.field:first-of-type { margin-top: 0; }
+
+/* ---- 一眼带过 ---- */
+.skim { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.skim li { padding: .55rem 0; border-bottom: 1px solid var(--rule); display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem; }
+.skim li:last-child { border-bottom: none; }
+.skim a { color: var(--ink); text-decoration: none; font-size: .96rem; }
+.skim a:hover { color: var(--accent); text-decoration: underline; }
+.skim .meta { margin-left: auto; }
+
+/* ---- 跳过 / 信源 ---- */
+.note { background: var(--surface); border: 1px solid var(--rule); padding: 1rem 1.1rem; }
+.note ul { margin: .5rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: .93rem; }
+.note li { margin-bottom: .3rem; }
+.note > p { margin: 0; font-size: .95rem; }
+
+.srcgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: .3rem 1.25rem; }
+.srcgrid div { font-size: .86rem; color: var(--ink-soft); display: flex; gap: .4rem; align-items: baseline; }
+.srcgrid .t1 { color: var(--accent); font-family: var(--mono); font-size: .66rem; }
+.srcgrid .t2 { color: var(--ink-faint); font-family: var(--mono); font-size: .66rem; }
+
+footer { margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-family: var(--mono); font-size: .72rem; color: var(--ink-faint); line-height: 1.8; }
+
+a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (max-width: 420px) {
+  .wrap { padding: 1.75rem 1rem 4rem; }
+  .skim .meta { margin-left: 0; flex-basis: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <h1>每日信息日报</h1>
+  <div class="dateline">
+    <span>2026 年 12 月 18 日 · 周五</span>
+    <span>覆盖窗口 <b>近 48 小时</b></span>
+    <span>扫描 <b>32 源 / 78 条</b></span>
+    <span>入选 <b>21 条</b></span>
+  </div>
+  <p style="margin:.9rem 0 0;font-family:var(--mono);font-size:.74rem"><a href="archive/" style="color:var(--accent)">往期日报 →</a></p>
+</header>
+
+<section>
+  <div class="sec-head"><h2>今日三句话</h2><span class="count">读这一节就够</span></div>
+  <div class="lede">
+    <div class="lede-item">
+      <span class="n">1</span>
+      <p>Block 公司约 <b>95% 的工程师在用 AI，但交付速度几乎没动</b>——这是目前最硬的一组「AI 提效」反证数据，比任何厂商的 benchmark 都值得你花二十分钟读完。</p>
+    </div>
+    <div class="lede-item">
+      <span class="n">2</span>
+      <p>Mistral 5 Nano/Flash 发布当天就被 Vercel AI Gateway 上架（HN 1003 分）。小模型这条线已经从「能力竞赛」转成「成本与分发竞赛」，<b>渠道比模型跑得更快</b>。</p>
+    </div>
+    <div class="lede-item">
+      <span class="n">3</span>
+      <p>同一周里，加拿大 Bill C-22 通过导致 VPN 厂商撤离，Google 搜索结果超过 30 条开始强制登录。<b>开放网络被监管和围墙两头同时挤压</b>，这件事对任何做信息获取的人都是基础设施级别的变化。</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>值得细看</h2><span class="count">12 条 · 建议精读</span></div>
+
+  <div class="field">软件工程 / 交付效率</div>
+  <div class="entries">
+    <div class="entry">
+      <h3><a href="https://newsletter.pragmaticengineer.com/p/building-ai-agents-with-angie-jones">Building AI agents with Angie Jones</a></h3>
+      <div class="meta"><span class="src">Pragmatic Engineer</span><span>12-16</span></div>
+      <p>Agentic AI Foundation 的 Angie Jones 讲述 Block 内部：约 95% 的 AI 采用率，交付速度几乎没有改善；以及工程师该如何自己构建、测试和加固 agent。</p>
+      <div class="why"><b>为什么重要</b>绝大多数「AI 提效」的说法来自厂商或轶事。这是来自一家真实上市公司、有规模的内部观察，而且结论是负面的。如果你在为团队或自己的产品做 AI 投入决策，这组数字是必要的校准锚点。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://newsletter.pragmaticengineer.com/p/the-pulse-why-did-outlook-email-go">The Pulse: Outlook 邮件为何宕机 24 小时？</a></h3>
+      <div class="meta"><span class="src">Pragmatic Engineer</span><span>12-17</span></div>
+      <p>微软史上最大规模故障复盘，外加针对开放权重模型的游说战争、IBM/HashiCorp 的最大故障与安全事件。</p>
+      <div class="why"><b>为什么重要</b>两条独立信号叠在一起：超大规模云的单点脆弱性，以及「反开源模型」正在变成有组织的政策游说。后者如果你依赖开放权重模型做产品，是中期风险。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://opencode.ai/changelog/v2.6.0">Goodbye Electron：opencode 转向 Rune 原生桌面</a></h3>
+      <div class="meta"><span class="src">Hacker News</span><span class="hot">824 分 / 478 评论</span><span>12-17</span></div>
+      <p>opencode v2.6.0 放弃 Electron，改用 Rune 同时产出原生桌面端与 Web 端。</p>
+      <div class="why"><b>为什么重要</b>478 条评论说明这触到了神经。「Electron 还是不是默认答案」正在被重新投票，对任何要做桌面分发的产品都是选型信号。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://blog.cloudflare.com/crawler-waste-freshness/">三分之一的爬虫请求是纯浪费</a></h3>
+      <div class="meta"><span class="src">Cloudflare</span><span>12-16</span></div>
+      <p>约每三个爬虫请求就有一个抓回了它已经有的内容。Cloudflare 量化了浪费规模、成因，以及怎样让爬虫只在内容真的变了时才回来。配套的 <a href="https://blog.cloudflare.com/radar-2026-year-in-review/">Radar 2026 年报</a>指出：bot 已占 HTML 请求的多数。</p>
+      <div class="why"><b>为什么重要</b>如果你在做任何抓取类系统（包括本日报这种），这篇直接给出了 conditional request / freshness 的正确做法。「bot 已是网络流量主体」这个事实也在改变所有内容站点的经济模型。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/">Safari 27.3 的线程化动画</a></h3>
+      <div class="meta"><span class="src">WebKit Blog</span><span>12-17</span></div>
+      <p>WebKit 改变了 CSS Animations、CSS Transitions 与 Web Animations API 的运行方式。</p>
+      <div class="why"><b>为什么重要</b>动画脱离主线程意味着既有的 jank 规避技巧可能过时，也可能带来新的行为差异。做前端的话这属于「必须知道、否则会被 bug 咬到」的那一类。</div>
+    </div>
+  </div>
+
+  <div class="field">安全（本日密度异常高）</div>
+  <div class="entries">
+    <div class="entry">
+      <h3><a href="https://www.terra.security/blog/1leak-1password-autofill-leak">1Password 自动填充泄露姓名、邮箱与部分卡号</a></h3>
+      <div class="meta"><span class="src">Hacker News</span><span class="hot">343 分</span><span>12-17</span></div>
+      <div class="why"><b>为什么重要</b>直接涉及你自己的日常工具。如果在用 1Password 自动填充，值得今天就看一眼影响范围。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://nvd.nist.gov/vuln/detail/cve-2026-127227">Keycloak 认证绕过 / 账户接管漏洞</a></h3>
+      <div class="meta"><span class="src">NVD · CVE-2026-127227</span><span class="hot">287 分</span><span>12-17</span></div>
+      <div class="why"><b>为什么重要</b>Keycloak 是大量自建 SSO 的底座，认证绕过属于最高级别。自建身份体系的话需要立即确认版本。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp">PHP shell 转义在遗留字符集下被绕过，导致命令注入</a></h3>
+      <div class="meta"><span class="src">php-src advisory · CVE-2026-128988</span><span>12-17</span></div>
+      <div class="why"><b>为什么重要</b>`escapeshellarg` 这类「以为安全」的函数在特定 locale 下失效，是典型的隐蔽型漏洞，老项目尤其危险。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://blog.cloudflare.com/oidc-workers-bindings/">Workers 的 OIDC 绑定：Worker 看不到的 token 泄不了</a></h3>
+      <div class="meta"><span class="src">Cloudflare</span><span>12-16</span></div>
+      <div class="why"><b>为什么重要</b>这是上面三条的反面——架构层面消除静态密钥的正确范式。要给 Worker 接 AWS / GCP / Anthropic / OpenAI 的话，这是目前最干净的做法。</div>
+    </div>
+  </div>
+
+  <div class="field">AI / 大模型</div>
+  <div class="entries">
+    <div class="entry">
+      <h3><a href="https://mistral.ai/news/mistral-5/">Mistral 5 Nano 与 Flash</a></h3>
+      <div class="meta"><span class="src">Mistral AI</span><span class="hot">1003 分 / 271 评论</span><span>12-17</span></div>
+      <p>当天即在 <a href="https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway">Vercel AI Gateway 上架</a>。</p>
+      <div class="why"><b>为什么重要</b>小模型层的价格与延迟正在被反复压低，这决定了哪些产品形态在经济上成立。注意「发布到可用」只隔了几小时——分发层的速度已经超过模型层。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://www.anthropic.com/conjectures">Claude Conjectures</a></h3>
+      <div class="meta"><span class="src">Anthropic</span><span class="hot">502 分 / 292 评论</span><span>12-17</span></div>
+      <div class="why"><b>为什么重要</b>500 分加近 300 条评论的讨论量说明它不只是产品公告。值得连评论一起读，那里通常是真实的能力边界所在。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://marginalrevolution.com/marginalrevolution/2026/12/ai-in-science-early-insights.html">AI 在科研中的早期证据</a></h3>
+      <div class="meta"><span class="src">Marginal Revolution</span><span>12-16</span></div>
+      <p>基于约 100 万次 Gemini 科研交互等四个大型数据源，首次给出规模化的数据而非猜想。</p>
+      <div class="why"><b>为什么重要</b>和第 1 条形成对照组：工程交付上 AI 没有提速，科研上有没有？这是少数拿真实使用数据说话的研究。</div>
+    </div>
+  </div>
+
+  <div class="field">创业 / 商业</div>
+  <div class="entries">
+    <div class="entry">
+      <h3><a href="https://stratechery.com/2026/an-interview-with-amazon-ceo-andy-jassy-about-ai-investment-and-agentic-commerce/">对话亚马逊 CEO Andy Jassy：AI 投资与 agentic commerce</a></h3>
+      <div class="meta"><span class="src">Stratechery</span><span>12-17</span></div>
+      <div class="why"><b>为什么重要</b>「agentic commerce」到底指什么，由控制着最大电商基础设施的人亲口定义。如果你的产品可能被 agent 作为中间层，这决定了未来几年的流量入口长什么样。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://stratechery.com/2026/skydive-the-transition-period-claude-widgets/">Skydive、过渡期、Claude Widgets</a></h3>
+      <div class="meta"><span class="src">Stratechery</span><span>12-16</span></div>
+      <p>Ben Thompson 的判断：Skydive 看着惊艳但没那么重要；Claude Widgets 战略上更关键，而且是苹果的难堪。</p>
+      <div class="why"><b>为什么重要</b>「谁拥有手机上的信息呈现层」正在被重新争夺。这篇把它和苹果的迟滞放在一起看。</div>
+    </div>
+  </div>
+
+  <div class="field">宏观 / 投资</div>
+  <div class="entries">
+    <div class="entry">
+      <h3><a href="https://newsletter.doomberg.com/p/collateral-damage">Collateral Damage：卡塔尔急需伊朗战争结束</a></h3>
+      <div class="meta"><span class="src">Doomberg</span><span>12-17</span></div>
+      <div class="why"><b>为什么重要</b>Doomberg 的能源地缘分析一向把 LNG 实物流向讲得很具体。涉及能源或航运敞口的话，这是理解当前风险溢价的主线之一。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://www.noahpinion.blog/p/america-the-adaptable-nation">America, the adaptable nation</a></h3>
+      <div class="meta"><span class="src">Noahpinion</span><span>12-17</span></div>
+      <div class="why"><b>为什么重要</b>一篇明确的反共识论证（为什么仍不该做空美国）。作为仓位的对立面观点来读价值最大。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>一眼带过</h2><span class="count">9 条 · 标题即可</span></div>
+  <ul class="skim">
+    <li><a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake">加拿大 Bill C-22 通过被称为「一代人的错误」，VPN 厂商已开始撤离</a><span class="meta hot">HN 1294 分</span></li>
+    <li><a href="https://www.ownyourphone.org/">Own Your Phone——设备所有权运动</a><span class="meta hot">HN 1754 分</span></li>
+    <li><a href="https://www.seroundtable.com/google-search-login-30-results-42783.html">Google 搜索超过 30 条结果开始强制登录</a><span class="meta hot">HN 380 分</span></li>
+    <li><a href="https://xkcd.com/3338/">xkcd 3338《Internet Friends》</a>与<a href="https://www.standingpad.org/posts/2026/12/reflections-on-xkcd-s-internet-friends/">它引发的长文回应</a><span class="meta hot">HN 1966 分</span></li>
+    <li><a href="https://annas-archive.gl/">Anna's Archive 终结</a><span class="meta">Lobsters</span></li>
+    <li><a href="https://thijs.net/posts/epstein-files-unshredded">用算法还原被碎纸机销毁的 Epstein 文件</a><span class="meta hot">HN 447 分</span></li>
+    <li><a href="https://dynomight.net/feed-readers/">Feed readers have design issues</a><span class="meta">Lobsters</span></li>
+    <li><a href="https://go.dev/doc/go1.28">Go 1.28 RC 发布</a><span class="meta hot">HN 172 分</span></li>
+    <li><a href="https://blog.magnolia-ca.eu/hello/">Magnolia：欧洲运营的免费后量子 CA</a><span class="meta hot">HN 177 分</span></li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head"><h2>今天扔掉了什么</h2><span class="count">用于校准筛选器</span></div>
+  <div class="note">
+    <p>78 条里筛掉 57 条。扔掉的主要是这几类，如果你觉得其中某类不该扔，告诉我，我改筛选规则：</p>
+    <ul>
+      <li><b>版本号与 changelog 噪音</b>：Simon Willison 的 7 条 Datasette 发布说明、Vercel 的 6 条 changelog、Hugging Face 的 5 条模型卡更新。</li>
+      <li><b>个人生活类内容</b>：Simon Willison 的鹈鹕观鸟记录、引语摘抄。</li>
+      <li><b>厂商软文</b>：OpenAI 的客户成功案例（PerfectTed 抹茶品牌）、Vercel 的高管任命。</li>
+      <li><b>链接汇编</b>：Marginal Revolution 的 Wednesday/Thursday assorted links 各一条（里面偶有好东西，但需要你自己点开扫）。</li>
+      <li><b>轻量社区玩具</b>：超声波离线通信、可以倒水的地形图、80 岁老人用 Claude 做的「智慧游乐场」——有趣但不影响决策。</li>
+      <li><b>与你四个领域无关的政治新闻</b>：英国上议院改革、古巴贸易。</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>信源白名单</h2><span class="count">32 源 · 本次 0 抓取失败</span></div>
+  <div class="note">
+    <div class="srcgrid">
+      <div><span class="t1">T1</span>Simon Willison</div>
+      <div><span class="t1">T1</span>Interconnects</div>
+      <div><span class="t1">T1</span>Import AI</div>
+      <div><span class="t1">T1</span>OpenAI Blog</div>
+      <div><span class="t2">T2</span>Google DeepMind</div>
+      <div><span class="t2">T2</span>Hugging Face</div>
+      <div><span class="t2">T2</span>Sebastian Raschka</div>
+      <div><span class="t2">T2</span>Lilian Weng</div>
+      <div><span class="t2">T2</span>One Useful Thing</div>
+      <div><span class="t1">T1</span>Stratechery</div>
+      <div><span class="t1">T1</span>Pieter Levels</div>
+      <div><span class="t1">T1</span>Paul Graham</div>
+      <div><span class="t2">T2</span>a16z (Future)</div>
+      <div><span class="t2">T2</span>Not Boring</div>
+      <div><span class="t2">T2</span>Lenny's Newsletter</div>
+      <div><span class="t1">T1</span>Net Interest</div>
+      <div><span class="t2">T2</span>Doomberg</div>
+      <div><span class="t2">T2</span>Apricitas</div>
+      <div><span class="t2">T2</span>Noahpinion</div>
+      <div><span class="t2">T2</span>The Overshoot</div>
+      <div><span class="t2">T2</span>Marginal Revolution</div>
+      <div><span class="t1">T1</span>Pragmatic Engineer</div>
+      <div><span class="t1">T1</span>Chrome for Developers</div>
+      <div><span class="t2">T2</span>WebKit Blog</div>
+      <div><span class="t2">T2</span>Mozilla Hacks</div>
+      <div><span class="t2">T2</span>V8 Blog</div>
+      <div><span class="t2">T2</span>Vercel Blog</div>
+      <div><span class="t2">T2</span>Josh Comeau</div>
+      <div><span class="t2">T2</span>Cloudflare Blog</div>
+      <div><span class="t1">T1</span>HN 高分帖 ≥150</div>
+      <div><span class="t2">T2</span>HN Show ≥80</div>
+      <div><span class="t2">T2</span>Lobsters 热门</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  管道：RSS 白名单抓取 → 48 小时窗口 → 链接去重 → 按领域与 tier 分组 → 人工/模型筛选 → 中文成稿<br>
+  T1 = 核心必读源，每条都会被看过；T2 = 广泛扫描源，只在显著时入选<br>
+  缺口：X / Twitter 无官方 RSS，暂未纳入管道
+</footer>
+
+</div>
+</body>
+</html>
