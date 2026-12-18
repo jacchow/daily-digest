@@ -225,9 +225,9 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
   <div class="dateline">
     <span>2026 年 12 月 18 日 · 周五</span>
     <span>窗口 <b>48 小时</b></span>
-    <span>扫描 <b>40 源 / 89 条</b></span>
-    <span>入选 <b>19 条</b></span>
-    <span>约 <b>9 分钟</b></span>
+    <span>扫描 <b>40 源 / 88 条</b></span>
+    <span>入选 <b>21 条</b></span>
+    <span>约 <b>10 分钟</b></span>
     <span><a href="archive/">往期 →</a></span>
   </div>
 </header>
@@ -236,11 +236,11 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
   <div class="sec-head"><h2>今日三句话</h2><span class="count">30 秒</span></div>
   <div class="lede">
     <div class="lede-item"><span class="n">1</span>
-      <p>Block 的 3,500 名工程师里 95% 在用 AI，交付速度却纹丝不动——但真正的原因不是「AI 没用」，而是他们只拿它当自动补全。</p></div>
+      <p>Block 的 3,500 名工程师里 95% 在用 AI，交付速度却纹丝不动——真正的原因不是「AI 没用」，而是他们只拿它当自动补全。</p></div>
     <div class="lede-item"><span class="n">2</span>
-      <p>Mistral 5 Nano 用 950 亿参数（激活仅 70 亿）做到前沿级能力，单张 Hopper 就能跑。开放权重模型的成本曲线又被压下去一截。</p></div>
+      <p>Mistral 5 Nano 用 950 亿参数（激活仅 70 亿）做到前沿级能力，单张 Hopper 就能跑，发布当天就被 Vercel 上架。</p></div>
     <div class="lede-item"><span class="n">3</span>
-      <p>加拿大 C-22 法案锁定永久保密的监控令与六个月元数据留存，同时 Google 搜索开始对超过 30 条结果强制登录。开放网络这周被两头挤压。</p></div>
+      <p>Anthropic 拿出最高 1 亿美元，请实验室去验证 Claude 从公开基因组数据里生成的数百个生物学假说——AI 开始为科研出钱而不只是出力。</p></div>
   </div>
 </section>
 
@@ -281,48 +281,55 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
       <p>Mistral 发布了 Mistral 5 系列预览版，内部代号 NemoChonks，与 NVIDIA 及 Nemotron 联盟深度合作开发，采用灵活的开放权重许可。系列包含两个型号。</p>
       <p><b>Mistral 5 Nano</b>：950 亿总参数、70 亿激活参数。官方称其「每美元提供的智能」超过当前任何开放模型，可在单张 Hopper GPU 上运行，也可走 API。它在 agentic 网络防御和漏洞修补测试中表现突出，同时对恶意任务的拒绝率是业界最高。Mistral 把它定位为三年前 Mistral 7B 的继承者。</p>
       <p><b>Mistral 5 Flash</b>：4,220 亿总参数、240 亿激活参数，在 AA Intelligence Index 上取得 40.4 分，对标 DeepSeek、GLM、Qwen 的最新模型但体积明显更小。Mistral 的说法是这让欧美在开放前沿上至少与中国打平，并称它在 90% 的 AI 工作负载上提供了智能、速度、成本与可信度的最佳平衡。</p>
-      <p>这条新闻在 Hacker News 拿到 1,003 分、271 条评论。但更值得注意的是时间差：发布当天，Vercel AI Gateway 就已经上架了这两个模型。</p>
+      <p>这条新闻在 Hacker News 拿到 1,003 分、271 条评论，是当日最高。但更值得注意的是时间差：发布当天，Vercel AI Gateway 就已经上架了这两个模型。</p>
       <p><b>对你的意义：</b>做需要大量调用的产品时，决定推理成本的是激活参数而非总参数，7B 激活是个很有吸引力的数字。另外「发布到可用只隔几小时」说明分发层已经比模型层更快——选型时不必再把「什么时候能用上」当成约束条件。</p>
       <div class="src-line"><span class="s">Mistral AI</span><span class="hot">HN 1003 分 / 271 评论</span><span>2026-12-17</span><a href="https://mistral.ai/news/mistral-5/">原文 →</a></div>
     </article>
 
-    <article class="lead" style="--fc: var(--f-sec)">
-      <div class="tagline">政策 · 开放网络</div>
-      <h3><a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake">加拿大 C-22：永久保密的监控令，和六个月的元数据留存</a></h3>
+    <article class="lead" style="--fc: var(--f-ai)">
+      <div class="tagline">AI · 科研</div>
+      <h3><a href="https://www.anthropic.com/conjectures">Claude Conjectures：1 亿美元，请人类去验证 AI 想出来的生物学假说</a></h3>
       <div class="anchor">
-        <span class="big">6</span>
-        <span class="cap">个月——法案允许政府强制服务商对<b>每一个用户</b>保留元数据，无需任何犯罪嫌疑。</span>
+        <span class="big">$100M</span>
+        <span class="cap">资助总额上限。每个项目 <b>12 万美元现金 + 10 万美元 Claude 额度</b>，而且<b>成果归实验室所有</b>。</span>
       </div>
-      <p class="standfirst">这周 HN 上 1,294 分的讨论，叠加 Google 搜索的强制登录，开放网络在同一周被监管和围墙两头挤压。</p>
-      <p>加拿大众议院通过了 C-22（《合法访问法》），否决了参议院提出的多项关键隐私保障。法案随后退回参议院，预计会很快接受众议院版本。OpenMedia 执行总监 Matt Hatfield 的评价是，这建立了一套能够追踪每个加拿大人日常行踪与通信的监控系统。</p>
-      <p>具体条款里有三点值得注意。其一，公共安全部长可以签发<b>可续期的永久保密令</b>，要求数字服务在系统中内建监控能力；企业不得告知用户，也没有公开登记册。其二，政府可强制服务商对所有用户保留最长六个月的元数据——虽不含通信内容，但元数据记录了你在哪、和谁说话、什么时候说、说了多久。其三，参议院提出的三项关键保障全部被否决：明令禁止削弱加密、要求监控令必须「必要且相称」、以及权力使用情况的年度公开报告。</p>
-      <p>只有一项参议院修正案保留了下来：服务商更容易拒绝那些会损害其服务安全的监控令。OpenMedia 承认这不够严密，但至少能让部分服务商在部分时候保护用户。</p>
-      <p>同一周的另一条：Google 搜索开始<a href="https://www.seroundtable.com/google-search-login-30-results-42783.html">对超过 30 条结果强制要求登录</a>（HN 380 分）。已有 VPN 厂商宣布撤离加拿大。</p>
-      <blockquote>
-        <span class="orig">Every database breach, every abuse, and every Canadian caught up in this system is now on them.</span>
-        今后每一次数据库泄露、每一次滥用、每一个被卷入这套系统的加拿大人，账都算在他们头上。
-        <cite>Matt Hatfield，OpenMedia 执行总监</cite>
-      </blockquote>
-      <p><b>对你的意义：</b>如果你的产品在加拿大有用户或基础设施，保密令意味着你可能无从得知供应商已被要求配合。更广义地说，任何依赖「从开放网络自由获取信息」的系统——包括这份日报本身——都需要开始考虑冗余。</p>
-      <div class="src-line"><span class="s">OpenMedia</span><span class="hot">HN 1294 分 / 361 评论</span><span>2026-12-17</span><a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake">原文 →</a></div>
+      <p class="standfirst">这是 AI 参与科研方式的一次转变：不是帮你写论文，而是自己提出假说，再出钱请人类去做实验证伪。</p>
+      <p>Anthropic 的生物学团队和 Claude agent 团队用了两个月，从公开基因组数据集中生成了数以万计的候选生物学发现，再从中挑出数百条作为开放目录公开发布，配套最高 1 亿美元的资助计划。参与的实验室拿到每项目 12 万美元现金加 10 万美元 Claude 额度，并且拥有自己的研究成果。</p>
+      <p>值得注意的是这个结构里的几个取舍。其一，<b>数据源是公开的</b>——意味着这些假说理论上任何人都能生成，稀缺的不是数据而是大规模筛选的能力。其二，<b>Anthropic 不保留成果所有权</b>，这让它更像科研基础设施投资而不是圈地。其三，这些是「假说」不是「发现」——真伪要靠湿实验验证，而这正是钱要解决的瓶颈。</p>
+      <p>这条在 Hacker News 拿到 502 分、292 条评论，讨论量远超一般产品公告。</p>
+      <p>和它形成有趣呼应的是同期 Marginal Revolution 的一篇：<a href="https://marginalrevolution.com/marginalrevolution/2026/12/ai-in-science-early-insights.html">基于约 100 万次 Gemini 科研交互等四个大型数据源</a>，首次用真实使用数据而非猜想来评估 AI 对科研的影响。</p>
+      <p><b>对你的意义：</b>如果说今天的头条一讲的是「AI 在工程交付上没兑现承诺」，这条就是它的对照面——在搜索空间巨大、验证成本高的领域，AI 的价值可能根本不在执行，而在<b>大规模生成候选项</b>。这个区别值得套用到你自己的问题上：你的瓶颈是执行慢，还是想不出足够多的候选方案？</p>
+      <div class="src-line"><span class="s">Anthropic</span><span class="hot">HN 502 分 / 292 评论</span><span>2026-12-17</span><a href="https://www.anthropic.com/conjectures">原文 →</a></div>
     </article>
 
   </div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>速览</h2><span class="count">8 条 · 各约 1 分钟</span></div>
+  <div class="sec-head"><h2>速览</h2><span class="count">10 条 · 各约 1 分钟</span></div>
   <div class="briefs">
 
     <div class="brief" style="--fc: var(--f-sec)">
+      <h4>本周主线：AI 攻防在两端同时加速</h4>
+      <p><span class="verdict">这条是跨 6 个独立信源拼出来的，单看任何一家都看不到。</span>攻击侧：Google DeepMind 明说「AI 辅助的网络攻击激增」，为此推出<a href="https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/">专用安全模型 Gemini Titanium</a>，而且只通过需额外审查的 Fairwind Beacon 分层向认证伙伴开放——一个模型谨慎到要专设准入层，本身就是信号。Mistral 5 Nano 同样把 agentic 网络防御和漏洞修补列为主要卖点。防守侧：同期落地三个高危漏洞（1Password、Keycloak、PHP，见下），加拿大 C-22 又在立法层面威胁加密。Exponential View 这周的标题干脆就叫《The cyber siren》。</p>
+      <div class="src-line"><span class="s">DeepMind · Mistral · Exponential View · NVD</span><span>12-16 ~ 12-17</span></div>
+    </div>
+
+    <div class="brief" style="--fc: var(--f-sec)">
+      <h4><a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake">加拿大 C-22：永久保密的监控令，六个月元数据留存</a></h4>
+      <p><span class="verdict">在加拿大有用户或基础设施的话，你可能无从得知供应商已被要求配合。</span>众议院通过《合法访问法》，否决了参议院的多项保障。公共安全部长可签发<b>可续期的永久保密令</b>，企业不得告知用户、无公开登记册；政府可强制留存所有用户最长六个月的元数据，无需犯罪嫌疑。被否决的三项保障是：禁止削弱加密、要求监控令「必要且相称」、年度公开报告。已有 VPN 厂商撤离。同一周 Google 搜索开始<a href="https://www.seroundtable.com/google-search-login-30-results-42783.html">对超过 30 条结果强制登录</a>（HN 380 分）。</p>
+      <div class="src-line"><span class="s">OpenMedia</span><span class="hot">HN 1294 分 / 361 评论</span><span>12-17</span></div>
+    </div>
+
+    <div class="brief" style="--fc: var(--f-sec)">
       <h4><a href="https://www.terra.security/blog/1leak-1password-autofill-leak">1Password 自动填充泄露姓名、邮箱与部分卡号</a></h4>
-      <p><span class="verdict">涉及你很可能在用的工具，今天就值得看一眼影响范围。</span>研究者发现自动填充机制会把超出预期范围的字段内容暴露给页面，包括姓名、邮箱和部分信用卡号。</p>
+      <p><span class="verdict">涉及你很可能在用的工具，今天就值得看一眼影响范围。</span>研究者发现自动填充机制会把超出预期范围的字段内容暴露给页面。</p>
       <div class="src-line"><span class="s">Terra Security</span><span class="hot">HN 343 分</span><span>12-17</span></div>
     </div>
 
     <div class="brief" style="--fc: var(--f-sec)">
-      <h4><a href="https://nvd.nist.gov/vuln/detail/cve-2026-127227">Keycloak 认证绕过与账户接管漏洞</a></h4>
-      <p><span class="verdict">自建 SSO 的话需要立即确认版本。</span>Keycloak 是大量企业自建身份体系的底座，认证绕过属于最高严重级别。欧盟 CERT 已发布配套安全公告。</p>
+      <h4><a href="https://nvd.nist.gov/vuln/detail/cve-2026-127227">Keycloak 认证绕过与账户接管</a></h4>
+      <p><span class="verdict">自建 SSO 的话需要立即确认版本。</span>Keycloak 是大量企业自建身份体系的底座，认证绕过属于最高严重级别。欧盟 CERT 已发布配套安全公告。另有 <a href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp">PHP 在遗留字符集下的 shell 转义绕过</a>（CVE-2026-128988），`escapeshellarg` 这类「以为安全」的函数在特定 locale 下失效，老项目尤其危险。</p>
       <div class="src-line"><span class="s">NVD · CVE-2026-127227</span><span class="hot">HN 287 分</span><span>12-17</span></div>
     </div>
 
@@ -344,6 +351,12 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
       <div class="src-line"><span class="s">WebKit Blog</span><span>12-17</span></div>
     </div>
 
+    <div class="brief" style="--fc: var(--f-ai)">
+      <h4><a href="https://thezvi.substack.com/p/dario-amodei-downplays-misalignment">Zvi：Dario Amodei 在淡化失准与生存风险</a></h4>
+      <p><span class="verdict">新接入的源，第一期就给出了主流报道里看不到的一面。</span>Dario 获 TIME 年度人物并接受 60 Minutes 专访，Zvi 认为他借这个聚光灯淡化了失准与生存风险。同期 Anthropic 发布内部风险报告，称其内部 Model 7（领先公开版本数月）若决意建立内部越权部署，很可能会成功，责任扩展官因对齐顾虑而暂缓了完全内部部署。<b>注意 Zvi 立场偏 AI 安全，这里只取他列出的事实。</b></p>
+      <div class="src-line"><span class="s">Zvi · AI #199</span><span>12-17</span></div>
+    </div>
+
     <div class="brief" style="--fc: var(--f-biz)">
       <h4><a href="https://stratechery.com/2026/an-interview-with-amazon-ceo-andy-jassy-about-ai-investment-and-agentic-commerce/">对话 Andy Jassy：AI 投资与 agentic commerce</a></h4>
       <p><span class="verdict">由控制着最大电商基础设施的人亲口定义「agentic commerce」。</span>如果你的产品可能被 agent 当作中间层调用，这决定了未来几年流量入口的形态。Ben Thompson 同一周还有一篇<a href="https://stratechery.com/2026/skydive-the-transition-period-claude-widgets/">关于 Claude Widgets 的分析</a>，判断它战略上比 Skydive 更重要，且是苹果的难堪。</p>
@@ -351,15 +364,9 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
     </div>
 
     <div class="brief" style="--fc: var(--f-ai)">
-      <h4><a href="https://www.anthropic.com/conjectures">Claude Conjectures</a></h4>
-      <p><span class="verdict">502 分加近 300 条评论，评论区通常才是真实的能力边界所在。</span>讨论量说明它不只是一次产品公告，建议连评论一起读。</p>
-      <div class="src-line"><span class="s">Anthropic</span><span class="hot">HN 502 分</span><span>12-17</span></div>
-    </div>
-
-    <div class="brief" style="--fc: var(--f-macro)">
-      <h4><a href="https://marginalrevolution.com/marginalrevolution/2026/12/ai-in-science-early-insights.html">AI 在科研中的早期证据</a></h4>
-      <p><span class="verdict">和今天的头条形成对照组：工程交付上 AI 没提速，科研上呢？</span>基于约 100 万次 Gemini 科研交互等四个大型数据源，是少数拿真实使用数据而非猜想说话的研究。</p>
-      <div class="src-line"><span class="s">Marginal Revolution</span><span>12-16</span></div>
+      <h4><a href="https://latent.space/p/top-5-ai-dev-trends-2026/">2026 年 AI 软件开发的五个趋势</a></h4>
+      <p><span class="verdict">新接入的 Latent Space，本次产出 6 条，是最活跃的新源。</span>swyx 团队的年度盘点，视角偏工程实践而非模型能力，和今天头条一的「委派深度」话题直接相关。</p>
+      <div class="src-line"><span class="s">Latent Space</span><span>12-17</span></div>
     </div>
 
   </div>
@@ -368,13 +375,13 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
 <section>
   <div class="sec-head"><h2>一眼带过</h2><span class="count">8 条 · 标题即可</span></div>
   <ul class="skim">
-    <li><span class="tag" style="--fc: var(--f-sec)">安全</span><a href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp">PHP shell 转义在遗留字符集下被绕过，导致命令注入</a><span class="m">CVE-2026-128988</span></li>
     <li><span class="tag" style="--fc: var(--f-eng)">工程</span><a href="https://blog.cloudflare.com/oidc-workers-bindings/">Workers 的 OIDC 绑定：Worker 看不到的 token 泄不了</a><span class="m">Cloudflare</span></li>
     <li><span class="tag" style="--fc: var(--f-eng)">工程</span><a href="https://go.dev/doc/go1.28">Go 1.28 RC 发布</a><span class="m">HN 172 分</span></li>
     <li><span class="tag" style="--fc: var(--f-sec)">安全</span><a href="https://blog.magnolia-ca.eu/hello/">Magnolia：欧洲运营的免费后量子 CA</a><span class="m">HN 177 分</span></li>
+    <li><span class="tag" style="--fc: var(--f-biz)">产品</span><a href="https://newsletter.kentbeck.com/p/tired-buildbuy-wired-ownrent">Kent Beck：别再问自建还是外购，要问自有还是租用</a><span class="m">付费源 · 仅摘要</span></li>
+    <li><span class="tag" style="--fc: var(--f-biz)">商业</span><a href="https://www.exponentialview.co/p/the-cyber-siren">Exponential View：The cyber siren</a><span class="m">付费源 · 仅摘要</span></li>
     <li><span class="tag" style="--fc: var(--f-macro)">宏观</span><a href="https://newsletter.doomberg.com/p/collateral-damage">Collateral Damage：卡塔尔急需伊朗战争结束</a><span class="m">付费源 · 仅摘要</span></li>
     <li><span class="tag" style="--fc: var(--f-macro)">宏观</span><a href="https://www.noahpinion.blog/p/america-the-adaptable-nation">America, the adaptable nation</a><span class="m">反共识论证</span></li>
-    <li><span class="tag" style="--fc: var(--f-biz)">社会</span><a href="https://www.ownyourphone.org/">Own Your Phone 设备所有权运动</a><span class="m">HN 1754 分</span></li>
     <li><span class="tag" style="--fc: var(--f-biz)">社会</span><a href="https://thijs.net/posts/epstein-files-unshredded">用算法还原被碎纸机销毁的 Epstein 文件</a><span class="m">HN 447 分</span></li>
   </ul>
 </section>
@@ -382,7 +389,7 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
 <section>
   <div class="sec-head"><h2>今天扔掉了什么</h2><span class="count">用于校准筛选器</span></div>
   <div class="note">
-    <p>78 条里筛掉 59 条。扔掉的主要是这几类，如果你觉得其中某类不该扔，告诉我，我改筛选规则：</p>
+    <p>88 条里筛掉 67 条。扔掉的主要是这几类，如果你觉得其中某类不该扔，告诉我，我改筛选规则：</p>
     <ul>
       <li><b>版本号与 changelog 噪音</b>：Datasette 发布说明 7 条、Vercel changelog 6 条、Hugging Face 模型卡更新 5 条。</li>
       <li><b>个人生活内容</b>：观鸟记录、引语摘抄。</li>
@@ -390,6 +397,7 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
       <li><b>链接汇编</b>：Marginal Revolution 的 assorted links 两条（里面偶有好东西，但需要你自己点开扫）。</li>
       <li><b>轻量社区玩具</b>：超声波离线通信、可以倒水的地形图、80 岁老人用 AI 做的「智慧游乐场」——有趣但不影响决策。</li>
       <li><b>与四个领域无关的政治新闻</b>：英国上议院改革、古巴贸易。</li>
+      <li><b>Latent Space 的 AINews 转发条目</b>：它每天转发 AI 圈动态，和本报的 HN、官方博客重复度高，只在带独家细节时采用（今天采用了 Claude Conjectures 那条的 1 亿美元细节）。</li>
     </ul>
   </div>
 </section>
