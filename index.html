@@ -185,9 +185,9 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
   <h1>每日信息日报</h1>
   <div class="dateline">
     <span>2026 年 12 月 18 日 · 周五</span>
-    <span>覆盖窗口 <b>近 48 小时</b></span>
-    <span>扫描 <b>32 源 / 78 条</b></span>
-    <span>入选 <b>21 条</b></span>
+    <span>覆盖窗口 <b>近 30 小时</b></span>
+    <span>扫描 <b>31 源 / 49 条</b></span>
+    <span>入选 <b>26 条</b></span>
   </div>
   <p style="margin:.9rem 0 0;font-family:var(--mono);font-size:.74rem"><a href="archive/" style="color:var(--accent)">往期日报 →</a></p>
 </header>
@@ -197,98 +197,101 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
   <div class="lede">
     <div class="lede-item">
       <span class="n">1</span>
-      <p>Block 公司约 <b>95% 的工程师在用 AI，但交付速度几乎没动</b>——这是目前最硬的一组「AI 提效」反证数据，比任何厂商的 benchmark 都值得你花二十分钟读完。</p>
+      <p>一天之内三个常用底座出安全问题：<b>1Password 自动填充泄露个人信息、Keycloak 认证绕过、PHP shell 转义被绕过导致命令注入</b>。用 1Password 或自建 SSO 的话，今天就该核对版本和设置。</p>
     </div>
     <div class="lede-item">
       <span class="n">2</span>
-      <p>Mistral 5 Nano/Flash 发布当天就被 Vercel AI Gateway 上架（HN 1003 分）。小模型这条线已经从「能力竞赛」转成「成本与分发竞赛」，<b>渠道比模型跑得更快</b>。</p>
+      <p>Mistral 5 Nano/Flash 发布（HN 1048 分），当天就在 Vercel AI Gateway 上架。同一天 Gateway 还上线了经过审计的零数据保留（ZDR）。<b>小模型的竞争点已经变成价格、上架速度和合规</b>，选型时这三项和能力一样重要。</p>
     </div>
     <div class="lede-item">
       <span class="n">3</span>
-      <p>同一周里，加拿大 Bill C-22 通过导致 VPN 厂商撤离，Google 搜索结果超过 30 条开始强制登录。<b>开放网络被监管和围墙两头同时挤压</b>，这件事对任何做信息获取的人都是基础设施级别的变化。</p>
+      <p>加拿大 Bill C-22 通过（HN 1316 分），Google 搜索翻过 30 条结果就要求登录；还有一家公司的计费邮箱被 Google 封号，绑在上面的 OAuth 登录全部进不去。<b>依赖单一平台账号是实打实的经营风险</b>，不是理论问题。</p>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>值得细看</h2><span class="count">12 条 · 建议精读</span></div>
+  <div class="sec-head"><h2>值得细看</h2><span class="count">14 条 · 建议精读</span></div>
 
-  <div class="field">软件工程 / 交付效率</div>
+  <div class="field">安全（今日必看）</div>
   <div class="entries">
     <div class="entry">
-      <h3><a href="https://newsletter.pragmaticengineer.com/p/building-ai-agents-with-angie-jones">Building AI agents with Angie Jones</a></h3>
-      <div class="meta"><span class="src">Pragmatic Engineer</span><span>12-16</span></div>
-      <p>Agentic AI Foundation 的 Angie Jones 讲述 Block 内部：约 95% 的 AI 采用率，交付速度几乎没有改善；以及工程师该如何自己构建、测试和加固 agent。</p>
-      <div class="why"><b>为什么重要</b>绝大多数「AI 提效」的说法来自厂商或轶事。这是来自一家真实上市公司、有规模的内部观察，而且结论是负面的。如果你在为团队或自己的产品做 AI 投入决策，这组数字是必要的校准锚点。</div>
+      <h3><a href="https://www.terra.security/blog/1leak-1password-autofill-leak">1Password 自动填充泄露姓名、邮箱和部分卡号</a></h3>
+      <div class="meta"><span class="src">Terra Security · Hacker News</span><span class="hot">361 分 / 176 评论</span><span>12-17</span></div>
+      <p>安全研究团队披露：1Password 的自动填充可以被恶意页面利用，套出用户的姓名、邮箱和部分银行卡号。</p>
+      <div class="why"><b>为什么重要</b>密码管理器是信任链的根。在用 1Password 浏览器扩展的话，先读影响范围和修复版本，在修复确认前考虑关掉身份/卡片的自动填充，只留密码填充。</div>
     </div>
     <div class="entry">
-      <h3><a href="https://newsletter.pragmaticengineer.com/p/the-pulse-why-did-outlook-email-go">The Pulse: Outlook 邮件为何宕机 24 小时？</a></h3>
-      <div class="meta"><span class="src">Pragmatic Engineer</span><span>12-17</span></div>
-      <p>微软史上最大规模故障复盘，外加针对开放权重模型的游说战争、IBM/HashiCorp 的最大故障与安全事件。</p>
-      <div class="why"><b>为什么重要</b>两条独立信号叠在一起：超大规模云的单点脆弱性，以及「反开源模型」正在变成有组织的政策游说。后者如果你依赖开放权重模型做产品，是中期风险。</div>
+      <h3><a href="https://nvd.nist.gov/vuln/detail/cve-2026-127227">Keycloak 认证绕过 / 账户接管漏洞（CVE-2026-127227）</a></h3>
+      <div class="meta"><span class="src">NVD · CERT-EU</span><span class="hot">293 分 / 77 评论</span><span>12-17</span></div>
+      <p>Keycloak 曝出可导致账户接管的认证绕过，欧盟 CERT 已发布公告。</p>
+      <div class="why"><b>为什么重要</b>Keycloak 是大量自建 SSO 和内部系统的身份底座。认证绕过属于最高级别：只要有一个对外暴露的实例，就要立刻确认版本并打补丁。</div>
     </div>
     <div class="entry">
-      <h3><a href="https://opencode.ai/changelog/v2.6.0">Goodbye Electron：opencode 转向 Rune 原生桌面</a></h3>
-      <div class="meta"><span class="src">Hacker News</span><span class="hot">824 分 / 478 评论</span><span>12-17</span></div>
-      <p>opencode v2.6.0 放弃 Electron，改用 Rune 同时产出原生桌面端与 Web 端。</p>
-      <div class="why"><b>为什么重要</b>478 条评论说明这触到了神经。「Electron 还是不是默认答案」正在被重新投票，对任何要做桌面分发的产品都是选型信号。</div>
-    </div>
-    <div class="entry">
-      <h3><a href="https://blog.cloudflare.com/crawler-waste-freshness/">三分之一的爬虫请求是纯浪费</a></h3>
-      <div class="meta"><span class="src">Cloudflare</span><span>12-16</span></div>
-      <p>约每三个爬虫请求就有一个抓回了它已经有的内容。Cloudflare 量化了浪费规模、成因，以及怎样让爬虫只在内容真的变了时才回来。配套的 <a href="https://blog.cloudflare.com/radar-2026-year-in-review/">Radar 2026 年报</a>指出：bot 已占 HTML 请求的多数。</p>
-      <div class="why"><b>为什么重要</b>如果你在做任何抓取类系统（包括本日报这种），这篇直接给出了 conditional request / freshness 的正确做法。「bot 已是网络流量主体」这个事实也在改变所有内容站点的经济模型。</div>
-    </div>
-    <div class="entry">
-      <h3><a href="https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/">Safari 27.3 的线程化动画</a></h3>
-      <div class="meta"><span class="src">WebKit Blog</span><span>12-17</span></div>
-      <p>WebKit 改变了 CSS Animations、CSS Transitions 与 Web Animations API 的运行方式。</p>
-      <div class="why"><b>为什么重要</b>动画脱离主线程意味着既有的 jank 规避技巧可能过时，也可能带来新的行为差异。做前端的话这属于「必须知道、否则会被 bug 咬到」的那一类。</div>
-    </div>
-  </div>
-
-  <div class="field">安全（本日密度异常高）</div>
-  <div class="entries">
-    <div class="entry">
-      <h3><a href="https://www.terra.security/blog/1leak-1password-autofill-leak">1Password 自动填充泄露姓名、邮箱与部分卡号</a></h3>
-      <div class="meta"><span class="src">Hacker News</span><span class="hot">343 分</span><span>12-17</span></div>
-      <div class="why"><b>为什么重要</b>直接涉及你自己的日常工具。如果在用 1Password 自动填充，值得今天就看一眼影响范围。</div>
-    </div>
-    <div class="entry">
-      <h3><a href="https://nvd.nist.gov/vuln/detail/cve-2026-127227">Keycloak 认证绕过 / 账户接管漏洞</a></h3>
-      <div class="meta"><span class="src">NVD · CVE-2026-127227</span><span class="hot">287 分</span><span>12-17</span></div>
-      <div class="why"><b>为什么重要</b>Keycloak 是大量自建 SSO 的底座，认证绕过属于最高级别。自建身份体系的话需要立即确认版本。</div>
-    </div>
-    <div class="entry">
-      <h3><a href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp">PHP shell 转义在遗留字符集下被绕过，导致命令注入</a></h3>
-      <div class="meta"><span class="src">php-src advisory · CVE-2026-128988</span><span>12-17</span></div>
-      <div class="why"><b>为什么重要</b>`escapeshellarg` 这类「以为安全」的函数在特定 locale 下失效，是典型的隐蔽型漏洞，老项目尤其危险。</div>
-    </div>
-    <div class="entry">
-      <h3><a href="https://blog.cloudflare.com/oidc-workers-bindings/">Workers 的 OIDC 绑定：Worker 看不到的 token 泄不了</a></h3>
-      <div class="meta"><span class="src">Cloudflare</span><span>12-16</span></div>
-      <div class="why"><b>为什么重要</b>这是上面三条的反面——架构层面消除静态密钥的正确范式。要给 Worker 接 AWS / GCP / Anthropic / OpenAI 的话，这是目前最干净的做法。</div>
+      <h3><a href="https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp">PHP shell 转义在遗留字符集下被绕过，导致命令注入（CVE-2026-128988）</a></h3>
+      <div class="meta"><span class="src">php-src advisory</span><span class="hot">228 分 / 92 评论</span><span>12-17</span></div>
+      <p>在某些遗留多字节字符集下，PHP 的 shell 参数转义可以被绕过，攻击者能注入命令。</p>
+      <div class="why"><b>为什么重要</b><code>escapeshellarg</code> 这类大家默认安全的函数，在特定 locale 下失效。老项目和共享主机尤其危险，自查时把「调用 shell 的 PHP 代码」和「运行时字符集配置」放在一起看。</div>
     </div>
   </div>
 
   <div class="field">AI / 大模型</div>
   <div class="entries">
     <div class="entry">
-      <h3><a href="https://mistral.ai/news/mistral-5/">Mistral 5 Nano 与 Flash</a></h3>
-      <div class="meta"><span class="src">Mistral AI</span><span class="hot">1003 分 / 271 评论</span><span>12-17</span></div>
-      <p>当天即在 <a href="https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway">Vercel AI Gateway 上架</a>。</p>
-      <div class="why"><b>为什么重要</b>小模型层的价格与延迟正在被反复压低，这决定了哪些产品形态在经济上成立。注意「发布到可用」只隔了几小时——分发层的速度已经超过模型层。</div>
+      <h3><a href="https://mistral.ai/news/mistral-5/">Mistral 5 Nano 与 Flash 发布</a></h3>
+      <div class="meta"><span class="src">Mistral AI</span><span class="hot">1048 分 / 289 评论</span><span>12-17</span></div>
+      <p>Mistral 推出第五代的两款小模型，当天即在 <a href="https://vercel.com/changelog/mistral-5-flash-and-nano-now-available-on-ai-gateway">Vercel AI Gateway 上架</a>。</p>
+      <div class="why"><b>为什么重要</b>这是今天社区讨论量最高的 AI 帖子。小模型层的价格和延迟又被压低一档，直接决定哪些「高频、低单价」的产品形态算得过账。做 agent 路由或批处理的话，值得拿自己的任务跑一次对比。</div>
     </div>
     <div class="entry">
       <h3><a href="https://www.anthropic.com/conjectures">Claude Conjectures</a></h3>
-      <div class="meta"><span class="src">Anthropic</span><span class="hot">502 分 / 292 评论</span><span>12-17</span></div>
-      <div class="why"><b>为什么重要</b>500 分加近 300 条评论的讨论量说明它不只是产品公告。值得连评论一起读，那里通常是真实的能力边界所在。</div>
+      <div class="meta"><span class="src">Anthropic</span><span class="hot">512 分 / 301 评论</span><span>12-17</span></div>
+      <p>Anthropic 发布的新页面，引发了 300 多条评论的讨论。</p>
+      <div class="why"><b>为什么重要</b>500 多分、300 条评论，说明大家讨论的不只是一则产品公告。建议连 HN 评论一起读，评论里通常能看到模型能力真正的边界。</div>
+    </div>
+  </div>
+
+  <div class="field">软件工程 / 前端</div>
+  <div class="entries">
+    <div class="entry">
+      <h3><a href="https://newsletter.pragmaticengineer.com/p/the-pulse-why-did-outlook-email-go">The Pulse：Outlook 邮件为何宕机 24 小时？</a></h3>
+      <div class="meta"><span class="src">Pragmatic Engineer</span><span>12-17</span></div>
+      <p>复盘微软史上最大规模的故障；另外两条：游说势力围剿开放权重模型，IBM HashiCorp 出现史上最大故障和安全事件。</p>
+      <div class="why"><b>为什么重要</b>里面有两个独立的信号。一是超大规模 SaaS 的单点故障可以持续一整天，你的业务邮件和告警链路需要备份通道。二是「反开源模型」正在变成有组织的政策游说，产品依赖开放权重模型的话，这是中期的监管风险。</div>
     </div>
     <div class="entry">
-      <h3><a href="https://marginalrevolution.com/marginalrevolution/2026/12/ai-in-science-early-insights.html">AI 在科研中的早期证据</a></h3>
-      <div class="meta"><span class="src">Marginal Revolution</span><span>12-16</span></div>
-      <p>基于约 100 万次 Gemini 科研交互等四个大型数据源，首次给出规模化的数据而非猜想。</p>
-      <div class="why"><b>为什么重要</b>和第 1 条形成对照组：工程交付上 AI 没有提速，科研上有没有？这是少数拿真实使用数据说话的研究。</div>
+      <h3><a href="https://opencode.ai/changelog/v2.6.0">Goodbye Electron：opencode v2.6 转向 Rune，原生桌面与 Web 同源</a></h3>
+      <div class="meta"><span class="src">opencode · Hacker News</span><span class="hot">834 分 / 486 评论</span><span>12-17</span></div>
+      <p>开源编程 agent opencode 放弃 Electron，改用 Rune，同时产出原生桌面端和 Web 端。</p>
+      <div class="why"><b>为什么重要</b>486 条评论说明「Electron 还是不是桌面默认选项」正在被重新讨论。要做桌面分发的独立产品，可以读评论里关于包体积、内存和跨平台坑的实测反馈，再决定技术栈。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://webkit.org/blog/18684/threaded-animations-in-safari-27-3/">Safari 27.3 的线程化动画</a></h3>
+      <div class="meta"><span class="src">WebKit Blog</span><span>12-17</span></div>
+      <p>WebKit 改变了 CSS Animations、CSS Transitions 和 Web Animations API 的运行方式，动画移到主线程之外执行。</p>
+      <div class="why"><b>为什么重要</b>动画离开主线程，以前为了避免卡顿用的技巧可能不再需要，也可能出现新的行为差异，比如 JS 读到的动画状态时机不一样。有复杂动画的前端页面，值得在 Safari 27.3 上回归测试一遍。</div>
+    </div>
+  </div>
+
+  <div class="field">平台 / 监管</div>
+  <div class="entries">
+    <div class="entry">
+      <h3><a href="https://news.ycombinator.com/item?id=50936177">Ask HN：Google 毫无预警封了我公司的计费邮箱</a></h3>
+      <div class="meta"><span class="src">Hacker News</span><span>12-17</span></div>
+      <p>发帖人公司所有订阅和账单都走一个 Google 邮箱，账号突然被禁用。短信验证陷入死循环，没法申诉；通过它 OAuth 登录的多个服务全部进不去，连昂贵的订阅都取消不了。</p>
+      <div class="why"><b>为什么重要</b>这是一人公司 / 小团队最常见、也最致命的单点。今天就可以做的事：计费邮箱用自有域名、关键服务改成邮箱密码 + 硬件密钥登录而不是「用 Google 登录」、恢复方式至少备两条。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://www.seroundtable.com/google-search-login-30-results-42783.html">Google 搜索翻过 30 条结果开始强制登录</a></h3>
+      <div class="meta"><span class="src">Search Engine Roundtable</span><span class="hot">395 分 / 229 评论</span><span>12-17</span></div>
+      <p>未登录用户在 Google 搜索里看完约 30 条结果后会被要求登录。</p>
+      <div class="why"><b>为什么重要</b>做 SEO 监测、排名抓取或调研类工具的，未登录抓取的深度会被直接砍掉。这也说明搜索入口正在收紧成围墙花园，内容站的长尾流量会进一步向头部集中。</div>
+    </div>
+    <div class="entry">
+      <h3><a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake">加拿大 Bill C-22 通过，被称为「一代人的错误」</a></h3>
+      <div class="meta"><span class="src">OpenMedia</span><span class="hot">1316 分 / 362 评论</span><span>12-17</span></div>
+      <p>这部「合法访问」法案在加拿大通过，批评者认为它会破坏网络安全和隐私。HN 上的相关讨论里，Windscribe 等公司已宣布撤出加拿大。</p>
+      <div class="why"><b>为什么重要</b>这是基础设施级别的监管变化：服务器、用户或团队在加拿大的产品，要评估数据访问义务和合规成本。它也是近期「反加密立法」最实际的一次落地，其他国家可能效仿。</div>
     </div>
   </div>
 
@@ -297,13 +300,8 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
     <div class="entry">
       <h3><a href="https://stratechery.com/2026/an-interview-with-amazon-ceo-andy-jassy-about-ai-investment-and-agentic-commerce/">对话亚马逊 CEO Andy Jassy：AI 投资与 agentic commerce</a></h3>
       <div class="meta"><span class="src">Stratechery</span><span>12-17</span></div>
-      <div class="why"><b>为什么重要</b>「agentic commerce」到底指什么，由控制着最大电商基础设施的人亲口定义。如果你的产品可能被 agent 作为中间层，这决定了未来几年的流量入口长什么样。</div>
-    </div>
-    <div class="entry">
-      <h3><a href="https://stratechery.com/2026/skydive-the-transition-period-claude-widgets/">Skydive、过渡期、Claude Widgets</a></h3>
-      <div class="meta"><span class="src">Stratechery</span><span>12-16</span></div>
-      <p>Ben Thompson 的判断：Skydive 看着惊艳但没那么重要；Claude Widgets 战略上更关键，而且是苹果的难堪。</p>
-      <div class="why"><b>为什么重要</b>「谁拥有手机上的信息呈现层」正在被重新争夺。这篇把它和苹果的迟滞放在一起看。</div>
+      <p>Jassy 讲 AWS 的来历、为什么 AI 是亚马逊有史以来最大的机会，以及 agentic commerce（由 agent 替用户完成购物）到底指什么。</p>
+      <div class="why"><b>为什么重要</b>掌握最大电商基础设施的人亲自给 agentic commerce 下定义。如果你的产品以后可能被 agent 当成中间环节调用，这篇能帮你判断流量入口会怎么变。读的时候也把它当成 AI 资本开支能否持续的一个数据点。</div>
     </div>
   </div>
 
@@ -312,55 +310,61 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
     <div class="entry">
       <h3><a href="https://newsletter.doomberg.com/p/collateral-damage">Collateral Damage：卡塔尔急需伊朗战争结束</a></h3>
       <div class="meta"><span class="src">Doomberg</span><span>12-17</span></div>
-      <div class="why"><b>为什么重要</b>Doomberg 的能源地缘分析一向把 LNG 实物流向讲得很具体。涉及能源或航运敞口的话，这是理解当前风险溢价的主线之一。</div>
+      <p>Doomberg 分析伊朗战争给卡塔尔带来的连带损失。</p>
+      <div class="why"><b>为什么重要</b>卡塔尔是全球 LNG 供应的关键一环。持有能源、航运或欧洲 / 亚洲天然气相关敞口的话，这篇有助于理解当前的风险溢价，以及停火时价格可能往哪个方向走。</div>
     </div>
     <div class="entry">
-      <h3><a href="https://www.noahpinion.blog/p/america-the-adaptable-nation">America, the adaptable nation</a></h3>
+      <h3><a href="https://www.noahpinion.blog/p/america-the-adaptable-nation">America, the adaptable nation：为什么仍不该做空美国</a></h3>
       <div class="meta"><span class="src">Noahpinion</span><span>12-17</span></div>
-      <div class="why"><b>为什么重要</b>一篇明确的反共识论证（为什么仍不该做空美国）。作为仓位的对立面观点来读价值最大。</div>
+      <p>Noah Smith 论证美国的适应能力，结论是仍然不该押注美国衰落。</p>
+      <div class="why"><b>为什么重要</b>和下方 Pieter Levels 那篇「欧洲永远不会好转」放在一起读，两篇都在讨论区域配置问题。最适合当作你现有仓位观点的反方来读。</div>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>一眼带过</h2><span class="count">9 条 · 标题即可</span></div>
+  <div class="sec-head"><h2>一眼带过</h2><span class="count">12 条 · 标题即可</span></div>
   <ul class="skim">
-    <li><a href="https://openmedia.org/press/item/bill-c-22s-passage-is-a-generational-mistake">加拿大 Bill C-22 通过被称为「一代人的错误」，VPN 厂商已开始撤离</a><span class="meta hot">HN 1294 分</span></li>
-    <li><a href="https://www.ownyourphone.org/">Own Your Phone——设备所有权运动</a><span class="meta hot">HN 1754 分</span></li>
-    <li><a href="https://www.seroundtable.com/google-search-login-30-results-42783.html">Google 搜索超过 30 条结果开始强制登录</a><span class="meta hot">HN 380 分</span></li>
-    <li><a href="https://xkcd.com/3338/">xkcd 3338《Internet Friends》</a>与<a href="https://www.standingpad.org/posts/2026/12/reflections-on-xkcd-s-internet-friends/">它引发的长文回应</a><span class="meta hot">HN 1966 分</span></li>
+    <li><a href="https://vercel.com/changelog/audited-zdr-is-now-live-on-ai-gateway">Vercel AI Gateway 上线经审计的零数据保留（ZDR）</a><span class="meta">Vercel</span></li>
+    <li><a href="https://go.dev/doc/go1.28">Go 1.28 发布候选版</a><span class="meta hot">HN 174 分</span></li>
+    <li><a href="https://blog.magnolia-ca.eu/hello/">Magnolia：在欧洲运营的免费后量子 CA</a><span class="meta hot">HN 192 分</span></li>
     <li><a href="https://annas-archive.gl/">Anna's Archive 终结</a><span class="meta">Lobsters</span></li>
-    <li><a href="https://thijs.net/posts/epstein-files-unshredded">用算法还原被碎纸机销毁的 Epstein 文件</a><span class="meta hot">HN 447 分</span></li>
-    <li><a href="https://dynomight.net/feed-readers/">Feed readers have design issues</a><span class="meta">Lobsters</span></li>
-    <li><a href="https://go.dev/doc/go1.28">Go 1.28 RC 发布</a><span class="meta hot">HN 172 分</span></li>
-    <li><a href="https://blog.magnolia-ca.eu/hello/">Magnolia：欧洲运营的免费后量子 CA</a><span class="meta hot">HN 177 分</span></li>
+    <li><a href="https://huggingface.co/blog/mapping-evaluation-ecosystem">AI 评测生态图谱：专业性、访问权与开放程度</a><span class="meta">Hugging Face</span></li>
+    <li><a href="https://huggingface.co/blog/smolswarm">SmolSwarm：小模型通过自蒸馏学会协作</a><span class="meta">Hugging Face</span></li>
+    <li><a href="https://huggingface.co/blog/allenai/molmo3-vllm">vLLM 为 Molmo 3 加入分割与免文本指点能力</a><span class="meta">Hugging Face</span></li>
+    <li><a href="https://openai.com/index/global-post-election-report">OpenAI 2026 全球选举后报告：AI 滥用与选举防护</a><span class="meta">OpenAI</span></li>
+    <li><a href="https://levels.io/ai-says-europe-never-turns-around">问了 Fable 5.2 和 Astra 6.3 欧洲何时好转，答案是「永远不会」</a><span class="meta">Pieter Levels</span></li>
+    <li><a href="https://www.standingpad.org/posts/2026/12/reflections-on-xkcd-s-internet-friends/">关于 xkcd《Internet Friends》的长文回应</a><span class="meta hot">HN 454 分</span></li>
+    <li><a href="https://thijs.net/posts/epstein-files-unshredded">用算法还原被碎纸机销毁的 Epstein 文件</a><span class="meta hot">HN 472 分</span></li>
+    <li><a href="https://artingh.com/posts/introducing-htc/index.html">HTC：新的 Haskell 类型检查器</a><span class="meta">Lobsters</span></li>
   </ul>
 </section>
 
 <section>
   <div class="sec-head"><h2>今天扔掉了什么</h2><span class="count">用于校准筛选器</span></div>
   <div class="note">
-    <p>78 条里筛掉 57 条。扔掉的主要是这几类，如果你觉得其中某类不该扔，告诉我，我改筛选规则：</p>
+    <p>49 条里筛掉 23 条。主要是下面几类。如果觉得哪一类不该扔，告诉我，我来改筛选规则：</p>
     <ul>
-      <li><b>版本号与 changelog 噪音</b>：Simon Willison 的 7 条 Datasette 发布说明、Vercel 的 6 条 changelog、Hugging Face 的 5 条模型卡更新。</li>
-      <li><b>个人生活类内容</b>：Simon Willison 的鹈鹕观鸟记录、引语摘抄。</li>
-      <li><b>厂商软文</b>：OpenAI 的客户成功案例（PerfectTed 抹茶品牌）、Vercel 的高管任命。</li>
-      <li><b>链接汇编</b>：Marginal Revolution 的 Wednesday/Thursday assorted links 各一条（里面偶有好东西，但需要你自己点开扫）。</li>
-      <li><b>轻量社区玩具</b>：超声波离线通信、可以倒水的地形图、80 岁老人用 Claude 做的「智慧游乐场」——有趣但不影响决策。</li>
-      <li><b>与你四个领域无关的政治新闻</b>：英国上议院改革、古巴贸易。</li>
+      <li><b>版本号与 changelog（8 条）</b>：Simon Willison 的 4 条 Datasette 相关发布（Enrichments、re2-pyodide、enrichments-re2、Datasette Paper），Vercel Workflow SDK 更新，Safari Technology Preview 259，Hugging Face 上 IBM Granite Switch 和 NVIDIA Nemotron 两篇厂商模型稿。</li>
+      <li><b>旧文重现（3 条）</b>：Paul Graham 的 RSS 没有日期，三篇旧文（Superlinear Returns、How to Do Great Work、How to Get New Ideas）被当成新条目带了进来。</li>
+      <li><b>个人内容 / 引语 / 社区玩具（5 条）</b>：Simon Willison 转发的 xkcd、「英国山脉能否塞进大峡谷」小工具、Gilad Edelman 关于 AI 文学投稿的引语、aphyr 的悼文、80 岁老人用 Claude 做的「智慧游乐场」。</li>
+      <li><b>与四个领域无关的政治 / 闲谈（4 条）</b>：英国上议院改革、Marginal Revolution 的古巴贸易、Astra 谈美国机构改革、Tyler Cowen 对话 Walter Isaacson。</li>
+      <li><b>厂商软文（1 条）</b>：OpenAI 客户案例（PerfectTed 抹茶品牌）。</li>
+      <li><b>链接汇编（1 条）</b>：Marginal Revolution 的 Thursday assorted links。</li>
+      <li><b>合并（1 条）</b>：Vercel「Mistral 5 上架 AI Gateway」并入 Mistral 条目。</li>
     </ul>
   </div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>信源白名单</h2><span class="count">32 源 · 本次 0 抓取失败</span></div>
+  <div class="sec-head"><h2>信源白名单</h2><span class="count">32 源 · 本次 1 个抓取失败</span></div>
   <div class="note">
     <div class="srcgrid">
       <div><span class="t1">T1</span>Simon Willison</div>
       <div><span class="t1">T1</span>Interconnects</div>
       <div><span class="t1">T1</span>Import AI</div>
       <div><span class="t1">T1</span>OpenAI Blog</div>
-      <div><span class="t2">T2</span>Google DeepMind</div>
+      <div><span class="t2">T2</span>Google DeepMind（失败）</div>
       <div><span class="t2">T2</span>Hugging Face</div>
       <div><span class="t2">T2</span>Sebastian Raschka</div>
       <div><span class="t2">T2</span>Lilian Weng</div>
@@ -393,8 +397,9 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
 </section>
 
 <footer>
-  管道：RSS 白名单抓取 → 48 小时窗口 → 链接去重 → 按领域与 tier 分组 → 人工/模型筛选 → 中文成稿<br>
+  管道：RSS 白名单抓取 → 30 小时窗口 → 链接去重 → 按领域与 tier 分组 → 人工/模型筛选 → 中文成稿<br>
   T1 = 核心必读源，每条都会被看过；T2 = 广泛扫描源，只在显著时入选<br>
+  抓取失败：Google DeepMind Blog（ParseError：返回内容不是合法 XML，可能是 feed 地址失效或被拦截；连续几天失败再考虑替换）<br>
   缺口：X / Twitter 无官方 RSS，暂未纳入管道
 </footer>
 
