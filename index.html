@@ -192,6 +192,53 @@ blockquote cite {
   color: var(--ink-faint); font-variant-numeric: tabular-nums;
 }
 
+/* ---------- 专栏（人物 / 电机阻力训练器） ---------- */
+.col-intro { margin: -.75rem 0 1.25rem; font-size: .88rem; color: var(--ink-faint); }
+.pcards, .mitems { display: flex; flex-direction: column; gap: 1.6rem; }
+.pcard {
+  background: var(--surface); border: 1px solid var(--rule);
+  border-top: 3px solid var(--fc, var(--accent)); padding: 1rem 1.1rem .4rem;
+}
+.pcard .who {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem;
+  font-size: .84rem; color: var(--ink-faint); margin-bottom: .35rem;
+}
+.pcard .who b { font-family: var(--display); font-size: 1.08rem; font-weight: 600; color: var(--fc, var(--accent)); }
+.pcard h4, .mitem h4 { margin: 0 0 .5rem; font-size: 1.06rem; font-weight: 600; line-height: 1.45; text-wrap: balance; }
+.pcard h4 a, .mitem h4 a { color: var(--ink); text-decoration: none; }
+.pcard h4 a:hover, .mitem h4 a:hover { color: var(--fc, var(--accent)); }
+.pcard > p { margin: 0 0 .75rem; font-size: .96rem; }
+.take {
+  display: grid; grid-template-columns: 4.4rem 1fr; gap: .15rem .75rem;
+  padding: .6rem 0; border-top: 1px dashed var(--rule); font-size: .93rem;
+}
+.take .k { font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; color: var(--ink-faint); padding-top: .25rem; }
+.take p { margin: 0; }
+.fit {
+  display: inline-block; margin-right: .4rem; padding: 0 .35rem;
+  font-family: var(--mono); font-size: .66rem; border: 1px solid currentColor; border-radius: 2px;
+}
+.fit.yes { color: var(--f-eng); }
+.fit.partial { color: var(--f-biz); }
+.fit.no { color: var(--f-sec); }
+.pcard .src-line { margin-top: 0; }
+
+.mitem { padding-left: .85rem; border-left: 3px solid var(--fc, var(--accent)); }
+.mitem .tag {
+  display: inline-block; margin-bottom: .3rem;
+  font-family: var(--mono); font-size: .64rem; letter-spacing: .08em;
+  color: var(--fc, var(--ink-faint)); border: 1px solid currentColor; padding: 0 .3rem; border-radius: 2px;
+}
+.mitem p { margin: 0 0 .45rem; font-size: .95rem; color: var(--ink-soft); }
+.mitem p.foryou { color: var(--ink); }
+.mitem .src-line { margin-top: .3rem; padding-top: .3rem; border: none; }
+.col-more { margin: 1.4rem 0 0; padding: 0 0 0 1.1rem; font-size: .9rem; color: var(--ink-soft); }
+.col-more li { margin-bottom: .35rem; }
+@media (max-width: 430px) {
+  .take { grid-template-columns: 1fr; }
+  .take .k { padding-top: 0; }
+}
+
 /* ---------- 注记 ---------- */
 .note { background: var(--surface); border: 1px solid var(--rule); padding: 1rem 1.1rem; }
 .note > p { margin: 0; font-size: .95rem; }
@@ -227,7 +274,8 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
     <span>窗口 <b>30 小时</b></span>
     <span>扫描 <b>40 源 / 32 条</b></span>
     <span>入选 <b>24 条</b></span>
-    <span>约 <b>12 分钟</b></span>
+    <span>专栏 <b>电机 5 · 人物 5</b></span>
+    <span>约 <b>22 分钟</b></span>
     <span><a href="archive/">往期 →</a></span>
   </div>
 </header>
@@ -319,6 +367,123 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
 </section>
 
 <section>
+  <div class="sec-head"><h2>电机阻力训练器</h2><span class="count">5 条 · 专栏</span></div>
+  <p class="col-intro">首期回看近 14 天。12 组中英文新闻关键词共抓到 79 条，和你的项目直接相关的留下 5 条。</p>
+  <div class="mitems">
+
+    <div class="mitem" style="--fc: var(--f-sec)">
+      <span class="tag">竞品</span>
+      <h4><a href="https://www.boxrox.com/aeke-s1-pro-review/">AEKE S1 Pro：一次付清，不收月费，直接冲着 Tonal 去</a></h4>
+      <p>美国标价 3,599 美元（页面标注的原价是 4,599 美元，带训练凳 3,699 美元）。两条臂各提供最高 50 公斤的电机阻力，合计 100 公斤，按约 0.5 公斤一档调节。中间是一块 27 英寸触屏，摄像头追踪身体 42 个点来纠正动作。阻力有 5 种模式：恒定、向心、离心、弹力、划船。200 多节课程和 600 多个动作终身免费，没有订阅费。</p>
+      <p>BOXROX 实测给了 85%。优点是阻力手感接近真铁片、左右两侧很均衡。缺点有两个：带包装约 130 公斤，评测者是靠邻居帮忙才搬进车库的；换重量要先暂停阻力，所以做不了递减组（每组之间不停顿、逐步减重的练法）。同一周，《福布斯》专访 AEKE 联合创始人，主题就是「为什么不收订阅费、两年下来比 Tonal 省多少」（福布斯正文抓取被拒，这里只有标题和摘要）。</p>
+      <p class="foryou"><b>对你的项目：</b>「免订阅」正在变成新品牌打 Tonal 的主要武器。你的定价要提前想清楚：是靠硬件一次赚够，还是硬件加订阅。用户一定会拿你和这两种模式比价。</p>
+      <div class="src-line"><span class="s">BOXROX</span><span>2026-12-18</span><a href="https://www.forbes.com/sites/kimberly-wilson/2026/12/15/connected-fitness-was-built-on-monthly-fees-aeke-is-betting-home-gym-buyers-are-done-paying-them/">福布斯专访 →</a><a href="https://www.boxrox.com/aeke-s1-pro-review/">评测原文 →</a></div>
+    </div>
+
+    <div class="mitem" style="--fc: var(--f-sec)">
+      <span class="tag">竞品</span>
+      <h4><a href="https://www.ifun.de/speediance-gym-monster-3-das-fitnessstudio-zu-hause-im-test-297653/">Speediance 速境：Gym Monster 3 德国实测，加上一笔国际赛事赞助</a></h4>
+      <p>德国 ifun.de 的实测：最大阻力 100 公斤，0.5 公斤一档。两个电机的拉力非常均匀；评测者特别提到，同样标称 10 公斤，手感和哑铃并不一样。阻力有四种模式：标准、链条（越往上拉越重）、离心（放下比拉起更重）、限速。</p>
+      <p>评测者最喜欢的是一个附带的蓝牙指环：转动旋钮调重量，按一下开关阻力。这样可以先扛好杠铃、站稳脚，再加载重量，一个人练的时候很安全。第三代还新增了语音指令，绳索导向位置从 11 个增加到 19 个。缺点：整机约 85 公斤、整体发货，四个人才抬上楼；训练凳不标配，但很多课程都要用。</p>
+      <p>同一周，Speediance 成为 ATHX Games 2027 赛季的独家智能健身器材合作方。ATHX 是一个综合体能赛事，明年计划在 18 个以上国家办 40 多场比赛，预计参赛者超过 8 万人。</p>
+      <p class="foryou"><b>对你的项目：</b>头部竞品的功夫花在交互细节（指环、语音）和赛事背书上。交互细节小团队学得起，成本也低；赛事营销暂时学不来。另外两家的评测都在抱怨搬运，说明重量和体积本身就是一个产品决策。</p>
+      <div class="src-line"><span class="s">ifun.de</span><span>2026-12-18</span><a href="https://endurance.biz/2026/industry-news/speediance-is-exclusive-smart-fitness-equipment-partner-for-2027-athx-games-season/">ATHX 赞助 →</a><a href="https://www.ifun.de/speediance-gym-monster-3-das-fitnessstudio-zu-hause-im-test-297653/">评测原文 →</a></div>
+    </div>
+
+    <div class="mitem" style="--fc: var(--f-eng)">
+      <span class="tag">技术与供应链</span>
+      <h4><a href="https://www.sohu.com/a/1116769279_324659">力玄运动二次冲 IPO：给 Peloton、迪卡侬代工的一本账</a></h4>
+      <p>力玄运动是浙江慈溪的一家工厂，替迪卡侬、Peloton、iFIT、Zwift、乔山等品牌代工健身器材，跑步机和健身车占了近七成收入。2025 年营收 17.27 亿元，扣除一次性项目后的净利润 2.1 亿元，比上年增长约 37%。标题里「净利暴增 362%」主要来自上一年一笔一次性的股权激励费用，不是经营突然变好。</p>
+      <p>几个关键数字：毛利率约 21%，同行平均在 26% 以上；产能利用率 125%（满负荷还超出）；前五大客户占约 85% 的收入；境外收入超过 93%。2024 年，BowFlex（美国老牌家用健身器材公司）申请破产，力玄有 1.41 亿元应收款收不回来，已经全额计提坏账。2026 年 7 月起，部分产品出口美国的综合关税升到 24.6%，越南工厂还在爬坡、仍在亏损。</p>
+      <p>还有一个周期数字值得记住：疫情期间它的营收冲到 35.2 亿元，2022 年需求退潮后营收直接下滑超过一半。同一周，台湾的力山也说了类似的布局：健身器材中高端在台湾生产，入门到中端放越南，用多个产地应对关税。</p>
+      <p class="foryou"><b>对你的项目：</b>这是一份现成的成本参照：代工环节的毛利大约两成，利润大头在品牌方。另外，「居家健身需求两年内腰斩」在 2022 年真实发生过，做需求预测时要把这个周期算进去。</p>
+      <div class="src-line"><span class="s">风云IPO（搜狐）</span><span>2026-12-18</span><a href="http://news.cnnb.com.cn/system/2026/12/18/030845031.shtml">中国宁波网 →</a><a href="https://www.sohu.com/a/1116769279_324659">原文 →</a></div>
+    </div>
+
+    <div class="mitem" style="--fc: var(--f-macro)">
+      <span class="tag">市场与用户</span>
+      <h4><a href="https://ca.finance.yahoo.com/news/peloton-gets-constructive-ubs-outlook-194500275.html">Peloton：每年流失约 50 万订阅，开始押注力量训练</a></h4>
+      <p>瑞银（UBS）见过 Peloton 管理层后的纪要：每年流失约 50 万订阅，新增只有 30–35 万，净减少 15–20 万。管理层也不认为新款跑步机能扭转这个趋势。只有约 12% 的订阅用户拥有不止一台设备。跑步机用户的订阅绑定率在 50% 多，单车用户约 90%。瑞银认为，新的力量训练和普拉提产品可能比老产品线更重要。公司的财务已经修复，每年自由现金流超过 3 亿美元，宣布了 3 亿美元回购。</p>
+      <p class="foryou"><b>对你的项目：</b>「硬件加订阅」模式里最大的一家，留存问题至今没解决。它把力量训练当作下一个增长点，说明这个品类会越来越挤，也说明需求方向是对的。</p>
+      <div class="src-line"><span class="s">Proactive（Yahoo Finance）</span><span>2026-12-09</span><a href="https://ca.finance.yahoo.com/news/peloton-gets-constructive-ubs-outlook-194500275.html">原文 →</a></div>
+    </div>
+
+    <div class="mitem" style="--fc: var(--f-macro)">
+      <span class="tag">市场与用户</span>
+      <h4><a href="https://uk.finance.yahoo.com/news/north-america-home-fitness-equipment-205100633.html">北美家庭健身器材市场：一年只长约 5%，力量训练是增长点</a></h4>
+      <p>这是 Research and Markets 的报告宣传稿，<b>付费通稿，数字仅供参考</b>。北美家庭健身器材市场 2025 年 58.5 亿美元，预计 2035 年到 94.2 亿美元，年均增长约 4.9%。有氧器械仍占最大份额。力量训练被列为增长品类，具体是壁挂式绳索系统、可调哑铃、可折叠设计和 AI 动作反馈。线上渠道年均增长约 6.8%，公寓住户推动了对紧凑、可折叠设备的需求。</p>
+      <p class="foryou"><b>对你的项目：</b>一年长 5% 是个慢市场。新品牌的机会来自从别人手里抢份额（更小、更便宜、更好用），不是等市场自己长大。</p>
+      <div class="src-line"><span class="s">Research and Markets（付费通稿）</span><span>2026-12-16</span><a href="https://uk.finance.yahoo.com/news/north-america-home-fitness-equipment-205100633.html">原文 →</a></div>
+    </div>
+
+  </div>
+  <ul class="col-more">
+    <li>新面孔：Innodigym Omni X1 Pro（电机绳索，最高 120 公斤阻力，四种模式，可折叠），德国 connect 和 heise 同一周都出了评测。<a href="https://www.heise.de/bestenlisten/testbericht/innodigym-omni-x1-pro-im-test-dieses-smarte-home-gym-ersetzt-das-fitness-studio/s2ty9jy">heise 评测</a>（只有摘要）</li>
+    <li>德州健身器材企业迈宝赫被暂停军队采购资格，此前称计划上市。原文链接已失效，只有标题。</li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head"><h2>人物</h2><span class="count">5 篇 · 专栏</span></div>
+  <p class="col-intro">首期回看近 14 天。16 位新订阅者共发了 8 篇，入选 5 篇；每篇都写了「对你」和「放到国内」两段点评。</p>
+  <div class="pcards">
+
+    <article class="pcard" style="--fc: var(--f-biz)">
+      <div class="who"><b>Rand Fishkin</b><span>SparkToro 创始人，刻意保持小团队</span></div>
+      <h4><a href="https://sparktoro.com/blog/dark-traffic-study-2026-google-analytics-missed-the-source-of-1-in-5-visits/">「暗流量」实验：Google Analytics 认不出五分之一访问的来源</a></h4>
+      <p>他们找了约 250–300 名志愿者，从 22 个平台点击专属链接访问测试网站。Google Analytics 4（谷歌的网站统计工具）记下 1,861 次访问，只认对了 78.7% 的来源；剩下 21.3% 被归为「直接访问」，也就是不知道从哪来的。来自 Vimeo、Twitch、Slack 的访问一次都没认出来，TikTok 有 84% 认不出。</p>
+      <p>最反直觉的两组对比：X 上公开帖子里的链接全部认对（112/112），同样的链接放在私信里，12 次只认出 2 次。三个 AI 助手送来的访问量差不多，统计工具认出了 Perplexity 的 57/62、ChatGPT 的 78/87，Claude 的则是 0/63。</p>
+      <div class="take"><span class="k">对你</span><p>冷启动时你会在好几个渠道试水。后台里那一大块「直接访问」，很可能来自私信、群聊和 AI 助手。别因为看不到数据就砍掉一个渠道，给每个渠道发专属链接或专属优惠码，自己记账。</p></div>
+      <div class="take"><span class="k">放到国内</span><p><span class="fit yes">成立</span>而且更严重。国内主要平台对外链的限制更多，比如小红书笔记基本不能直接放链接；微信群和私聊里的转发，网站统计也很难认出来源。专属优惠码、专属客服微信号这类「笨办法」反而是更可靠的归因方式。</p></div>
+      <div class="src-line"><span class="s">SparkToro</span><span>2026-12-14</span><a href="https://sparktoro.com/blog/dark-traffic-study-2026-google-analytics-missed-the-source-of-1-in-5-visits/">原文 →</a></div>
+    </article>
+
+    <article class="pcard" style="--fc: var(--f-biz)">
+      <div class="who"><b>Rand Fishkin</b><span>SparkToro 创始人，刻意保持小团队</span></div>
+      <h4><a href="https://sparktoro.com/blog/sparktoros-new-ai-skills-make-competitor-analysis-outreach-list-building-client-pitches-and-more-easy-like-sunday-morning/">小公司的 AI 打法：把自家数据加上打磨过的提示词，打包成 AI 技能包</a></h4>
+      <p>SparkToro 发布了 7 个营销用的 AI skill（可以装进 AI 助手、按固定流程完成某类任务的技能包）：定义目标客户画像、竞品分析、外联名单、Reddit 策略、直接买广告位、客户提案、预算规划。它们要连上 SparkToro 自己的受众数据才能用。他坦白说，初版只比直接问 AI 好一点，打磨了两个月才明显变好。一份 7 页的豪华酒店客群报告，20 分钟就能做完，但他仍然要求发出去之前人工审一遍。</p>
+      <div class="take"><span class="k">对你</span><p>小团队用 AI 做出差异化，靠的不是自己训练模型，而是「独有的数据 + 反复打磨的提示词」。电机训练器天然会产生训练数据（重量、次数、速度、离心阶段的表现），这就是你将来能做 AI 教练的原料。现在就该想好这些数据怎么存下来。</p></div>
+      <div class="take"><span class="k">放到国内</span><p><span class="fit partial">部分成立</span>思路完全成立。但国内常用的 AI 助手对外部技能包和数据连接的支持程度不一，落地形态更可能是 App 里内置的助手，或者小程序。</p></div>
+      <div class="src-line"><span class="s">SparkToro</span><span>2026-12-16</span><a href="https://sparktoro.com/blog/sparktoros-new-ai-skills-make-competitor-analysis-outreach-list-building-client-pitches-and-more-easy-like-sunday-morning/">原文 →</a></div>
+    </article>
+
+    <article class="pcard" style="--fc: var(--f-ai)">
+      <div class="who"><b>Eugene Yan</b><span>公司内 AI 应用实践者，专写 AI 产品评测与落地</span></div>
+      <h4><a href="https://eugeneyan.com/speaking/neurips-2026">评测分数只是冰山一角：同一套测试跑 23 次，分数从 58% 到 77%</a></h4>
+      <p>这是他在 NeurIPS（机器学习顶会）评测研讨会上的主题演讲。核心观点是：大家只盯一个汇总分数，下面藏着大量问题。比如一个命令行任务测试，原题的通过率是 63%；有团队把需求写清楚后，同一个模型拿到 89%，差距全来自题目本身写得含糊。一个工具调用测试，同样的设置跑 23 次，最好 77%、最差 58%。把同一个请求拆成多轮对话分几次说，模型的成绩平均低 39%。</p>
+      <p>他还提了一个「验证税」的说法：细心的模型花 2 倍成本，把成功率从 80% 提到 90%。他宁愿为 95% 的成功率付 2–3 倍的钱，因为剩下那 10–20% 失败的任务，最耗人的时间。</p>
+      <div class="take"><span class="k">对你</span><p>如果产品里有 AI 功能（比如 AI 教练纠正动作），不要只测一次就下结论：同一套测试多跑几次，分数可能差 20 个百分点。用户的真实使用是多轮对话，只测单轮会高估效果。</p></div>
+      <div class="take"><span class="k">放到国内</span><p><span class="fit yes">成立</span>和用哪家模型无关，用国产模型做产品同样适用。</p></div>
+      <div class="src-line"><span class="s">eugeneyan.com</span><span>2026-12-12</span><a href="https://eugeneyan.com/speaking/neurips-2026">原文 →</a></div>
+    </article>
+
+    <article class="pcard" style="--fc: var(--f-eng)">
+      <div class="who"><b>Will Larson</b><span>公司 CTO，写 AI 如何改变工程团队</span></div>
+      <h4><a href="https://lethain.com/everything-that-hasnt-changed/">一周 100 个 PR 的 CTO 说：工具全变了，但该懂的道理没变</a></h4>
+      <p>2016 年离开 Uber 以后，他到 2025 年之前一共只提交过大约 10 个上线代码改动（PR）。今年 10 月，他一周就提交了 100 多个，而且职位没变，还是 CTO。代价是工作流每六周就要跟着「AI 新玩法」改一次。但他的结论是，二十年创业经验大部分仍然有效：每十年左右会有一次平台转换，棋盘被清空，大家重新开始，这是难得的机会。</p>
+      <p>他同一周的另一篇讲安全，里面有个具体例子：「敏感字段可能被写进日志」这类问题，他 2017 年在 Stripe 就想彻底解决，但没人有时间做。今年他用 Claude，两周的业余时间就把这一整类问题从设计上消除了。做法是先和 AI 一起把几个具体漏洞吃透，再设计出让这类错误根本写不出来的结构。</p>
+      <div class="take"><span class="k">对你</span><p>两条可以直接用。一是先手动解决几个具体问题、搞懂问题本身，再让 AI 帮你把整类问题从设计上消除，比一个个修省事得多。二是工具每六周变一次是常态，不要为了追新工具停下手上的事。</p></div>
+      <div class="take"><span class="k">放到国内</span><p><span class="fit yes">成立</span>方法论和地域无关。</p></div>
+      <div class="src-line"><span class="s">lethain.com</span><span>2026-12-12</span><a href="https://lethain.com/security-strategy/">安全那篇 →</a><a href="https://lethain.com/everything-that-hasnt-changed/">原文 →</a></div>
+    </article>
+
+    <article class="pcard" style="--fc: var(--f-ai)">
+      <div class="who"><b>Armin Ronacher</b><span>Flask 作者，现自己创业，重度使用编程 agent</span></div>
+      <h4><a href="https://lucumr.pocoo.org/2026/12/12/debugging-routers/">让 AI agent 帮你修路由器：硬件排障的一个小技巧</a></h4>
+      <p>他现在大量用终端里的 AI agent（能自己执行命令、多步完成任务的 AI 程序）做编程以外的事，主要是排障。运营商没给宽带账号密码，客服又下班了；agent 一分钟内就在光猫状态页的网页源码里找到了明文密码。自家路由器保存设置时报错，agent 查出是页面里隐藏的输入框带了错误数据。</p>
+      <p>关键技巧在于：agent 需要联网才能工作，而你调的正是网络设备。他的办法是让电脑通过 USB 用手机上网，并把这个连接的优先级调到 Wi-Fi 之前。这样电脑走手机上网，同时还能通过 Wi-Fi 连着路由器，agent 不会因为把网络改坏而断线。最后他还顺手让 agent 修好了一直没心思弄的 IPv6 配置。</p>
+      <div class="take"><span class="k">对你</span><p>做硬件意味着大量调试串口、固件、网络和设备配置，这类排障可以交给终端里的 agent。前提和他一样：先保证 agent 自己的「生命线」不会被正在调试的设备切断。</p></div>
+      <div class="take"><span class="k">放到国内</span><p><span class="fit partial">部分成立</span>方法成立。但海外的编程 agent 在国内常受网络和账号限制，可能要换成能用的国产模型或工具。</p></div>
+      <div class="src-line"><span class="s">lucumr.pocoo.org</span><span>2026-12-12</span><a href="https://lucumr.pocoo.org/2026/12/12/debugging-routers/">原文 →</a></div>
+    </article>
+
+  </div>
+  <ul class="col-more">
+    <li>Armin Ronacher《A Language For Nobody》：AI agent 开始给 agent 造编程语言，代码越来越不是写给人看的。偏工程圈的话题，和你现阶段关系不大。<a href="https://lucumr.pocoo.org/2026/12/13/a-language-for-nobody/">原文</a></li>
+  </ul>
+</section>
+
+<section>
   <div class="sec-head"><h2>速览</h2><span class="count">8 条 · 各约 1 分钟</span></div>
   <div class="briefs">
 
@@ -398,19 +563,19 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
       <li><b>促销</b>：Vercel 节日套餐（10 美元 Pro + Token Pass）1 条。</li>
       <li><b>链接汇编</b>：Marginal Revolution 周六 assorted links 1 条。</li>
       <li><b>与四个领域无关的学术</b>：古希腊债务记录的信息经济学研究 1 条。</li>
+      <li><b>专栏（首期回看 14 天）</b>：电机关键词抓到 79 条，留下 5 条、一行带过 2 条，其余 72 条与项目无关（关键词误配到地产、选举、减肥药等新闻）。其中 36 氪的 3 条（Vitruvian 融资 1500 万美元、麦瑞克 A 轮、跑客种子轮）从文章编号看是几年前的旧闻，Bing 给的日期不可信，没有报。人物专栏扔掉 1 篇：tw93《我在杭州吃过的 32 家最好吃的店》（个人生活）。</li>
     </ul>
     <p style="margin-top:.6rem">另外：Anthropic 相关的 4 条 HN 高分帖合并进了第一条头条；今天有几条「一眼带过」偏社会议题，因为素材整体偏少才留下。</p>
   </div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>信源白名单</h2><span class="count">40 源 · 本次 0 抓取失败</span></div>
+  <div class="sec-head"><h2>信源白名单</h2><span class="count">39 源 + 2 个专栏 · 本次 0 抓取失败</span></div>
   <div class="note">
     <div class="srcgrid">
       <div><span class="t1">T1</span>Simon Willison</div>
       <div><span class="t1">T1</span>Interconnects (Nathan Lambert)</div>
       <div><span class="t1">T1</span>Import AI (Jack Clark)</div>
-      <div><span class="t2">T2</span>One Useful Thing</div>
       <div><span class="t1">T1</span>OpenAI Blog</div>
       <div><span class="t2">T2</span>Google DeepMind Blog</div>
       <div><span class="t2">T2</span>Hugging Face Blog</div>
@@ -448,6 +613,8 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
       <div><span class="t2">T2</span>DHH</div>
       <div><span class="t2">T2</span>Lyn Alden</div>
     </div>
+    <p style="margin-top:.9rem"><b>人物专栏（20 位）</b>：新订阅 16 位——Justin Jackson、Jason Cohen、Rand Fishkin、Tony Dinh、Michael Lynch、Arvid Kahl、Armin Ronacher、Mitchell Hashimoto、Harper Reed、Ethan Mollick、Eugene Yan、Thorsten Ball、Will Larson、宝玉、Owen Young、tw93；另 4 位在常规源里：Pieter Levels、Simon Willison、Zvi、Latent Space。</p>
+    <p style="margin-top:.5rem"><b>电机专栏（12 组新闻关键词）</b>：Speediance、AEKE fitness、"Tonal" "home gym"、"digital resistance" fitness、"connected fitness"、smart home gym、智能健身 融资、家庭健身 品牌、健身器材 出口、智能健身器材、数字力量训练、健身 电机。</p>
   </div>
 </section>
 
@@ -455,6 +622,7 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
   管道：RSS 白名单抓取 → 30 小时窗口 → 链接去重 → 入选条目抓取原文正文 → 中文详述 → 成稿<br>
   头条读完不需要跳转原文；付费源只做标题提示并标注「仅摘要」，不绕过付费墙<br>
   T1 = 核心必读源，每条都会被看过；T2 = 广泛扫描源，只在显著时入选<br>
+  专栏：人物（订阅的 20 人，每篇附「对你」与「放到国内」点评）· 电机阻力训练器（12 组新闻关键词，只留与项目直接相关的）<br>
   X / Twitter 无可用 RSS（RSSHub 403、Nitter 已关停、xcancel 451、openrss 延迟三周），<br>改以替它读 X 并写成文章的源补位：Zvi 的 AI 周综述、Latent Space、Dwarkesh Patel
 </footer>
 
