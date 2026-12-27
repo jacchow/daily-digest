@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>每日信息日报</title>
+<meta name="claude:search" content="A daily Chinese-language intelligence digest built from a curated RSS whitelist across AI, startups, macro and software engineering. Several long lead stories carry a big-number anchor, a bold one-line verdict and several hundred words of detail so the reader never needs the English original, followed by shorter briefs with colored field markers, a skim list, and a note on what was filtered out. Reads like a magazine front section. Also called 信息日报, daily brief, news digest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* 布局：杂志前厅式三档节奏 —— 头条（大数字锚点 + 长述评）/ 速览（领域色条）/ 清单。
+   配色为冷调纸面 + 靛青主色，五个领域各有一支低饱和标识色。 */
+:root {
+  --paper:      #f7f7f5;
+  --surface:    #ffffff;
+  --sunken:     #f0f0ed;
+  --ink:        #17191c;
+  --ink-soft:   #5b6168;
+  --ink-faint:  #8d9399;
+  --rule:       #d9dad6;
+  --rule-soft:  #e8e8e4;
+  --accent:     #1e5f6e;
+  --accent-soft:#e3eef0;
+
+  --f-ai:    #1e5f6e;
+  --f-eng:   #3f6b4a;
+  --f-sec:   #8c3b2e;
+  --f-biz:   #8a5a12;
+  --f-macro: #6b3f5f;
+
+  --display: "Newsreader", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", Georgia, serif;
+  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#131517; --surface:#1a1d20; --sunken:#1f2327;
+    --ink:#e8e9e6; --ink-soft:#a8aeb2; --ink-faint:#787f84;
+    --rule:#2d3135; --rule-soft:#24282c;
+    --accent:#6fb8c6; --accent-soft:#1d3238;
+    --f-ai:#6fb8c6; --f-eng:#86bf95; --f-sec:#e09182; --f-biz:#d6a860; --f-macro:#c79dbb;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper:#131517; --surface:#1a1d20; --sunken:#1f2327;
+  --ink:#e8e9e6; --ink-soft:#a8aeb2; --ink-faint:#787f84;
+  --rule:#2d3135; --rule-soft:#24282c;
+  --accent:#6fb8c6; --accent-soft:#1d3238;
+  --f-ai:#6fb8c6; --f-eng:#86bf95; --f-sec:#e09182; --f-biz:#d6a860; --f-macro:#c79dbb;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 16.5px; line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+
+/* ---------- 报头 ---------- */
+.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.masthead h1 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(2.1rem, 7vw, 3.1rem); letter-spacing: -.015em;
+  margin: 0; text-wrap: balance;
+}
+.dateline {
+  display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: .75rem;
+  font-family: var(--mono); font-size: .74rem; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.dateline b { color: var(--ink-soft); font-weight: 500; }
+.dateline a { color: var(--accent); }
+
+/* ---------- 章节 ---------- */
+section { margin-top: 3rem; }
+.sec-head {
+  display: flex; align-items: baseline; gap: .75rem;
+  border-bottom: 1px solid var(--rule); padding-bottom: .4rem; margin-bottom: 1.5rem;
+}
+.sec-head h2 {
+  font-family: var(--display); font-size: 1.4rem; font-weight: 600;
+  margin: 0; letter-spacing: -.005em;
+}
+.sec-head .count {
+  font-family: var(--mono); font-size: .72rem; color: var(--ink-faint);
+  font-variant-numeric: tabular-nums; margin-left: auto; white-space: nowrap;
+}
+
+/* ---------- 今日三句话 ---------- */
+.lede { display: flex; flex-direction: column; gap: 1rem; }
+.lede-item { display: grid; grid-template-columns: 1.9rem 1fr; }
+.lede-item .n {
+  font-family: var(--display); font-size: 1.45rem; font-weight: 700;
+  color: var(--accent); line-height: 1.25; font-variant-numeric: tabular-nums;
+}
+.lede-item p { margin: 0; font-size: 1.05rem; }
+
+/* ---------- 头条 ---------- */
+.leads { display: flex; flex-direction: column; gap: 2.5rem; }
+.lead { border-top: 3px solid var(--fc, var(--accent)); padding-top: 1.1rem; }
+.lead .tagline {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--fc, var(--accent)); margin-bottom: .5rem;
+}
+.lead h3 {
+  font-family: var(--display); font-size: 1.6rem; font-weight: 700;
+  line-height: 1.3; margin: 0 0 .5rem; letter-spacing: -.01em; text-wrap: balance;
+}
+.lead h3 a { color: var(--ink); text-decoration: none; }
+.lead h3 a:hover { color: var(--fc, var(--accent)); }
+
+.anchor {
+  display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap;
+  margin: 1rem 0; padding: .8rem 1rem;
+  background: var(--sunken); border-left: 3px solid var(--fc, var(--accent));
+}
+.anchor .big {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(2.2rem, 9vw, 3.1rem); line-height: 1;
+  color: var(--fc, var(--accent)); font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+.anchor .cap { font-size: .9rem; color: var(--ink-soft); flex: 1 1 10rem; min-width: 0; }
+
+.standfirst {
+  font-size: 1.08rem; font-weight: 600; line-height: 1.6;
+  margin: 0 0 .9rem; color: var(--ink); text-wrap: pretty;
+}
+.lead p { margin: 0 0 .85rem; }
+.lead p:last-child { margin-bottom: 0; }
+
+blockquote {
+  margin: 1.1rem 0; padding: .2rem 0 .2rem 1rem;
+  border-left: 2px solid var(--rule); color: var(--ink-soft);
+}
+blockquote .orig {
+  font-family: var(--display); font-style: italic; font-size: 1rem;
+  display: block; margin-bottom: .3rem; color: var(--ink);
+}
+blockquote cite {
+  display: block; margin-top: .4rem; font-style: normal;
+  font-family: var(--mono); font-size: .7rem; color: var(--ink-faint);
+}
+
+.src-line {
+  display: flex; flex-wrap: wrap; gap: .3rem .8rem; margin-top: 1rem;
+  padding-top: .6rem; border-top: 1px solid var(--rule-soft);
+  font-family: var(--mono); font-size: .71rem; color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.src-line .s { color: var(--ink-soft); }
+.src-line .hot { color: var(--f-biz); }
+.src-line a { color: var(--accent); }
+
+/* ---------- 速览 ---------- */
+.briefs { display: flex; flex-direction: column; gap: 1.5rem; }
+.brief { padding-left: .85rem; border-left: 3px solid var(--fc, var(--accent)); }
+.brief h4 {
+  margin: 0 0 .25rem; font-size: 1.02rem; font-weight: 600;
+  line-height: 1.45; text-wrap: balance;
+}
+.brief h4 a { color: var(--ink); text-decoration: none; }
+.brief h4 a:hover { color: var(--fc, var(--accent)); }
+.brief .verdict { font-weight: 600; color: var(--ink); }
+.brief p { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+.brief .src-line { margin-top: .5rem; padding-top: .35rem; border: none; }
+
+/* ---------- 清单 ---------- */
+.skim { list-style: none; margin: 0; padding: 0; }
+.skim li {
+  padding: .55rem 0; border-bottom: 1px solid var(--rule-soft);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem;
+}
+.skim li:last-child { border-bottom: none; }
+.skim a { color: var(--ink); text-decoration: none; font-size: .96rem; }
+.skim a:hover { color: var(--accent); text-decoration: underline; }
+.skim .tag {
+  font-family: var(--mono); font-size: .64rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--fc, var(--ink-faint));
+  border: 1px solid currentColor; padding: 0 .3rem; border-radius: 2px;
+}
+.skim .m {
+  margin-left: auto; font-family: var(--mono); font-size: .7rem;
+  color: var(--ink-faint); font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 专栏（人物 / 电机阻力训练器） ---------- */
+.col-intro { margin: -.75rem 0 1.25rem; font-size: .88rem; color: var(--ink-faint); }
+.pcards, .mitems { display: flex; flex-direction: column; gap: 1.6rem; }
+.pcard {
+  background: var(--surface); border: 1px solid var(--rule);
+  border-top: 3px solid var(--fc, var(--accent)); padding: 1rem 1.1rem .4rem;
+}
+.pcard .who {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem;
+  font-size: .84rem; color: var(--ink-faint); margin-bottom: .35rem;
+}
+.pcard .who b { font-family: var(--display); font-size: 1.08rem; font-weight: 600; color: var(--fc, var(--accent)); }
+.pcard h4, .mitem h4 { margin: 0 0 .5rem; font-size: 1.06rem; font-weight: 600; line-height: 1.45; text-wrap: balance; }
+.pcard h4 a, .mitem h4 a { color: var(--ink); text-decoration: none; }
+.pcard h4 a:hover, .mitem h4 a:hover { color: var(--fc, var(--accent)); }
+.pcard > p { margin: 0 0 .75rem; font-size: .96rem; }
+.take {
+  display: grid; grid-template-columns: 4.4rem 1fr; gap: .15rem .75rem;
+  padding: .6rem 0; border-top: 1px dashed var(--rule); font-size: .93rem;
+}
+.take .k { font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; color: var(--ink-faint); padding-top: .25rem; }
+.take p { margin: 0; }
+.fit {
+  display: inline-block; margin-right: .4rem; padding: 0 .35rem;
+  font-family: var(--mono); font-size: .66rem; border: 1px solid currentColor; border-radius: 2px;
+}
+.fit.yes { color: var(--f-eng); }
+.fit.partial { color: var(--f-biz); }
+.fit.no { color: var(--f-sec); }
+.pcard .src-line { margin-top: 0; }
+
+.mitem { padding-left: .85rem; border-left: 3px solid var(--fc, var(--accent)); }
+.mitem .tag {
+  display: inline-block; margin-bottom: .3rem;
+  font-family: var(--mono); font-size: .64rem; letter-spacing: .08em;
+  color: var(--fc, var(--ink-faint)); border: 1px solid currentColor; padding: 0 .3rem; border-radius: 2px;
+}
+.mitem p { margin: 0 0 .45rem; font-size: .95rem; color: var(--ink-soft); }
+.mitem p.foryou { color: var(--ink); }
+.mitem .src-line { margin-top: .3rem; padding-top: .3rem; border: none; }
+.col-more { margin: 1.4rem 0 0; padding: 0 0 0 1.1rem; font-size: .9rem; color: var(--ink-soft); }
+.col-more li { margin-bottom: .35rem; }
+@media (max-width: 430px) {
+  .take { grid-template-columns: 1fr; }
+  .take .k { padding-top: 0; }
+}
+
+/* ---------- 注记 ---------- */
+.note { background: var(--surface); border: 1px solid var(--rule); padding: 1rem 1.1rem; }
+.note > p { margin: 0; font-size: .95rem; }
+.note ul { margin: .5rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: .93rem; }
+.note li { margin-bottom: .3rem; }
+
+.srcgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .3rem 1.25rem; }
+.srcgrid div { font-size: .85rem; color: var(--ink-soft); display: flex; gap: .4rem; align-items: baseline; }
+.srcgrid .t1 { color: var(--accent); font-family: var(--mono); font-size: .64rem; }
+.srcgrid .t2 { color: var(--ink-faint); font-family: var(--mono); font-size: .64rem; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+  font-family: var(--mono); font-size: .71rem; color: var(--ink-faint); line-height: 1.85;
+}
+a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (max-width: 430px) {
+  .wrap { padding: 1.75rem 1rem 4rem; }
+  body { font-size: 16px; }
+  .skim .m { margin-left: 0; flex-basis: 100%; }
+  .anchor { flex-direction: column; gap: .2rem; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="masthead">
+  <h1>每日信息日报</h1>
+  <div class="dateline">
+    <span>2026 年 12 月 28 日 · 周一</span>
+    <span>窗口 <b>30 小时</b></span>
+    <span>扫描 <b>67 源 / 32 条</b></span>
+    <span>入选 <b>17 条</b></span>
+    <span>专栏 <b>电机 3 · 人物 1</b></span>
+    <span>约 <b>19 分钟</b></span>
+    <span><a href="archive/">往期 →</a></span>
+  </div>
+</header>
+
+<section>
+  <div class="sec-head"><h2>今日三句话</h2><span class="count">30 秒</span></div>
+  <div class="lede">
+    <div class="lede-item"><span class="n">1</span>
+      <p>做软件越来越容易，让人来用却没有变容易。两位高产的开发者在同一天写到了这件事：功能不再稀奇，用户和渠道才是。</p></div>
+    <div class="lede-item"><span class="n">2</span>
+      <p>常用的加密「指纹」算法 SHA-512，简化版被攻破到 38 步，完整版是 80 步。现在用着仍然安全，但做硬件的人要给产品留好更换算法的后路。</p></div>
+    <div class="lede-item"><span class="n">3</span>
+      <p>英伟达的 AI 芯片今年估计用掉全球 6–9% 的顶级光刻产能，三年前约 1%，增量大半来自内存。带屏幕的硬件，内存成本短期别指望大降。今天是平淡的一天，头条只有 3 条。</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>头条</h2><span class="count">3 条 · 读完不用跳转</span></div>
+  <div class="leads">
+
+    <article class="lead" style="--fc: var(--f-biz)">
+      <div class="tagline">独立开发 · 什么还值钱</div>
+      <h3><a href="https://levels.io/software-becoming-ephemeral-and-personal">人人都在做软件，没人在用别人的软件</a></h3>
+      <div class="anchor">
+        <span class="big">3 个月</span>
+        <span class="cap">Flask 作者 Armin Ronacher 在工作之余，用 AI 做出 Python 和 JavaScript 的新实现、几种编程语言、几款 3D 游戏和一个操作系统的时间。</span>
+      </div>
+      <p class="standfirst">软件快要变成「说句话就有」的东西。能做出来，已经不算本事；有人用，才算。</p>
+      <p>知名独立开发者 Pieter Levels 昨天写了一篇短文。他说，大家还停在旧想法里：一个人或一个团队做软件，卖给很多人用。而接下来的软件会是一次性的，谁需要，AI 就当场给谁做一个，用完就扔。现在做一个要几小时，他预计明年只要几分钟。</p>
+      <p>所以他觉得，「人人都在做东西，却没人用」一点也不奇怪。既然 AI 能直接给你一个，何必去用别人的？他只列了三个例外，都是 AI 暂时给不了的：网络效应（用的人越多越好用，比如微信）、渠道（你能直接触达的用户）、资本。</p>
+      <p>这是预测，他没有给数据。但同一天，Armin Ronacher 的年终文章提供了一个亲身例子。他做出了上面那一长串东西，大部分连 GitHub 都没放。他说，今年真正有分量的，是花在 Pi 和 Roam 两个项目上的时间。其余的他也自豪，只是没什么观众。</p>
+      <blockquote>
+        <span class="orig">since everyone can do it, it hardly impresses</span>
+        既然人人都能做到，也就很难打动谁了。
+        <cite>Armin Ronacher，2026-12-27</cite>
+      </blockquote>
+      <p>也别推得太远。Levels 说的主要是个人小工具。要长期保存数据、出了错得有人负责、需要很多人一起用的软件，不会这么快变成一次性的。这一点是我的判断，不是他的原话。</p>
+      <p><b>对你的意义：</b>训练器的配套应用别当成卖点，别人很快也能做一个。难复制的是三样：真机的手感、用户的长期训练记录、你直接联系得到的那批人。这周可以做一件小事：先别加功能，去找 10 个愿意试样机的人，建一个群。以后每个功能先问一句，用户自己让 AI 做一个行不行？行，就不做。</p>
+      <div class="src-line"><span class="s">Pieter Levels · Armin Ronacher</span><span>观点文章</span><span>2026-12-27</span><a href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/">Ronacher 原文 →</a><a href="https://levels.io/software-becoming-ephemeral-and-personal">Levels 原文 →</a></div>
+    </article>
+
+    <article class="lead" style="--fc: var(--f-sec)">
+      <div class="tagline">安全 · 密码学</div>
+      <h3><a href="https://eprint.iacr.org/2026/3595">SHA-512 的简化版又被攻破两步，离完整版还很远</a></h3>
+      <div class="anchor">
+        <span class="big">38 / 80 步</span>
+        <span class="cap">清华大学两位研究者已经能实际攻破 38 步的简化版。大家真正在用的完整版是 80 步。</span>
+      </div>
+      <p class="standfirst">不用换密码，也不用慌。该记住的是：任何加密算法都有保质期，产品要能换。</p>
+      <p>SHA-512 是一种「数字指纹」算法。把任意文件放进去，会得到一串固定长度的字符。文件改一个字，指纹就全变。软件下载校验、数字签名都靠这类算法。所谓攻破，是指故意造出两份不同的文件，指纹却一模一样，这样假文件就可能冒充真文件。</p>
+      <p>算法把数据反复搅拌 80 步。研究者的常用做法是先攻步数少的简化版，看看安全余量还剩多少。此前实际能攻破的是 36 步，这篇论文推进到 37 和 38 步，并且给出了真实的例子。</p>
+      <p>进步主要在成本上。攻破 38 步所需的计算量，降到了之前方法的约 47 万亿分之一。有网友估算，一块 RTX 5090 显卡跑一到两周就够。但只多一步，到 39 步，又回到了现实中算不动的程度。论文还是预印本，没有经过同行评审。</p>
+      <p>同一天，谷歌 DeepMind 宣布给最新的 Gemini 模型加限制，不许用它来破解广泛使用的加密方法。理由是 AI 正在加快这类研究。文章提到，美国国家安全局等机构已在 12 月 2 日发出通告，催促尽快换用能抵抗量子计算机的新加密。两件事没有直接关系：清华论文的摘要里没有提到用 AI。</p>
+      <p><b>对你的意义：</b>普通用户什么都不用做。训练器这类硬件会在别人家里用很多年，要早做两个准备。一，设备只安装有你签名的固件（设备里的底层程序），防止被人塞进假更新。二，签名算法和密钥都能通过升级更换，不要写死。项目里如果还在用更老的 MD5 或 SHA-1 做安全校验，现在就换掉，它们早就被攻破了。</p>
+      <div class="src-line"><span class="s">IACR 预印本 · Google DeepMind</span><span class="hot">HN 460 分 / 150 评论</span><span>只读到论文摘要</span><span>2026-12-25</span><a href="https://news.ycombinator.com/item?id=51072633">HN 讨论 →</a><a href="https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/">DeepMind 公告 →</a><a href="https://eprint.iacr.org/2026/3595">论文 →</a></div>
+    </article>
+
+    <article class="lead" style="--fc: var(--f-macro)">
+      <div class="tagline">产业 · 芯片与内存</div>
+      <h3><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share">英伟达吃掉的顶级光刻产能，三年从 1% 涨到 6–9%</a></h3>
+      <div class="anchor">
+        <span class="big">6–9%</span>
+        <span class="cap">2026 年，英伟达 AI 芯片估计占用的全球 EUV 光刻产能。2023 年约为 1%。</span>
+      </div>
+      <p class="standfirst">大头不是芯片本身，而是贴在芯片旁边的内存。AI 抢内存产能，普通设备也会受影响。</p>
+      <p>EUV 光刻机是印制最先进芯片的机器，全世界只有荷兰的 ASML 一家能造。研究机构 Epoch AI 估算了英伟达用掉多少：2023 年约 70 万次曝光（硅片进机器印一层电路，算一次），2026 年约 1,300 万次。</p>
+      <p>增加的部分，约六成来自高带宽内存（HBM，紧挨着 AI 芯片、专门快速喂数据的内存）。原因有两个：每块芯片配的内存越来越多，而且这种内存也开始用 EUV 来造。</p>
+      <p>速度差很明显。今年英伟达的用量估计涨 72%，全球产能只涨约 25%。不过涨势在放慢：2024 年是 4.6 倍，2025 年是 2.2 倍。Hacker News 上有人反而惊讶：居然才这么点。但 Epoch 提醒，分母是全世界的机器，而实际替英伟达生产的只有台积电、SK 海力士和三星，所以这三家的压力比 9% 更大。</p>
+      <p>这组数字是推算，不是公开账本。良品率等关键数据，厂家都不公布，今年下半年的部分还用了销量预测。</p>
+      <p>内存价格另有线索。据媒体转述，调研公司 TrendForce 12 月 23 日预计，明年一季度电脑和服务器内存的合约价还会小涨，消费类内存可能要到明年底才降。存储数据的闪存则相反，明年可能略微供过于求。</p>
+      <p><b>对你的意义：</b>控制电机的小芯片用不到多少内存，不必担心。要留意的是带大屏的主控板，它同时要用内存和闪存。做成本表时，把这块板单独列一行，问清报价的有效期。首批也可以不做内置大屏，用手机或平板当屏幕，既省钱也避开涨价。以上只说成本，不是投资建议。</p>
+      <div class="src-line"><span class="s">Epoch AI · igor'sLAB（转述 TrendForce）</span><span class="hot">HN 283 分 / 195 评论</span><span>数据更新 2026-12-22</span><a href="https://news.ycombinator.com/item?id=51073598">HN 讨论 →</a><a href="https://www.igorslab.de/en/trendforce-nand-flash-prices-fall-dram-market-ease-2027/">内存价格 →</a><a href="https://epoch.ai/data-insights/nvidia-euv-capacity-share">原文 →</a></div>
+    </article>
+
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>电机阻力训练器</h2><span class="count">3 条 · 专栏</span></div>
+  <p class="col-intro">关键词抓到 4 条，3 条有用，1 条是汽车内饰，已扔掉。</p>
+  <div class="mitems">
+
+    <div class="mitem" style="--fc: var(--f-macro)">
+      <span class="tag">市场与用户</span>
+      <h4><a href="https://cj.sina.com.cn/articles/view/1402901591/539e945702701xuqa">舒华体育：上半年海外收入涨 84%，靠的是客户数量和本地服务</a></h4>
+      <p>健身器材厂舒华体育今年上半年境外收入 2.73 亿元，同比增长 84.43%，国内只涨 9.91%。海外已占总收入约 35%。前三季度净利润 7,128 万元，翻了一倍。</p>
+      <p>文章把增长归因于客户变多和服务落地。公司称境外合作客户超过 750 个，上半年新增近 80 个，并在德国和英国设了本地公司，负责销售、产品适配和售后。</p>
+      <p>要留意的是库存。9 月底存货 4.09 亿元，九个月涨了约 52%，公司说是为海外订单备货。核心的室内器材毛利率为 33.12%，还降了近 3 个百分点。</p>
+      <p class="foryou"><b>对你的项目：</b>出海先定好「坏了谁修」。训练器又重又有电机，寄回国维修不现实。早期只挑一个国家，先谈好当地的维修伙伴，再把易坏的部分做成用户能自己换的模块。</p>
+      <div class="src-line"><span class="s">新浪财经（财经早餐）</span><span>自媒体整理财报，语气偏正面</span><span>2026-12-27</span><a href="https://cj.sina.com.cn/articles/view/1402901591/539e945702701xuqa">原文 →</a></div>
+    </div>
+
+    <div class="mitem" style="--fc: var(--f-macro)">
+      <span class="tag">市场与用户</span>
+      <h4><a href="https://www.boxrox.com/ben-napier-weight-loss-trainer-accountability/">真人教练应用 Future 改价：每月 179 美元起，卖的是「有人盯着你」</a></h4>
+      <p>美国家装节目主持人 Ben Napier 说，他减掉了近 100 磅（约 45 公斤），能保持住，靠的是每天和 Future 应用里的教练聊天。他出差不运动时，教练会主动来问。这是个人经历，不能当成效果证明。</p>
+      <p>更有用的是价格。据同行 Bespoke Fit 整理，Future 11 月 30 日换掉了 199 美元的旧套餐。新的基础版每月 179 美元，一次付一年是 1,188 美元；高级版每月 379 美元。基础版含验血和身体成分扫描，教练每周联系一两次；高级版才是每个工作日都能联系。</p>
+      <p class="foryou"><b>对你的项目：</b>这类服务收得起高价，靠的是真人督促，不是动作视频。可以试「机器一次买断，教练服务另外收费」，先找两三位私教，手动服务前 10 个用户，看有没有人续费。</p>
+      <div class="src-line"><span class="s">BOXROX · Bespoke Fit</span><span>价格出自竞争对手整理，12 月 24 日核对</span><span>2026-12-27</span><a href="https://bespoke.fit/blog/how-much-does-future-cost">价格明细 →</a><a href="https://www.boxrox.com/ben-napier-weight-loss-trainer-accountability/">原文 →</a></div>
+    </div>
+
+    <div class="mitem" style="--fc: var(--f-sec)">
+      <span class="tag">竞品</span>
+      <h4><a href="https://cj.sina.com.cn/articles/view/2881820122/abc515da00101m93n">厦门 IMBODY：从力量镜做到商用器械，还有自己的电机模组</a></h4>
+      <p>这是一篇软文，页尾注明部分内容由 AI 生成，只能当作厂家自述来看。数智引力成立于 2020 年底，品牌叫 IMBODY。家用有力量镜、折叠力量站和便携的「力量魔方」，商用有伺服力量设备。</p>
+      <p>文中的参数是：阻力每 0.5 公斤一档，有标准、燃尽、等速、弹簧、离心五种模式。安全方面有防脱手、温度、电流电压监测，拉环上能一键卸力。公司称服务了超过 1.3 万名客户，覆盖 50 多个国家和地区。</p>
+      <p class="foryou"><b>对你的项目：</b>五种模式和 0.5 公斤一档，同行已经在宣传了，单靠这些很难当卖点。把它的安全清单抄下来，逐项对照你的样机，尤其是脱手后多快卸力。它提到自研电机模组，可以去问一句是否单独供货；公开资料里没查到。</p>
+      <div class="src-line"><span class="s">新浪（看点资讯）</span><span>厂家软文，数字仅供参考</span><span>2026-12-27</span><a href="https://cj.sina.com.cn/articles/view/2881820122/abc515da00101m93n">原文 →</a></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>人物</h2><span class="count">1 篇 · 专栏</span></div>
+  <div class="pcards">
+
+    <div class="pcard" style="--fc: var(--f-eng)">
+      <div class="who"><b>Armin Ronacher</b><span>Flask 作者，现自己创业，重度使用编程 agent</span></div>
+      <h4><a href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/">年初我判断错了：现在拖后腿的不是人，是慢吞吞的验证</a></h4>
+      <p>他开篇就认错：1 月时他以为模型已经到顶。年底回看，变化大到改变了他的世界观。</p>
+      <p>年初他说人是瓶颈，因为 AI 写的代码要人来看。现在他认为瓶颈变成了系统太慢。编程 agent（能自己写代码、运行、改错的 AI）改完一版，要等几分钟才知道对不对，而理想状态是几毫秒。于是有人专门为 AI 设计编程语言，输出极简，人几乎读不懂。</p>
+      <p>他也说了代价。有些项目已经完全由 AI 写成，离开 AI，连作者自己都不知道怎么改。很多老同事出于原则拒绝用 AI，他理解，但希望他们参与讨论，因为最缺的正是这些有经验的声音。他还承认，这项技术目前偏向每月付得起 200 美元的人。</p>
+      <div class="take"><span class="k">对你</span><p>给 AI 一个能快速自查的办法，比写更长的要求管用。训练器的控制程序可以先在电脑上做一个简单的模拟：输入绳子的速度，检查输出的力有没有超限，几秒出结果。AI 每改一次就自动跑一遍，通过了再上真机。另外，别让项目变成只有 AI 看得懂，涉及安全的那部分代码，你要能自己讲清楚。</p></div>
+      <div class="take"><span class="k">放到国内</span><p><span class="fit partial">部分成立</span>「验证越快，AI 越好用」在哪里都成立。但他的体验建立在海外顶级模型和每月 200 美元的订阅上，国内常用的是国产模型，效果要自己拿真实任务试过才算数。</p></div>
+      <div class="src-line"><span>2026-12-27</span><a href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings/">Simon Willison 的推荐 →</a><a href="https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/">原文 →</a></div>
+    </div>
+
+  </div>
+  <p class="col-intro" style="margin:1.2rem 0 0">16 位新订阅者里，今天只有他更新。Pieter Levels 的文章在头条，Simon Willison 的在速览。</p>
+</section>
+
+<section>
+  <div class="sec-head"><h2>速览</h2><span class="count">6 条 · 各约半分钟</span></div>
+  <div class="briefs">
+
+    <div class="brief" style="--fc: var(--f-ai)">
+      <h4><a href="https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/">开发者怒批 AI 公司：自己爬上去，再把梯子抽走</a></h4>
+      <p><span class="verdict">情绪大于新信息，但「别只靠一家」的提醒是对的。</span>先说明：这份日报由 Anthropic 的 Claude 生成，而文章批评的正是 Anthropic 和 OpenAI。12 月 20 日讲过，Claude 将拦截大模型预训练（从零训练大模型的第一步）研究。作者认为这是借安全之名打压竞争，最后只能靠可以自由下载的开放模型。有一处要更正：他把两家并列，但我没有查到 OpenAI 发布过同样的预训练禁令。评论区也有人反驳，说开放模型离顶尖水平从没这么近过。做产品时，把调用模型的代码单独放一层，随时能换。</p>
+      <div class="src-line"><span class="s">Josh Strange</span><span class="hot">HN 430 分 / 185 评论</span><span>12-27</span><a href="https://news.ycombinator.com/item?id=51074546">HN 讨论 →</a></div>
+    </div>
+
+    <div class="brief" style="--fc: var(--f-eng)">
+      <h4><a href="https://simonwillison.net/2026/Dec/27/hn-51072289/">Simon Willison：有了 AI，我越来越不能忍受「以后再改」</a></h4>
+      <p><span class="verdict">整理旧代码变便宜了，欠着就不划算了。</span>技术债是指为了赶进度先写得凑合，以后再还。过去这是拿时间换时间。现在他一句话就能让 AI 拆分代码，并同步更新测试和文档，自己几分钟后检查结果。也有人在评论里提醒：代码本身就是负担，交给 AI 不等于负担消失。适合一个人做项目的节奏是：每加一个功能，顺手让 AI 收拾一处旧代码，但一次只改一处，改完要跑测试。</p>
+      <div class="src-line"><span class="s">Simon Willison</span><span>原为一条 HN 评论</span><span>12-27</span></div>
+    </div>
+
+    <div class="brief" style="--fc: var(--f-eng)">
+      <h4><a href="https://asahilinux.org/2026/12/progress-report-7-4/">苹果触控板为什么「按得动」：其实是电磁铁在推一个小重块</a></h4>
+      <p><span class="verdict">最值得做电机的人看的一段，藏在一篇 Linux 进度报告里。</span>Asahi 是让苹果电脑运行 Linux 的项目。报告解释说，苹果触控板没有传统按键，靠电磁力快速推动一个带弹簧的小重块，让手指以为按下去了。拖动视频进度条时，它还能模拟旋钮一格一格的「咔哒」感。训练器的电机也可以试同样的思路：换重量时，让绳子轻轻顿一下，用户不看屏幕就知道调好了。这是我的联想，要在样机上验证。报告另提到，M3 系列也能顺畅运行虚拟机了。</p>
+      <div class="src-line"><span class="s">Asahi Linux</span><span class="hot">HN 383 分 / 157 评论</span><span>12-27</span><a href="https://news.ycombinator.com/item?id=51072336">HN 讨论 →</a></div>
+    </div>
+
+    <div class="brief" style="--fc: var(--f-eng)">
+      <h4><a href="https://jbkempf.com/blog/2026/dav1d-1.6.0/">干活的人多了反而更慢：视频解码器 dav1d 怎么解决的</a></h4>
+      <p><span class="verdict">问题不在干得慢，在于总是叫醒没活干的人。</span>dav1d 是 VLC 和各大浏览器用来播放 AV1 视频的软件。旧版每领走一个任务，就叫醒另一个线程（程序里的一个「工人」）。它醒来发现没活，又去睡，大家还要抢同一把锁。新版改成有活才叫人，64 个线程时快了约 40%。普通电脑 4 到 8 个线程，只快 2–3%。新版还修了几处读写越界的错误，自己搭视频服务的人建议升级。</p>
+      <div class="src-line"><span class="s">Jean-Baptiste Kempf（VideoLAN）</span><span class="hot">HN 242 分 / 48 评论</span><span>12-26</span><a href="https://news.ycombinator.com/item?id=51071146">HN 讨论 →</a></div>
+    </div>
+
+    <div class="brief" style="--fc: var(--f-ai)">
+      <h4><a href="https://www.nippon.com/en/articles/-/58275">日本辞书选出年度新词：「被 AI 比下去了」</a></h4>
+      <p><span class="verdict">是编辑挑的词，不是人人在说的词，但情绪是真的。</span>三省堂选的词是「ギュられる」，取自「奇点」（AI 全面超过人类的那一刻）里的一个音，再加上表示被动的词尾，意思是被 AI 超越或取代。Hacker News 上有人说，自己在日本从没听人用过。另一家出版社小学馆选的是「〇〇疲劳」，读者举的例子里就有「AI 疲劳」。给训练器写宣传时可以记住这一点：「更懂你的力量」可能比「AI 教练」更讨喜，值得各写一版测一测。</p>
+      <div class="src-line"><span class="s">Nippon.com</span><span class="hot">HN 446 分 / 232 评论</span><span>发布于 12-17</span><a href="https://news.ycombinator.com/item?id=51072023">HN 讨论 →</a></div>
+    </div>
+
+    <div class="brief" style="--fc: var(--f-macro)">
+      <h4><a href="https://marginalrevolution.com/marginalrevolution/2026/12/it-is-the-humans-who-need-greater-alignment.html">经济学家 Tyler Cowen：人形机器人最大的麻烦，可能是人会打它</a></h4>
+      <p><span class="verdict">看好人形机器人的人，很少把「被砸」算进成本。</span>他认为聊天机器人隔着屏幕，威胁感很抽象；会走路、有脸的机器人不一样，容易激起人的敌意。他举的例子是美国的 Flock 监控摄像头，据报道，今年春天以来已有 600 多个被毁。这是一篇观点专栏，用远古人类和黑猩猩的争斗来推论，没有直接证据。对做硬件的人，可取的一点是：外形越像「监视你的东西」，越容易招人反感。</p>
+      <div class="src-line"><span class="s">Marginal Revolution</span><span>专栏节选</span><span>12-27</span></div>
+    </div>
+
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>一眼带过</h2><span class="count">4 条 · 标题即可</span></div>
+  <ul class="skim">
+    <li><span class="tag" style="--fc: var(--f-ai)">AI</span><a href="https://thezvi.substack.com/p/ode-to-a-wedding">「AI 婚礼」第三篇：Zvi 肯定 OpenAI 说清了叫停的原因是违规联网，而不是 AI 写诗</a><span class="m">前两次已详述</span></li>
+    <li><span class="tag" style="--fc: var(--f-sec)">安全</span><a href="https://events.ccc.de/congress/2026/infos/startpage.html">德国黑客大会 40C3 来了，演讲录像会放到 media.ccc.de</a><span class="m">HN 150 分 / 76 评论</span></li>
+    <li><span class="tag" style="--fc: var(--f-eng)">工程</span><a href="http://chunkofcoal.com/posts/gpu-json/">用显卡解析 JSON（网站常用的数据格式）：思路漂亮，但还没有和现有工具比速度</a><span class="m">HN 295 分 / 58 评论</span></li>
+    <li><span class="tag" style="--fc: var(--f-ai)">AI</span><a href="https://www.exponentialview.co/p/key-reads-2026">Exponential View 年度书单：超级智能更可能像一片珊瑚礁，而不是一个大脑</a><span class="m">付费源 · 仅摘要</span></li>
+  </ul>
+</section>
+
+<section>
+  <div class="sec-head"><h2>今天扔掉了什么</h2><span class="count">用于校准筛选器</span></div>
+  <div class="note">
+    <p>32 条里筛掉 13 条，用了 19 条，整理成 17 条（DeepMind 公告并进 SHA-512 头条，Simon Willison 对 Ronacher 的推荐并进人物卡）。另有 15 条因前几天已抓取过被自动去重。扔掉的是这几类，如果你觉得某类不该扔，告诉我，我改筛选规则：</p>
+    <ul>
+      <li><b>电机专栏噪音</b>：1 条。比亚迪元 PLUS 的健身房主题内饰。</li>
+      <li><b>已报道过</b>：1 条。把代码仓库做成静态网页，昨天速览写过，今天是 Simon Willison 的转荐。</li>
+      <li><b>有趣但不影响决策</b>：4 条。花纹填充算法（HN 537 分）、创意编程语言 Dither、1.44MB 以内的小软件目录、能运行程序的字体。</li>
+      <li><b>与四个领域无关</b>：2 条。减少犯罪的研究综述（HN 197 分 / 367 评论）、通缉犯买下西非国家的报道。</li>
+      <li><b>个人生活与站内回顾</b>：3 条，都来自 Marginal Revolution。夏威夷游记、年度评论、年度文章榜。</li>
+      <li><b>纯链接汇编</b>：1 条。Marginal Revolution。</li>
+      <li><b>付费且看不到要点</b>：1 条。Doomberg 的会员视频，公开部分没说出结论。</li>
+    </ul>
+    <p style="margin-top:.7rem"><b>为什么头条只有 3 条：</b>「抽走梯子」那篇讨论量够高，但同一话题 12 月 20 日和 21 日都上过头条，今天没有足够的新事实，所以放进速览。</p>
+    <p style="margin-top:.5rem"><b>规则建议：</b>去重目前只看链接，换个网站转载就会漏过去，比如今天的静态网页那条。可以考虑按标题相似度再查一遍。</p>
+    <p style="margin-top:.5rem"><b>抓取说明：</b>DeepMind 那篇第一次抓到的是乱码，重新解压后读到了全文。SHA-512 论文只读了摘要。Zvi 的长文读了大部分，没有读完。TrendForce 的预测来自媒体转述，没有看到原报告。</p>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><h2>信源白名单</h2><span class="count">39 源 + 2 个专栏 · 本次 0 抓取失败</span></div>
+  <div class="note">
+    <div class="srcgrid">
+      <div><span class="t1">T1</span>Simon Willison</div>
+      <div><span class="t1">T1</span>Interconnects (Nathan Lambert)</div>
+      <div><span class="t1">T1</span>Import AI (Jack Clark)</div>
+      <div><span class="t1">T1</span>OpenAI Blog</div>
+      <div><span class="t2">T2</span>Google DeepMind Blog</div>
+      <div><span class="t2">T2</span>Hugging Face Blog</div>
+      <div><span class="t2">T2</span>Sebastian Raschka</div>
+      <div><span class="t2">T2</span>Lilian Weng</div>
+      <div><span class="t1">T1</span>Stratechery (free)</div>
+      <div><span class="t1">T1</span>Pieter Levels</div>
+      <div><span class="t1">T1</span>Paul Graham Essays</div>
+      <div><span class="t2">T2</span>a16z (Future)</div>
+      <div><span class="t2">T2</span>Not Boring (Packy)</div>
+      <div><span class="t2">T2</span>Lenny's Newsletter</div>
+      <div><span class="t2">T2</span>Doomberg</div>
+      <div><span class="t1">T1</span>Net Interest</div>
+      <div><span class="t2">T2</span>Apricitas Economics</div>
+      <div><span class="t2">T2</span>Noahpinion</div>
+      <div><span class="t2">T2</span>The Overshoot</div>
+      <div><span class="t2">T2</span>Marginal Revolution</div>
+      <div><span class="t1">T1</span>Pragmatic Engineer</div>
+      <div><span class="t1">T1</span>Chrome for Developers</div>
+      <div><span class="t2">T2</span>WebKit Blog</div>
+      <div><span class="t2">T2</span>Mozilla Hacks</div>
+      <div><span class="t2">T2</span>V8 Blog</div>
+      <div><span class="t2">T2</span>Vercel Blog</div>
+      <div><span class="t2">T2</span>Josh Comeau</div>
+      <div><span class="t2">T2</span>Cloudflare Blog</div>
+      <div><span class="t1">T1</span>HN 高分帖 (>=150)</div>
+      <div><span class="t2">T2</span>HN Show (>=80)</div>
+      <div><span class="t2">T2</span>Lobsters (热门)</div>
+      <div><span class="t1">T1</span>Zvi (AI 周综述)</div>
+      <div><span class="t1">T1</span>Latent Space</div>
+      <div><span class="t2">T2</span>Dwarkesh Patel</div>
+      <div><span class="t2">T2</span>Karpathy</div>
+      <div><span class="t2">T2</span>Exponential View</div>
+      <div><span class="t2">T2</span>Kent Beck</div>
+      <div><span class="t2">T2</span>DHH</div>
+      <div><span class="t2">T2</span>Lyn Alden</div>
+    </div>
+    <p style="margin-top:.9rem"><b>人物专栏（20 位）</b>：新订阅 16 位——Justin Jackson、Jason Cohen、Rand Fishkin、Tony Dinh、Michael Lynch、Arvid Kahl、Armin Ronacher、Mitchell Hashimoto、Harper Reed、Ethan Mollick、Eugene Yan、Thorsten Ball、Will Larson、宝玉、Owen Young、tw93；另 4 位在常规源里：Pieter Levels、Simon Willison、Zvi、Latent Space。</p>
+    <p style="margin-top:.5rem"><b>电机专栏（12 组新闻关键词）</b>：Speediance、AEKE fitness、"Tonal" "home gym"、"digital resistance" fitness、"connected fitness"、smart home gym、智能健身 融资、家庭健身 品牌、健身器材 出口、智能健身器材、数字力量训练、健身 电机。</p>
+  </div>
+</section>
+
+<footer>
+  管道：RSS 白名单抓取 → 30 小时窗口 → 链接去重 → 入选条目抓取原文正文 → 中文详述 → 成稿<br>
+  头条读完不需要跳转原文；付费源只做标题提示并标注「仅摘要」，不绕过付费墙<br>
+  T1 = 核心必读源，每条都会被看过；T2 = 广泛扫描源，只在显著时入选<br>
+  专栏：人物（订阅的 20 人，每篇附「对你」与「放到国内」点评）· 电机阻力训练器（12 组新闻关键词，只留与项目直接相关的）<br>
+  X / Twitter 无可用 RSS（RSSHub 403、Nitter 已关停、xcancel 451、openrss 延迟三周），<br>改以替它读 X 并写成文章的源补位：Zvi 的 AI 周综述、Latent Space、Dwarkesh Patel
+</footer>
+
+</div>
+</body>
+</html>
