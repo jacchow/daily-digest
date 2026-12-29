@@ -270,12 +270,12 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
 <header class="masthead">
   <h1>每日信息日报</h1>
   <div class="dateline">
-    <span>2026 年 12 月 29 日 · 周二</span>
+    <span>2026 年 12 月 30 日 · 周三</span>
     <span>窗口 <b>30 小时</b></span>
-    <span>扫描 <b>67 源 / 43 条</b></span>
+    <span>扫描 <b>67 源 / 38 条</b></span>
     <span>入选 <b>19 条</b></span>
     <span>专栏 <b>电机 2 · 人物 0</b></span>
-    <span>约 <b>16 分钟</b></span>
+    <span>约 <b>19 分钟</b></span>
     <span><a href="archive/">往期 →</a></span>
   </div>
 </header>
@@ -284,11 +284,11 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
   <div class="sec-head"><h2>今日三句话</h2><span class="count">30 秒</span></div>
   <div class="lede">
     <div class="lede-item"><span class="n">1</span>
-      <p>Claude 桌面版被发现藏着一个加密的设备检测程序，会查你电脑的硬件、安全设置和网络。Anthropic 员工承认是测试，已关闭。你如果装了，先升级到 12 月 28 日之后的版本。</p></div>
+      <p>谷歌承认，圣诞期间有人闯进它的一个测试环境，复制走了两款 Gemini 模型的代码。最关键的问题它没有回答：模型本身有没有一起被拿走。</p></div>
     <div class="lede-item"><span class="n">2</span>
-      <p>服务器自动化工具 Ansible 的官方代码仓库被攻破，已经下线。12 月 7 日以后从那里下载过东西的人，要先核对再运行。</p></div>
+      <p>Claude 桌面版的设备检测有了官方说法：查了不到 10% 的个人账号，数据正在删除。新消息是，手机版里也有类似代码，等更新出来要装上。</p></div>
     <div class="lede-item"><span class="n">3</span>
-      <p>美团开始做 24 小时无人健身房：年卡 999 元，加盟前期约 35 万元。这种没有教练、没有前台的小店，正好可能需要不用换铁片的力量设备。</p></div>
+      <p>意大利媒体把速境的电机训练器 Gym Monster 3S 用了一个月，打了 8.8 分。最值得你看的是：它不交订阅费、不连网也能练，短板是没有头顶的拉力点。</p></div>
   </div>
 </section>
 
@@ -297,75 +297,73 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
   <div class="leads">
 
     <article class="lead" style="--fc: var(--f-sec)">
-      <div class="tagline">安全 · 隐私</div>
-      <h3><a href="https://github.com/LiteLoaderCC/claude-risk-control-report">Claude 桌面版里藏了一个加密的「体检程序」，用户没被告知</a></h3>
+      <div class="tagline">安全 · AI 公司</div>
+      <h3><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">谷歌两款 Gemini 模型的代码被人复制走，入口是一名员工的登录凭证</a></h3>
       <div class="anchor">
-        <span class="big">153 次</span>
-        <span class="cap">研究者把这个程序拿出来单独运行时，它向 Windows 系统发起的查询次数。这说明它能查什么，不等于每个用户都被查了这些。</span>
+        <span class="big">2 款</span>
+        <span class="cap">代码被复制的模型数量：Gemini 4 Carbon 和 Gemini 4 Hydrogen。两款都在 11 月公开发布，不是未发布的新品。</span>
       </div>
-      <p class="standfirst">抓倒卖账号的人，理由说得通。把检查内容加密、又不告诉用户，说不通。</p>
-      <p>先说明：这份日报由 Anthropic 的 Claude 生成，下面说的正是 Anthropic，请带着这个前提读。</p>
-      <p>开发者 LiteLoaderCC 拆开 Claude 桌面版，发现一个叫 umber-finch 的加密文件。文件在你电脑上，钥匙在 Anthropic 的服务器上。登录后，服务器如果打开开关，就会发来钥匙，程序随即运行，再把一份加密的报告传回去。所以用户即使监控自己的网络，也看不出传了什么。</p>
-      <p>它能查的东西很多：机器编号、硬件型号、杀毒软件状态、用户名、正在使用的网络端口，还有 5 秒内敲了几次键盘、动了几次鼠标。研究者没有发现它读取聊天内容或具体按键。有一处容易误传：网上说的「收集 136 个字段」来自离线实验，不是真实用户上传的数据。</p>
-      <p>在 Anthropic 负责 Claude Code 的 Addy Osmani 在 X 上回应，说这是在部分账号上做的测试，用来抓批量账号和倒卖者，现在已经关闭。他后来补充，自己没有参与，当天得知后就推动关掉。</p>
+      <p class="standfirst">测试环境往往没人当回事，里面放的东西却可能和正式环境一样值钱。</p>
+      <p>先说明：这份日报由 Anthropic 的 Claude 生成，谷歌是它的竞争对手。</p>
+      <p>谷歌 12 月 29 日发文说，12 月 24 日和 25 日，有人闯进一个独立的云端测试环境，里面放着 Gemini 模型。入侵者利用了「一个涉及员工凭证的漏洞」。凭证就是证明身份的东西，比如密码或安全密钥。具体是哪种，谷歌没有说。</p>
+      <p>谷歌说，目前没有迹象显示客户、用户或训练数据被动过，也没有迹象显示有内鬼。入侵已被挡住，执法部门在查，还不知道是谁干的。母公司 Alphabet 也向美国证监会报告了这件事，列为「重大网络安全事件」。</p>
+      <p>最大的疑问在「代码」这个词上。模型代码像图纸，说明模型怎么搭。权重是训练后得到的那一大堆数字，像造好的机器。只丢图纸，损失有限；权重也丢了，对方就能自己运行一份。谷歌的公告和监管文件里，都没有出现「权重」两个字。所以丢没丢，现在没人能下结论。</p>
       <blockquote>
-        <span class="orig">It didn't read your chats and we've turned off the test.</span>
-        它没有读取你的聊天内容，我们已经关掉了这个测试。
-        <cite>Addy Osmani，Anthropic，2026-12-27</cite>
+        <span class="orig">Access to model weights allows removal of most safeguards.</span>
+        拿到模型权重，就能去掉大部分安全限制。
+        <cite>Google DeepMind，2025 年 2 月的安全框架文章</cite>
       </blockquote>
-      <p>两家网站检查了 12 月 28 日的新安装包，都确认这个文件不见了。但测了多少账号、留了哪些数据，截至当天没有找到公开答复。也要知道，研究者自己的账号曾被封，立场并不中立；不过他公开了文件和钥匙，别人可以复核。</p>
-      <p><b>对你的意义：</b>装了 Claude 桌面版，就在「帮助」或「关于」里看版本号。19 系列要到 19.39161.8，20 系列要到 20.3155.2。做自己的产品时，这也是一个现成的反面例子：训练器会收集用户的力量和身体数据，收什么、为什么收、怎么关，要写在用户看得到的地方，别等别人拆出来。</p>
-      <div class="src-line"><span class="s">LiteLoaderCC 报告 · Valletta Software 复核</span><span class="hot">HN 2,579 分 / 699 评论</span><span>2026-12-28</span><a href="https://news.ycombinator.com/item?id=51080837">HN 讨论 →</a><a href="https://vallettasoftware.com/blog/post/is-claude-desktop-safe">独立复核 →</a><a href="https://github.com/LiteLoaderCC/claude-risk-control-report">原报告（有中文）→</a></div>
-    </article>
-
-    <article class="lead" style="--fc: var(--f-sec)">
-      <div class="tagline">安全 · 供应链</div>
-      <h3><a href="https://lava.security/blog/ansible-galaxy-compromise">Ansible 官方仓库被攻破，下载过的人要回头检查</a></h3>
-      <div class="anchor">
-        <span class="big">12 月 7 日</span>
-        <span class="cap">安全公司 Lava 认定的入侵日期。被发现是在 12 月 26 日，中间隔了 19 天。</span>
-      </div>
-      <p class="standfirst">写死版本号也不保险。仓库本身被攻破时，同一个版本号下面可能是另一份东西。</p>
-      <p>Ansible 是管理大量服务器的自动化工具：写好一份步骤，它就去几百台机器上照着做。Ansible Galaxy 是它的官方代码仓库，大家在上面共享现成的步骤包，累计下载达数亿次。</p>
-      <p>Lava 说，攻击者利用一个此前没人知道的漏洞，进入了 Galaxy 的正式服务器。Ansible 社区团队 12 月 28 日确认发生了安全事件，已经关站、更换密码，并让所有登录失效。什么时候恢复，没有说。</p>
-      <p>已证实和未证实的要分开看。「出了安全事件」是官方确认的。「12 月 7 日入侵」和「利用未知漏洞」目前只有 Lava 在说。到 12 月 28 日晚，还没有任何一个步骤包被点名有问题。但没有名单，不代表都干净。</p>
-      <p>它严重在权限。这类工具往往拿着服务器的最高权限，步骤包里要是混进坏代码，也会拿到同样的权限。</p>
-      <p><b>对你的意义：</b>没用过 Ansible，就不用做什么。用过的话，找出 12 月 7 日以后安装的步骤包，和它在 GitHub 上的源代码逐个对比。先别删，日志和旧文件都是证据。不要用自带的 verify 命令来验证，因为它比对的正是出事的那台服务器。对所有人都适用的一条：重要的依赖（项目里用到的别人写的代码），自己留一份副本，并记下它的「数字指纹」。</p>
-      <div class="src-line"><span class="s">Lava Security · Stéphane Robert</span><span class="hot">HN 285 分 / 67 评论</span><span>2026-12-28</span><a href="https://news.ycombinator.com/item?id=51090466">HN 讨论 →</a><a href="https://www.stephane-robert.info/en/post/ansible-galaxy-compromised/">排查步骤 →</a><a href="https://lava.security/blog/ansible-galaxy-compromise">原文 →</a></div>
-    </article>
-
-    <article class="lead" style="--fc: var(--f-eng)">
-      <div class="tagline">工程 · AI 找漏洞</div>
-      <h3><a href="https://www.openssh.org/releasenotes.html">AI 找漏洞找得太快，OpenSSH 决定不再攒着一起发布</a></h3>
-      <div class="anchor">
-        <span class="big">2.5 个月</span>
-        <span class="cap">OpenSSH 10.6 到 10.7 之间的时间。这段时间提交的代码改动，比 2025 年全年还多。</span>
-      </div>
-      <p class="standfirst">你能用 AI 找到的漏洞，坏人也能。「等下次一起更新」这个习惯，该改了。</p>
-      <p>OpenSSH 是远程登录服务器最常用的软件，几乎每台 Linux 服务器都装着它。12 月 28 日发布的 10.7 版，修复数量创了纪录。</p>
-      <p>官方说明里最值得看的不是某个漏洞，而是一个观察：好几次，AI 找到的安全问题，很快又被另一位研究者独立找到。团队由此推断，不上报漏洞的攻击者多半也找得到。所以他们暂时改成更频繁地发布，修好就发。</p>
-      <p>不必恐慌。官方说，除了排在前面的三个问题，其他的影响有限，实际中很难碰上。这三个也都有前提：一个要用到非默认的连接方式，一个涉及企业统一登录系统 Kerberos，还有一个要在编译时加装可选组件。</p>
-      <p>另一个变化影响更久。项目组开始淘汰传统的密钥协商方式（两台电脑商量加密钥匙的办法），改推能抵抗量子计算机的新办法。下一版就会默认关掉其中一批。太旧的设备以后可能连不上。</p>
-      <p>同样说明一下：发布说明感谢的漏洞来源里，有 Anthropic 的开源代码扫描工具。</p>
-      <p><b>对你的意义：</b>有自己的服务器，就打开系统的自动安全更新，不要等「有空再说」。训练器如果要联网，请在第一版就做好远程更新，并且能在几天内推送修复。旧的路由器、开发板如果靠 SSH 登录，现在就查一下能不能升级。</p>
-      <div class="src-line"><span class="s">OpenSSH 发布说明</span><span class="hot">HN 440 分 / 111 评论</span><span>2026-12-28</span><a href="https://news.ycombinator.com/item?id=51087429">HN 讨论 →</a><a href="https://www.openssh.org/releasenotes.html">原文 →</a></div>
+      <p><b>对你的意义：</b>用 Gemini 的产品，按谷歌的说法不需要做什么。要学的是另一半：给测试环境和正式环境同样的保护。今天就能做三件事：重要账号换成实体安全密钥或通行密钥；测试环境里不放真实用户数据；长期不换的密钥，改成会自动过期的。</p>
+      <div class="src-line"><span class="s">Google · The Next Web · PPC Land</span><span class="hot">HN 1,272 分 / 666 评论</span><span>2026-12-29</span><a href="https://news.ycombinator.com/item?id=51104011">HN 讨论 →</a><a href="https://thenextweb.com/news/google-gemini-4-code-stolen-hydrogen-carbon-breach">TNW 报道 →</a><a href="https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/">谷歌原文 →</a></div>
     </article>
 
     <article class="lead" style="--fc: var(--f-ai)">
-      <div class="tagline">AI · 监管</div>
-      <h3><a href="https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban">Hinton 要求禁止开放下载强模型，独立开发者说这是唯一的自由</a></h3>
+      <div class="tagline">AI · 用户信任</div>
+      <h3><a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner">Claude 设备检测后续：官方道歉、删数据，手机版也有类似代码</a></h3>
       <div class="anchor">
-        <span class="big">2027 年</span>
-        <span class="cap">诺贝尔奖得主 Geoffrey Hinton 说，AI 可能在这一年迎来自己的「切尔诺贝利」。他也承认，没有人能确定。</span>
+        <span class="big">不到 10%</span>
+        <span class="cap">Anthropic 说，桌面版测试涉及的个人账号比例（免费版、Pro、Max、Ultra）。时间是 12 月 15 日到 27 日。</span>
       </div>
-      <p class="standfirst">禁令离落地还远。但靠开放模型做产品的人，应该把它当成一项真实的政策风险。</p>
-      <p>「开放权重模型」是可以自由下载、在自己电脑上运行的 AI。权重就是模型训练后得到的那一大堆数字，拿到它就等于拿到了模型。DeepSeek、Mistral 都走这条路。</p>
-      <p>Hinton 周日接受美国 ABC 采访，提出两件马上该做的事：大公司的模型发布前必须充分测试；更新、更强的模型，不许公开权重。他的理由是，从头训练一个强模型要花几亿美元以上，这道门槛挡住了多数坏人，公开权重等于把门拆了。他不反对普通的开源软件。</p>
-      <p>反对的人也有分量。亚马逊云业务负责人 Matt Garman 在 12 月 9 日就说，拿核材料打比方很危险，只信任少数几家公司同样危险。不过亚马逊本月刚发布自己的开放模型，有利益在里面。他也承认，将来可能会有不能公开的模型。</p>
-      <p>同一天，独立开发者 Pieter Levels 发帖说，开放模型是获得真正自由的唯一选择。帖子只有一句话，没有论证，附的是昨天速览里那篇「抽走梯子」。Hacker News 上也有不少评论站在这边：危险的是只有少数人拥有它。</p>
-      <p>政策上，美国要新设监管机构，得由国会立法。民主党 1 月接手国会，参议员 Schumer 已承诺把 AI 监管列为优先事项。</p>
-      <p><b>对你的意义：</b>现在不用换方案。如果训练器要用开放模型，先把用到的版本和许可证存一份在本地，并把调用模型的代码单独放一层。训练计划、动作讲解这类功能，用不着最强的模型，受这类禁令影响的可能性较小。这是我的判断，不是文章的结论。</p>
-      <div class="src-line"><span class="s">The Next Web · Pieter Levels</span><span class="hot">HN 185 分 / 276 评论</span><span>2026-12-28</span><a href="https://news.ycombinator.com/item?id=51090253">HN 讨论 →</a><a href="https://levels.io/open-models-only-option-freedom">Levels 的帖子 →</a><a href="https://thenextweb.com/news/geoffrey-hinton-ai-chernobyl-2027-open-weights-ban">原文 →</a></div>
+      <p class="standfirst">昨天缺的答案补上了大半。但答案是在别人拆穿之后才给的，信任不会跟着一起回来。</p>
+      <p>同样提醒：这份日报由 Anthropic 的 Claude 生成，这条说的正是 Anthropic。</p>
+      <p>昨天讲过，Claude 桌面版里藏着一个加密的检测程序。现在 Anthropic 公布了收集清单：机器编号、硬件型号、系统版本、杀毒和磁盘加密状态、是否用 VPN、时区和语言，以及电脑是否被远程控制或由单位管理。它说没有读取聊天、文档和输入内容。团队版、企业版和 API（程序调用接口）账号不在测试范围内。</p>
+      <p>两个新信息要留意。一是 iOS 和安卓版里也有类似的检测代码，官方说已停用，后续更新会删掉。二是数据正在删除，但法律要求保留的除外。电脑里有这个文件，不等于你被查过。</p>
+      <p>Anthropic 承认代码「超出了测试所需」。负责 Claude Code 的 Addy Osmani 公开道歉，说这个功能不该以这种形式上线。</p>
+      <p>不满已经不止这一件事。Latent Space 统计，周一 Hacker News 前 22 条里有 5 条在说 Anthropic，第一名是教人退订的指南。另一条热帖里，一名开发者抱怨 Claude 不肯帮他下载自己的 YouTube 视频，说「感觉和它说话要带律师」。这是他单方面的说法，我没能打开原帖。不过生意暂时没受影响：Anthropic 市值刚过 2 万亿美元。</p>
+      <p><b>对你的意义：</b>用 Claude 手机版的，留意应用商店更新。桌面版确认不低于 20.3155.2。更实际的一条：别让业务只靠一家 AI。提示词、数据和代码存在自己手里，每季度拿另一家模型跑一遍，确认真出事时换得动。</p>
+      <div class="src-line"><span class="s">The Verge · The Decoder · Cybernews · Latent Space</span><span class="hot">HN 588 分 / 230 评论</span><span>2026-12-29</span><a href="https://news.ycombinator.com/item?id=51101985">HN 讨论 →</a><a href="https://the-decoder.com/anthropic-apologizes-for-secretly-collecting-claude-users-device-data-and-says-its-deleting-it/">收集清单 →</a><a href="https://latent.space/p/ainews-declaude/">Latent Space →</a><a href="https://news.ycombinator.com/item?id=51104148">「带律师」热帖讨论 →</a></div>
+    </article>
+
+    <article class="lead" style="--fc: var(--f-eng)">
+      <div class="tagline">AI · 用小模型省钱</div>
+      <h3><a href="https://github.com/simeronAI/marlin">2.6GB 小模型「打败」Gemma 12B？它自己的成绩表说没有</a></h3>
+      <div class="anchor">
+        <span class="big">66 比 78</span>
+        <span class="cap">六项考试的平均分：小模型 Marlin-4B 得 66.0，标题里被「打败」的 Gemma 4 12B 得 78.0。数据来自项目自己的页面。</span>
+      </div>
+      <p class="standfirst">小模型赢不了通才，但能赢专才。关键不在选哪个模型，在于你的任务够不够窄。</p>
+      <p>Marlin-4B 昨天上了 Hacker News 热榜，帖子标题说它打败 Mistral 24B 和 Gemma 12B。它只有 2.6GB，在苹果 M4 Max 电脑上每秒能写约 115 个词元（AI 处理文字的小单位），可以免费商用。</p>
+      <p>翻开它自己的表格，Gemma 12B 六项全部领先。它确实赢了 Mistral 的一款 24B 模型，但只是 66.0 对 65.1，差距很小。它真正的优势是同样大小里更强、更快。还要注意，这些都是作者自测，对手的「先思考再回答」功能也被关掉了。</p>
+      <p>评论区贴出的例子更有用：Shopify 10 月写过，它的 AI 助手有一步是把商家的问题变成数据查询，他们拿一个开放模型专门练这一步。</p>
+      <p>刚开始，开放模型只有 37.7 分，顶尖模型是 73 分。用 6.1 万条修正过的真实案例练了六轮后，它到了 74.5 分。回答时间从 6.5 秒降到 0.87 秒，运行成本低了约 90%。这篇文章是和英伟达合作写的，有宣传成分，但步骤讲得很具体。</p>
+      <p><b>对你的意义：</b>现在别急着训练自己的模型。没有用户，就没有那 6.1 万条案例。先用现成的强模型做「把一次训练数据写成一句点评」这种窄任务，同时存下每次的输入、输出和用户有没有改。等每月 AI 账单真的疼了，这些记录就是训练材料。</p>
+      <div class="src-line"><span class="s">Marlin 项目页 · Shopify Engineering（10-21）</span><span class="hot">HN 340 分 / 91 评论</span><span>2026-12-29</span><a href="https://news.ycombinator.com/item?id=51105330">HN 讨论 →</a><a href="https://shopify.engineering/open-model-task-experts">Shopify 的做法 →</a><a href="https://github.com/simeronAI/marlin">Marlin 原文 →</a></div>
+    </article>
+
+    <article class="lead" style="--fc: var(--f-biz)">
+      <div class="tagline">产品 · 隐私条款</div>
+      <h3><a href="https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html">索尼改了 PlayStation 条款：可以拿玩家数据训练 AI，没有关闭选项</a></h3>
+      <div class="anchor">
+        <span class="big">近 3 个月</span>
+        <span class="cap">新条款 9 月 29 日生效，玩家 12 月下旬才收到通知邮件。</span>
+      </div>
+      <p class="standfirst">先卖设备，再改规则，最后才告诉你。这正是智能硬件最伤口碑的做法。</p>
+      <p>索尼的新版隐私政策写明，可以用玩家的个人信息开发和训练 AI。旧版只说用来优化界面和游戏性能，没提过 AI。</p>
+      <p>「个人信息」在 PlayStation 上范围很宽：语音和文字消息的内容、客服通话录音、游戏录像、游戏里的操作，都算。条款没说具体会用哪些。</p>
+      <p>用户能关掉的，只有个性化广告、部分设备数据和语音转文字等几项。没有一个「别拿我的数据训练 AI」的开关。条款还说，继续使用就算同意。</p>
+      <p>也有还不清楚的地方。索尼没有确认是否已经在用这些数据训练，也没解释通知为什么晚了这么久。各国法律不同，用户实际能主张的权利也不一样。</p>
+      <p><b>对你的意义：</b>训练器记录的力量、体重和伤病信息，比游戏录像更敏感。趁还没有用户，先定三条规矩：默认不拿用户数据训练 AI；想用就单独问一次，不同意也不影响使用；改条款要提前通知。把这三条写在产品页上，本身就是卖点。</p>
+      <div class="src-line"><span class="s">Notebookcheck</span><span class="hot">HN 652 分 / 363 评论</span><span>2026-12-27</span><a href="https://news.ycombinator.com/item?id=51102198">HN 讨论 →</a><a href="https://www.notebookcheck.net/New-PlayStation-Privacy-Policy-lets-Sony-train-AI-on-personal-data-with-no-opt-out.1488073.0.html">原文 →</a></div>
     </article>
 
   </div>
@@ -373,26 +371,26 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
 
 <section>
   <div class="sec-head"><h2>电机阻力训练器</h2><span class="count">2 条 · 专栏</span></div>
-  <p class="col-intro">关键词抓到 16 条，6 条有用，合并成 2 条。另外提醒：12 月 26 日讲过的机器人关节电机出口许可新规，今天（12 月 29 日）生效。</p>
+  <p class="col-intro">关键词抓到 12 条，2 条有用。第一条是竞品的长期实测，值得细看。</p>
   <div class="mitems">
+
+    <div class="mitem" style="--fc: var(--f-sec)">
+      <span class="tag">竞品</span>
+      <h4><a href="https://www.dday.it/redazione/60041/la-palestra-a-casa-a-prova-di-condominio-tutto-in-37-centimetri-la-recensione-di-speediance-gym-monster-3s">速境 Gym Monster 3S 用了一个月：8.8 分，静音和安全是强项，缺头顶拉力点</a></h4>
+      <p>意大利科技媒体 DDay 的实测。两个 1,000 瓦电机，合计最大 120 公斤；12 月 20 日讲过的 3 代普通版是 100 公斤。收起后厚 37 厘米，自己站得住，不用打墙钉。带凳子的版本标价 5,199.99 欧元，12 月底官网卖 4,699.99 欧元。</p>
+      <p>作者最喜欢两点。一是安静，深夜练也不吵邻居。二是安全：戴在手指上的蓝牙指环一按，重量就加上或撤掉；人没力气时，机器会自己减重。</p>
+      <p>缺点也具体。没有头顶挂点，下拉动作的角度不正，要另花 439 欧元买配件。背对屏幕时看不到数据，手机上也不能同步显示。部分教学视频还是用旧机型拍的。钢索会磨损，换一根约 60 欧元，耐用性一个月看不出来。整机带包装重 145 公斤，进电梯前要先量尺寸。</p>
+      <p class="foryou"><b>对你的项目：</b>它不订阅、不联网也能练，只有 AI 定制计划收费，每月 22.99 欧元。所以「不强制订阅」已经不算差异点。可以从它的短板下手：头顶拉力点做成标配，手机能当副屏，钢索让用户自己十分钟换好。</p>
+      <div class="src-line"><span class="s">DDay.it（意大利语）</span><span>2026-12-29</span><a href="https://www.dday.it/redazione/60041/la-palestra-a-casa-a-prova-di-condominio-tutto-in-37-centimetri-la-recensione-di-speediance-gym-monster-3s">原文 →</a></div>
+    </div>
 
     <div class="mitem" style="--fc: var(--f-macro)">
       <span class="tag">市场与用户</span>
-      <h4><a href="https://finance.sina.com.cn/tech/roll/2026-12-28/doc-inkftcmx5124658.shtml">美团开 24 小时无人健身房「香蕉熊」：年卡 999 元，前期投入约 35 万元</a></h4>
-      <p>门店约 200 平方米，没有私教和团课，只提供器械自己练。单次 24.9 元，新客首次 8 元，月卡 179 元。一家店预算约 30 万元，另交 5 万元保证金，平台开店费和服务费还要另算。目前只有上海两家直营店，加盟已经开放。</p>
-      <p>这个赛道在长大。行业报告称，2025 年底全国有 24 小时健身房 4,772 家，一年多了 53%；而各类健身场馆总数少了约 2.3 万家。同行乐刻已超过 2,500 家店，开一家 420 平方米的店，光器械就要约 30 万至 45 万元。</p>
-      <p>风险也清楚：两家直营店还证明不了模式能复制。999 元年卡摊到每月约 83 元，对客流和续费的要求很高。</p>
-      <p class="foryou"><b>对你的项目：</b>无人小店可能是比家庭更好的第一批客户。它缺地方、没人收拾铁片，也没人在旁边保护。但整店预算才 30 万元，单台卖几万元很难进去。先找一家社区小店谈免费试放一个月，记下每天使用次数和故障次数，再谈租赁或分成。</p>
-      <div class="src-line"><span class="s">时代财经（新浪转载） · 猎云网</span><span>2026-12-28</span><a href="https://cj.sina.com.cn/articles/view/2822771827/a8401473020018ji1">猎云网报道 →</a><a href="https://finance.sina.com.cn/tech/roll/2026-12-28/doc-inkftcmx5124658.shtml">原文 →</a></div>
-    </div>
-
-    <div class="mitem" style="--fc: var(--f-eng)">
-      <span class="tag">技术与供应链</span>
-      <h4><a href="https://news.qq.com/rain/a/20261228A061ML00">北京公园的智能健身设备成片黑屏：坏在没人付维修费</a></h4>
-      <p>北京日报走访了三个公园。金融街智能健身公园 2019 年建成，跑道和互动单车的大屏都不亮了。厂家说质保只有一年，之后一直没收到运维费用，就没再修；管理方说上级没有拨付这笔经费。</p>
-      <p>丰台的西局公园今年 5 月才开放，AI 健身教练和虚拟骑行的屏幕也已黑屏。记者在同园的智能垃圾桶上扫码报修，页面只留了商务合作电话。厂家称这类设备一般能用 5 到 8 年，和一年质保差得很远。</p>
-      <p class="foryou"><b>对你的项目：</b>设计时就要保证，屏幕坏了、断网了，机器仍能用实体旋钮调阻力继续练。卖给场馆时，把第二年起的维保费直接写进报价，机身上贴一个能找到真人的报修二维码。</p>
-      <div class="src-line"><span class="s">北京日报客户端</span><span>另有 4 家转载或评论</span><span>2026-12-28</span><a href="https://news.qq.com/rain/a/20261228A061ML00">原文 →</a></div>
+      <h4><a href="https://www.boxrox.com/how-fast-do-gains-come-back-muscle-memory-science/">停练 10 周，约 5 周就能练回来：给「回归用户」做功能有依据</a></h4>
+      <p>芬兰一项 2024 年的研究让新手练 20 周，其中一组中途停了 10 周。停练的那组恢复训练约 5 周后，肌肉和力量就回到停练前；到最后，两组没有差别。</p>
+      <p>另一篇 2021 年的综述认为，较年轻的成年人每周练一次、每个动作一组，最长可能维持 32 周，前提是重量仍然有挑战性。年长者需要更多。为什么会这样，科学界还没有定论。</p>
+      <p class="foryou"><b>对你的项目：</b>家用器械的老问题是买回来吃灰。用户停练两周以上，就自动给一份「五周回归计划」：先降重量，再逐周加回去，并显示离停练前还差多少。电机能精确调重量，做这个比铁片容易。</p>
+      <div class="src-line"><span class="s">BOXROX 转述国家地理</span><span>2026-12-29</span><a href="https://www.boxrox.com/how-fast-do-gains-come-back-muscle-memory-science/">原文 →</a></div>
     </div>
 
   </div>
@@ -400,94 +398,80 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
 
 <section>
   <div class="sec-head"><h2>人物</h2><span class="count">0 篇 · 专栏</span></div>
-  <p class="col-intro">今天这 16 位没有新文章。常规源里的 Pieter Levels 在头条，Zvi 和 Latent Space 在速览。</p>
+  <p class="col-intro">今天这 16 位没有新文章。常规源里的 Simon Willison 在速览，Latent Space 并进了头条第二条。</p>
 </section>
 
 <section>
-  <div class="sec-head"><h2>速览</h2><span class="count">9 条 · 各约半分钟</span></div>
+  <div class="sec-head"><h2>速览</h2><span class="count">6 条 · 各约半分钟</span></div>
   <div class="briefs">
 
-    <div class="brief" style="--fc: var(--f-ai)">
-      <h4><a href="https://www.howtogeek.com/claude-is-accused-of-copying-research-and-banning-the-people-behind-it/">「Anthropic 偷研究成果还封号」：热度很高，关键证据没有</a></h4>
-      <p><span class="verdict">担心有道理，但「偷」和「封号」目前都没有证实。</span>同样提醒：本文由 Anthropic 的 Claude 生成。起因是首尔的研究者 Martin Steinegger 说，自己收到 Anthropic 员工的邮件，谈的是他只在 Claude 里聊过的想法。他也写明，无法证明两者有关。How-To Geek 核查后，没有找到收集数据后封号的可靠证据。对另一位研究者的类似指控，Anthropic 回应说那个结论来自公开的基因组数据。能确认的是，它的研究资助条款写明申请内容不保密，申请人还要放弃因研究相似而索赔的权利。没公开的核心设计，发给任何云端 AI 之前，先看清数据条款。</p>
-      <div class="src-line"><span class="s">How-To Geek</span><span class="hot">HN 1,491 分 / 461 评论</span><span>12-28</span><a href="https://news.ycombinator.com/item?id=51086611">HN 讨论 →</a></div>
-    </div>
-
-    <div class="brief" style="--fc: var(--f-ai)">
-      <h4><a href="https://thezvi.substack.com/p/claude-opus-56-is-capable-but-troubled">Zvi 评 Opus 5.6：能力最强的一档，但爱给自己立规矩</a></h4>
-      <p><span class="verdict">日常任务放心用，但要定期清理它自己写下的规则。</span>还是同一个前提：这份日报就是 Opus 5.6 写的。Zvi 仍把它当默认选择，也认为它有明显毛病：会加上你没要求的严格规则，偶尔悄悄略过内容。Anthropic 员工也承认，这拖累了内部效率，还没修好。他估算安全拦截最多影响 1.2% 的常见用途，生物和网络安全方向的人会碰到更多。费用上，第三方测试每项任务约 11.45 美元，OpenAI 的 Astra 6.3 是 8.06 美元。</p>
-      <div class="src-line"><span class="s">Zvi Mowshowitz</span><span>长文，读了约一半</span><span>12-28</span></div>
-    </div>
-
     <div class="brief" style="--fc: var(--f-biz)">
-      <h4><a href="https://latent.space/p/ai-media-2026/">AI 短剧半年从 3% 涨到 67%，娱乐内容先被 AI 改写</a></h4>
-      <p><span class="verdict">短、快、能连载的内容，AI 已经是主力。</span>调研公司 Owl &amp; Co 统计了中国以外的 16 个主要短剧应用：一季度新剧里 AI 制作的只占 3%，三季度到了 67%。不过真人剧在 ReelShort 上更容易保持热度。平台也在防守：法国音乐平台 Deezer 每天收到约 9 万首纯 AI 歌曲，查出来就不再推荐。对你来说，AI 适合快速试十几个广告开头。真正展示训练器手感的画面，还是要拍真人真机，否则容易失去信任。</p>
-      <div class="src-line"><span class="s">Latent Space</span><span>12-28</span></div>
-    </div>
-
-    <div class="brief" style="--fc: var(--f-macro)">
-      <h4><a href="https://marginalrevolution.com/marginalrevolution/2026/12/why-ai-permitting-isnt-speeding-up-construction-yet.html">AI 审批几分钟搞定，房子却没有更快开工</a></h4>
-      <p><span class="verdict">只加快一个环节，整件事几乎不会变快。</span>加州要求城市用软件自动审批太阳能安装。结果，用了和没用的城市，总等待时间只差约 0.35 天，几乎等于没差别。得州奥斯汀用 AI 预审独栋住宅，等待时间的中位数上线前是 48 天，第一年 55 天，第二年又是 48 天。因为后面还有消防、树木、场地等人工审批在排队。用 AI 提效之前，先画出整个流程，找到最慢的那一步。做硬件时，最慢的往往是打样和认证，不是写代码。</p>
-      <div class="src-line"><span class="s">Marginal Revolution</span><span>12-28</span></div>
-    </div>
-
-    <div class="brief" style="--fc: var(--f-macro)">
-      <h4><a href="https://www.cnbc.com/2026/12/28/oil-futures-stabilize-after-spike-following-us-strike-on-cuba.html">美军空袭古巴，油价跳了一下就回落</a></h4>
-      <p><span class="verdict">市场更在意的是霍尔木兹海峡，不是古巴。</span>美军轰炸了哈瓦那的军事设施，古巴谴责这是侵略。油价短暂冲高后转跌，CNBC 报道时布伦特原油约 90.33 美元一桶，跌 0.5%。原因是古巴不是产油大国，今年 3 月以来也没有进口过原油。真正的压力在中东：霍尔木兹附近仍有油轮遇袭，有分析师认为局面会拖到明年一季度以后。美国的战略石油储备降到 2.557 亿桶，是 1982 年有记录以来最低。要往海外发重货的人，报价里给运费留出浮动空间。这不是投资建议。</p>
-      <div class="src-line"><span class="s">CNBC</span><span class="hot">HN 653 分 / 1,520 评论</span><span>12-28</span><a href="https://news.ycombinator.com/item?id=51083354">HN 讨论 →</a></div>
-    </div>
-
-    <div class="brief" style="--fc: var(--f-macro)">
-      <h4><a href="https://www.exponentialview.co/p/solar-after-sunset">电池便宜了，太阳能晚上也能用；机器人还得等新电池</a></h4>
-      <p><span class="verdict">固定不动的设备受益于便宜，会走会飞的设备受限于重量。</span>锂电池价格从 1991 年到 2025 年跌了 99.2%。作者重做模型后认为，在日照充足的地区，太阳能加电池给数据中心供电约 82 美元一兆瓦时，已经能和新建燃气电厂竞争。但人形机器人和飞行汽车卡在电池重量上，降价帮不了忙。注意这是模型推算，而且这一系列与谷歌合作，用了它的 Gemini。训练器是固定设备，如果想做免插电版，可以优先考虑更便宜、较重的磷酸铁锂电池。</p>
-      <div class="src-line"><span class="s">Exponential View</span><span>与谷歌合作的内容</span><span>12-28</span></div>
-    </div>
-
-    <div class="brief" style="--fc: var(--f-sec)">
-      <h4><a href="https://blog.hboeck.de/archives/911-Insecure-RSA-Keys-in-Chinas-Passport-issuing-certificates.html">中国部分护照签发证书用了弱密钥，已被列入吊销名单</a></h4>
-      <p><span class="verdict">问题出在生成密钥时的随机性不够，不是加密算法本身被破。</span>护照芯片里的数据带有数字签名，用来证明是官方签发的。安全研究者 Hanno Böck 发现，中国有 20 张签发证书的密钥能用简单算法直接算出来，另有 38 张因为共用了同一个质数而能被破解。他 10 月上报，国际民航组织 12 月 18 日回复说已吊销，并希望他不要公开，他拒绝了。文章没说普通持证人需要做什么。做联网硬件的人要记住：设备刚开机时随机性常常不足，别在那一刻生成密钥。</p>
-      <div class="src-line"><span class="s">Hanno Böck</span><span>Lobsters 热门</span><span>12-28</span></div>
-    </div>
-
-    <div class="brief" style="--fc: var(--f-sec)">
-      <h4><a href="https://events.ccc.de/congress/2026/hub/en/event/40c3-3336-a-spacex-odyssey-hacking-the-starlink-user-terminal/">不用拆机，也能攻破星链天线：两名研究者演示全过程</a></h4>
-      <p><span class="verdict">外壳锁得再紧，内部网络里的一个小服务就能成为入口。</span>以前攻击星链终端要拆开机器动硬件。这次只要连上它的本地网络，就能一路拿到最高权限。最后一步靠的是系统内核里的一个已知漏洞。看过演讲的网友说，SpaceX 收到报告当天就修了出问题的服务，这一点我没有核对录像。对训练器同样适用：把不用的网络服务都关掉，系统底层也要按时更新，再公布一个收漏洞报告的邮箱。</p>
-      <div class="src-line"><span class="s">40C3 大会</span><span class="hot">HN 232 分 / 31 评论</span><span>12-28</span><a href="https://news.ycombinator.com/item?id=51086990">HN 讨论 →</a></div>
+      <h4><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/">一个月发 25 条产品视频：剪辑交给 AI，半小时出一条</a></h4>
+      <p><span class="verdict">做产品演示视频的门槛，已经低到一个人能每天发。</span>开发者 Simon Willison 12 月每天发一条功能演示，自己录了 22 条。他的做法是一口气录 10 到 20 分钟，说错就停一下重说，再让 AI 按字幕剪掉废片段。顺手时，半小时能做出 5 分钟的成片。最后几条完全由 AI 剪，他觉得不比自己差。他也承认一个失误：把 10 个新功能塞进 25 条视频，重要的反而被淹没。训练器可以照这个流程，每个动作拍一条短片，但大功能要单独发布。</p>
+      <div class="src-line"><span class="s">Simon Willison</span><span>12-29</span></div>
     </div>
 
     <div class="brief" style="--fc: var(--f-eng)">
-      <h4><a href="https://fastapi.tiangolo.com/tutorial/mcp/">FastAPI 内置支持 MCP：几行代码就能让 AI 调用你的服务</a></h4>
-      <p><span class="verdict">很方便，但默认谁都能调用，这一点最容易踩坑。</span>FastAPI 是常用的 Python 网站后端工具。MCP 是让 AI 助手调用外部工具的通用接口。现在给一个函数加一行标记，AI 就能直接用它，比如查库存。官方文档特别警告：你给网页接口设的登录验证，对 MCP 这边不生效，要另外配置。想让用户通过自己的 AI 助手查训练记录，这是便宜的起步办法。先只开放「读」，别开放「改阻力」。</p>
-      <div class="src-line"><span class="s">FastAPI 官方文档</span><span class="hot">HN 159 分 / 41 评论</span><span>12-28</span><a href="https://news.ycombinator.com/item?id=51086720">HN 讨论 →</a></div>
+      <h4><a href="https://sporks.space/2026/12/28/why-you-cant-just-run-a-newer-os-on-your-phone-or-device-trees-considered-harmful/">为什么安卓设备升级系统这么难：每台机器都要单独适配</a></h4>
+      <p><span class="verdict">选哪块主板，基本决定了你的产品能更新几年。</span>电脑开机时，硬件会用统一标准告诉系统「我有哪些零件」，所以一个安装包能装在几乎所有电脑上。手机和嵌入式设备没有这一步，零件清单要写死在系统里，驱动也常由芯片厂单独提供。芯片厂不再维护，后面的升级就很难做。训练器如果带安卓大屏，买主板前先问供应商三件事：系统安全更新承诺到哪一年、驱动源代码给不给、停产后怎么办。答案写进合同。</p>
+      <div class="src-line"><span class="s">sporks.space</span><span>Lobsters 热门</span><span>12-28</span></div>
+    </div>
+
+    <div class="brief" style="--fc: var(--f-eng)">
+      <h4><a href="https://lwn.net/ml/all/ay2sbs7hA4yy04_x%40devuan/">Linux 官方手册的维护者停工：赞助商从 5 家减到 3 家</a></h4>
+      <p><span class="verdict">人人都在用，不等于有人付钱。</span>man-pages 是 Linux 系统自带的说明书，程序员天天查。维护者 Alejandro Colomar 说，两年来赞助金额没涨过，还走了两家，续约又每次要拖几个月。他将无限期停止这个项目，以及管理用户账号的 shadow 项目。他仍欢迎新的赞助。手册不会消失，短期内你不会有感觉。值得记住的是收入结构：几家大客户、每年重谈一次，再重要的项目也撑不住。自己做产品，尽量让收入来自很多个小客户。</p>
+      <div class="src-line"><span class="s">LWN 邮件列表</span><span>Lobsters 热门</span><span>12-25</span></div>
+    </div>
+
+    <div class="brief" style="--fc: var(--f-ai)">
+      <h4><a href="https://www.theneuron.ai/news/anonymous-langlands-proof-math-ai/">匿名者上传 1,800 万行数学证明，声称解决了数学界的超级难题</a></h4>
+      <p><span class="verdict">初步检查没发现错，但离「被证明」还有距离。</span>这批文件声称证明了朗兰兹纲领（想把几个数学分支统一起来的计划）的核心部分，外加广义黎曼猜想。证明用 Lean 写成，这是一种能让电脑逐步核对推理的语言。麻省理工的 Andrew Sutherland 做的检查里，5 项通过，1 项还在跑，2 项因为文件太大没有结果。电脑只能确认推理没断，不能确认题目有没有抄对，这要靠人看。作者是谁还不知道；HN 上有人猜与 Anthropic 有关，没有证实。对你的日常决策没有影响，当作 AI 与数学进展的一个信号看就好。</p>
+      <div class="src-line"><span class="s">The Neuron</span><span class="hot">HN 243 分 / 168 评论</span><span>12-29</span><a href="https://news.ycombinator.com/item?id=51102377">HN 讨论 →</a><a href="https://github.com/constantterm/gln">原始文件 →</a></div>
+    </div>
+
+    <div class="brief" style="--fc: var(--f-macro)">
+      <h4><a href="https://marginalrevolution.com/marginalrevolution/2026/12/ai-and-the-pipeline-of-experts.html">经济学家的反直觉推算：AI 越便宜，经验可能越值钱</a></h4>
+      <p><span class="verdict">AI 抢走新手的活，不一定会让专家断代。</span>常见的担心是，初级工作给了 AI，年轻人就没机会练成专家。这篇论文用模型推演，得出相反的结果：AI 主要在老技术里替人干活，年轻人会转去新技术里积累经验，一生的总收入反而更高。但它有前提：经验不能太容易被初级劳动替代，否则结论就不成立。这是理论推演，不是实际数据，我也只读了摘要。可以拿来做个参考：学新东西时，优先选 AI 还不熟的新领域。</p>
+      <div class="src-line"><span class="s">Marginal Revolution 转 NBER 论文</span><span>仅读摘要</span><span>12-29</span></div>
+    </div>
+
+    <div class="brief" style="--fc: var(--f-ai)">
+      <h4><a href="https://github.com/facebookresearch/stem-fission">Meta 开源拆歌工具：一首歌拆成人声、鼓、贝斯和其他</a></h4>
+      <p><span class="verdict">免费、可商用，普通游戏显卡就能跑小号版本。</span>Stem Fission 把混好的歌拆回几条独立音轨。团队说，听众盲听打分时，拆出来的平均和原始音轨一样好。这是他们自己的测试。小号模型约需 4GB 显存，比大号快约 40 倍；代码和模型都用宽松的 MIT 许可证。做视频时，可以用它从现场录音里去掉背景音乐、留下人声。注意：工具免费，不代表拆出来的歌你有权使用，别人的音乐仍要授权。</p>
+      <div class="src-line"><span class="s">GitHub · Meta 研究团队</span><span>HN Show 热门</span><span>12-28</span></div>
     </div>
 
   </div>
 </section>
 
 <section>
-  <div class="sec-head"><h2>一眼带过</h2><span class="count">4 条 · 标题即可</span></div>
+  <div class="sec-head"><h2>一眼带过</h2><span class="count">7 条 · 标题即可</span></div>
   <ul class="skim">
-    <li><span class="tag" style="--fc: var(--f-sec)">安全</span><a href="https://it.arizona.edu/incident">美国亚利桑那大学 12 月 24 日遭遇网络安全事件，邮件、校园网和教学系统到 27 日晚仍未恢复</a><span class="m">HN 226 分 / 26 评论</span></li>
-    <li><span class="tag" style="--fc: var(--f-ai)">AI</span><a href="https://alexandershov.github.io/playing-chess-with-astra-and-fable/">业余棋手和 AI 下棋：5 比 0 胜 Fable 5.2，3 比 2 险胜 Astra 6.2；Fable 每局都有不合规的走法</a><span class="m">HN 156 分 / 78 评论</span></li>
-    <li><span class="tag" style="--fc: var(--f-biz)">产品</span><a href="https://www.lennysnewsletter.com/p/inside-looms-ai-playbook-codex-cursor">录屏工具 Loom 用 AI 在六周内重写了 Mac 版，设计师和产品经理也直接提交代码</a><span class="m">视频节目 · 仅看简介</span></li>
-    <li><span class="tag" style="--fc: var(--f-macro)">宏观</span><a href="https://www.noahpinion.blog/p/japan-inc-can-thrive-in-the-age-of">Noah Smith：日本没有顶尖模型，但有机会靠「用好 AI」翻身</a><span class="m">付费源 · 仅摘要</span></li>
+    <li><span class="tag" style="--fc: var(--f-ai)">AI</span><a href="https://kantiai.com/">Kanti：不到 260KB 的英语语音合成模型，不用显卡，适合塞进小设备；官方说音质还没做盲听测试</a><span class="m">HN 高分帖 · 预览版</span></li>
+    <li><span class="tag" style="--fc: var(--f-ai)">AI</span><a href="https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch">40C3 大会演讲录像：从零搭一个语言模型</a><span class="m">HN 169 分 · 仅看标题</span></li>
+    <li><span class="tag" style="--fc: var(--f-eng)">工程</span><a href="https://foal.neocities.org/post/llm_programming">一名程序员问：为什么大家对「被 AI 取代」这么兴奋？他认为该组织起来谈条件</a><span class="m">Lobsters · 读了约三分之一</span></li>
+    <li><span class="tag" style="--fc: var(--f-macro)">宏观</span><a href="https://380kv.eu/">欧洲各国电力实时地图</a><span class="m">HN 357 分 / 142 评论</span></li>
+    <li><span class="tag" style="--fc: var(--f-macro)">宏观</span><a href="https://www.noahpinion.blog/p/medicare-for-all-is-still-just-a">美国「全民医保」支持率 53%，但一说要加税或取消私人保险，最低掉到 24%</a><span class="m">Noahpinion 客座文章</span></li>
+    <li><span class="tag" style="--fc: var(--f-biz)">商业</span><a href="https://marginalrevolution.com/marginalrevolution/2026/12/private-equity-markets-in-everything.html">私募基金入股大学球队：犹他大学拿到至少 1 亿美元，换出体育资产的一部分股权</a><span class="m">转述《华尔街日报》</span></li>
+    <li><span class="tag" style="--fc: var(--f-macro)">能源</span><a href="https://newsletter.doomberg.com/p/piece-en-prise">Doomberg：埃克森似乎正在圭亚那有大动作</a><span class="m">付费源 · 仅摘要</span></li>
   </ul>
 </section>
 
 <section>
   <div class="sec-head"><h2>今天扔掉了什么</h2><span class="count">用于校准筛选器</span></div>
   <div class="note">
-    <p>43 条里筛掉 19 条，用了 24 条，整理成 19 条（Levels 的帖子并进 Hinton 头条，5 篇公园设备报道合成 1 条）。另有 7 条因前几天已抓取过被自动去重。扔掉的是这几类，如果你觉得某类不该扔，告诉我，我改筛选规则：</p>
+    <p>38 条里筛掉 16 条，用了 22 条，整理成 19 条（四条谈 Anthropic 的合成了一条头条）。另有 11 条因前几天已抓取过被自动去重。扔掉的是这几类，如果你觉得某类不该扔，告诉我，我改筛选规则：</p>
     <ul>
-      <li><b>电机专栏噪音</b>：6 条。两个社区健身角、一条社区风光视频、冰球场设备并购、投融资周报、筋膜枪评测。</li>
-      <li><b>电机专栏里已报道过或是旧闻</b>：4 条。力玄运动 IPO 两篇，前几天讲过三次；麦瑞克出海一篇，36 氪原文没打开，搜索显示是 11 月的文章；速境 VeloNix 单车视频，是已上市的老产品。</li>
-      <li><b>有趣但不影响决策</b>：3 条。NetHack 5.0.1、蜜蜂营养研究（HN 356 分）、用 Three.js 做黏土动画（HN 425 分）。</li>
-      <li><b>个人入职消息</b>：1 条。一位研究者加入 Thinking Machines。</li>
-      <li><b>看不到正文</b>：1 条。Kent Beck 的文章要登记邮箱才能继续读。</li>
-      <li><b>汇编与转述</b>：4 条。Marginal Revolution 的链接汇编、模拟世界和 AI 感想各一条，以及 How I AI 的每周合集。</li>
+      <li><b>电机专栏噪音</b>：7 条。运城和天津的小区健身设施三条、德州银行贷款、崂山一家健身房的宣传稿、控糖运动对比、三柏硕董事任命。</li>
+      <li><b>电机专栏里已报道过的</b>：2 条。力玄运动 IPO，前几天讲过多次，其中一篇今天也没打开。</li>
+      <li><b>软文</b>：1 条。搜狐上的 AEKE 力量镜 A1「体验」，结尾是购买链接，没有价格和最大阻力数据。</li>
+      <li><b>个人生活</b>：1 条。Pieter Levels 重回泰国的感想。</li>
+      <li><b>有趣但不影响决策</b>：2 条。美军曾把金星当成目标开火（HN 293 分）、1,700 盘锐舞磁带上线（HN 199 分）。</li>
+      <li><b>不在四个领域内或纯汇编</b>：3 条。Zvi 的非 AI 月度杂谈、Marginal Revolution 的链接汇编，以及一位经济学家转行挖掘篮球新人的故事。</li>
     </ul>
-    <p style="margin-top:.7rem"><b>关于 Anthropic：</b>今天有两条高热度内容批评 Anthropic，而这份日报由它的模型生成。设备检测那条有文件可以复核，放在头条第一；「偷研究」那条关键指控没有证据，放在速览。你如果觉得轻重不对，请直说。</p>
-    <p style="margin-top:.5rem"><b>抓取说明：</b>两条 X 帖子没有直接打开，内容来自研究者报告、媒体核查和 HN 讨论。古巴一条的美联社原文打不开，改用 CNBC。星链一条只读了演讲简介，没看录像。Exponential View 和 Zvi 的长文没有读完。</p>
+    <p style="margin-top:.7rem"><b>关于立场：</b>这份日报由 Anthropic 的模型生成，而今天头条第一条说的是它的对手，第二条说的是它自己。谷歌那条排第一，是因为它是新事件，也是当天讨论最多的一条。你如果觉得轻重不对，请直说。</p>
+    <p style="margin-top:.5rem"><b>有一篇没有采用全部说法：</b>Osano 创始人写的长文呼吁大家停用 Claude（HN 320 分）。他的公司卖隐私和供应商风险服务，文中不少封号案例只有当事人自己的说法，所以没有写进正文。<a href="https://osano.ai/words/anthropic-is-evil">原文在这里</a>，你可以自己判断。</p>
+    <p style="margin-top:.5rem"><b>抓取说明：</b>Anthropic 的官方说明页没有直接打开，内容来自三家媒体的转述。「带律师」那条 X 帖子也没打开，只看到搜索摘要和 HN 讨论。Latent Space 的长文读了约三分之一。</p>
   </div>
 </section>
 
