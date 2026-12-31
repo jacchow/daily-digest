@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Anthropic 与开发者、开源社区的冲突</title>
+<meta name="claude:search" content="Tracking page for one ongoing story in the daily digest: the core question, current judgment, what to watch next, and a dated timeline of developments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* 布局：杂志前厅式三档节奏 —— 头条（大数字锚点 + 长述评）/ 速览（领域色条）/ 清单。
+   配色为冷调纸面 + 靛青主色，五个领域各有一支低饱和标识色。 */
+:root {
+  --paper:      #f7f7f5;
+  --surface:    #ffffff;
+  --sunken:     #f0f0ed;
+  --ink:        #17191c;
+  --ink-soft:   #5b6168;
+  --ink-faint:  #8d9399;
+  --rule:       #d9dad6;
+  --rule-soft:  #e8e8e4;
+  --accent:     #1e5f6e;
+  --accent-soft:#e3eef0;
+
+  --f-ai:    #1e5f6e;
+  --f-eng:   #3f6b4a;
+  --f-sec:   #8c3b2e;
+  --f-biz:   #8a5a12;
+  --f-macro: #6b3f5f;
+
+  --display: "Newsreader", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", Georgia, serif;
+  --body: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:#131517; --surface:#1a1d20; --sunken:#1f2327;
+    --ink:#e8e9e6; --ink-soft:#a8aeb2; --ink-faint:#787f84;
+    --rule:#2d3135; --rule-soft:#24282c;
+    --accent:#6fb8c6; --accent-soft:#1d3238;
+    --f-ai:#6fb8c6; --f-eng:#86bf95; --f-sec:#e09182; --f-biz:#d6a860; --f-macro:#c79dbb;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper:#131517; --surface:#1a1d20; --sunken:#1f2327;
+  --ink:#e8e9e6; --ink-soft:#a8aeb2; --ink-faint:#787f84;
+  --rule:#2d3135; --rule-soft:#24282c;
+  --accent:#6fb8c6; --accent-soft:#1d3238;
+  --f-ai:#6fb8c6; --f-eng:#86bf95; --f-sec:#e09182; --f-biz:#d6a860; --f-macro:#c79dbb;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--body); font-size: 16.5px; line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 46rem; margin: 0 auto; padding: 2.5rem 1.25rem 5rem; }
+
+/* ---------- 报头 ---------- */
+.masthead { border-bottom: 2px solid var(--ink); padding-bottom: 1rem; }
+.masthead h1 {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(2.1rem, 7vw, 3.1rem); letter-spacing: -.015em;
+  margin: 0; text-wrap: balance;
+}
+.dateline {
+  display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; margin-top: .75rem;
+  font-family: var(--mono); font-size: .74rem; letter-spacing: .04em;
+  text-transform: uppercase; color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.dateline b { color: var(--ink-soft); font-weight: 500; }
+.dateline a { color: var(--accent); }
+
+/* ---------- 章节 ---------- */
+section { margin-top: 3rem; }
+.sec-head {
+  display: flex; align-items: baseline; gap: .75rem;
+  border-bottom: 1px solid var(--rule); padding-bottom: .4rem; margin-bottom: 1.5rem;
+}
+.sec-head h2 {
+  font-family: var(--display); font-size: 1.4rem; font-weight: 600;
+  margin: 0; letter-spacing: -.005em;
+}
+.sec-head .count {
+  font-family: var(--mono); font-size: .72rem; color: var(--ink-faint);
+  font-variant-numeric: tabular-nums; margin-left: auto; white-space: nowrap;
+}
+
+/* ---------- 今日三句话 ---------- */
+.lede { display: flex; flex-direction: column; gap: 1rem; }
+.lede-item { display: grid; grid-template-columns: 1.9rem 1fr; }
+.lede-item .n {
+  font-family: var(--display); font-size: 1.45rem; font-weight: 700;
+  color: var(--accent); line-height: 1.25; font-variant-numeric: tabular-nums;
+}
+.lede-item p { margin: 0; font-size: 1.05rem; }
+
+/* ---------- 头条 ---------- */
+.leads { display: flex; flex-direction: column; gap: 2.5rem; }
+.lead { border-top: 3px solid var(--fc, var(--accent)); padding-top: 1.1rem; }
+.lead .tagline {
+  font-family: var(--mono); font-size: .68rem; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--fc, var(--accent)); margin-bottom: .5rem;
+}
+.lead h3 {
+  font-family: var(--display); font-size: 1.6rem; font-weight: 700;
+  line-height: 1.3; margin: 0 0 .5rem; letter-spacing: -.01em; text-wrap: balance;
+}
+.lead h3 a { color: var(--ink); text-decoration: none; }
+.lead h3 a:hover { color: var(--fc, var(--accent)); }
+
+.anchor {
+  display: flex; align-items: baseline; gap: .6rem; flex-wrap: wrap;
+  margin: 1rem 0; padding: .8rem 1rem;
+  background: var(--sunken); border-left: 3px solid var(--fc, var(--accent));
+}
+.anchor .big {
+  font-family: var(--display); font-weight: 700;
+  font-size: clamp(2.2rem, 9vw, 3.1rem); line-height: 1;
+  color: var(--fc, var(--accent)); font-variant-numeric: tabular-nums;
+  letter-spacing: -.02em;
+}
+.anchor .cap { font-size: .9rem; color: var(--ink-soft); flex: 1 1 10rem; min-width: 0; }
+
+.standfirst {
+  font-size: 1.08rem; font-weight: 600; line-height: 1.6;
+  margin: 0 0 .9rem; color: var(--ink); text-wrap: pretty;
+}
+.lead p { margin: 0 0 .85rem; }
+.lead p:last-child { margin-bottom: 0; }
+
+blockquote {
+  margin: 1.1rem 0; padding: .2rem 0 .2rem 1rem;
+  border-left: 2px solid var(--rule); color: var(--ink-soft);
+}
+blockquote .orig {
+  font-family: var(--display); font-style: italic; font-size: 1rem;
+  display: block; margin-bottom: .3rem; color: var(--ink);
+}
+blockquote cite {
+  display: block; margin-top: .4rem; font-style: normal;
+  font-family: var(--mono); font-size: .7rem; color: var(--ink-faint);
+}
+
+.src-line {
+  display: flex; flex-wrap: wrap; gap: .3rem .8rem; margin-top: 1rem;
+  padding-top: .6rem; border-top: 1px solid var(--rule-soft);
+  font-family: var(--mono); font-size: .71rem; color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.src-line .s { color: var(--ink-soft); }
+.src-line .hot { color: var(--f-biz); }
+.src-line a { color: var(--accent); }
+
+/* ---------- 速览 ---------- */
+.briefs { display: flex; flex-direction: column; gap: 1.5rem; }
+.brief { padding-left: .85rem; border-left: 3px solid var(--fc, var(--accent)); }
+.brief h4 {
+  margin: 0 0 .25rem; font-size: 1.02rem; font-weight: 600;
+  line-height: 1.45; text-wrap: balance;
+}
+.brief h4 a { color: var(--ink); text-decoration: none; }
+.brief h4 a:hover { color: var(--fc, var(--accent)); }
+.brief .verdict { font-weight: 600; color: var(--ink); }
+.brief p { margin: 0; font-size: .95rem; color: var(--ink-soft); }
+.brief .src-line { margin-top: .5rem; padding-top: .35rem; border: none; }
+
+/* ---------- 清单 ---------- */
+.skim { list-style: none; margin: 0; padding: 0; }
+.skim li {
+  padding: .55rem 0; border-bottom: 1px solid var(--rule-soft);
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem .6rem;
+}
+.skim li:last-child { border-bottom: none; }
+.skim a { color: var(--ink); text-decoration: none; font-size: .96rem; }
+.skim a:hover { color: var(--accent); text-decoration: underline; }
+.skim .tag {
+  font-family: var(--mono); font-size: .64rem; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--fc, var(--ink-faint));
+  border: 1px solid currentColor; padding: 0 .3rem; border-radius: 2px;
+}
+.skim .m {
+  margin-left: auto; font-family: var(--mono); font-size: .7rem;
+  color: var(--ink-faint); font-variant-numeric: tabular-nums;
+}
+
+/* ---------- 专栏（人物 / 电机阻力训练器） ---------- */
+.col-intro { margin: -.75rem 0 1.25rem; font-size: .88rem; color: var(--ink-faint); }
+.pcards, .mitems { display: flex; flex-direction: column; gap: 1.6rem; }
+.pcard {
+  background: var(--surface); border: 1px solid var(--rule);
+  border-top: 3px solid var(--fc, var(--accent)); padding: 1rem 1.1rem .4rem;
+}
+.pcard .who {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .15rem .6rem;
+  font-size: .84rem; color: var(--ink-faint); margin-bottom: .35rem;
+}
+.pcard .who b { font-family: var(--display); font-size: 1.08rem; font-weight: 600; color: var(--fc, var(--accent)); }
+.pcard h4, .mitem h4 { margin: 0 0 .5rem; font-size: 1.06rem; font-weight: 600; line-height: 1.45; text-wrap: balance; }
+.pcard h4 a, .mitem h4 a { color: var(--ink); text-decoration: none; }
+.pcard h4 a:hover, .mitem h4 a:hover { color: var(--fc, var(--accent)); }
+.pcard > p { margin: 0 0 .75rem; font-size: .96rem; }
+.take {
+  display: grid; grid-template-columns: 4.4rem 1fr; gap: .15rem .75rem;
+  padding: .6rem 0; border-top: 1px dashed var(--rule); font-size: .93rem;
+}
+.take .k { font-family: var(--mono); font-size: .68rem; letter-spacing: .06em; color: var(--ink-faint); padding-top: .25rem; }
+.take p { margin: 0; }
+.fit {
+  display: inline-block; margin-right: .4rem; padding: 0 .35rem;
+  font-family: var(--mono); font-size: .66rem; border: 1px solid currentColor; border-radius: 2px;
+}
+.fit.yes { color: var(--f-eng); }
+.fit.partial { color: var(--f-biz); }
+.fit.no { color: var(--f-sec); }
+.pcard .src-line { margin-top: 0; }
+
+.mitem { padding-left: .85rem; border-left: 3px solid var(--fc, var(--accent)); }
+.mitem .tag {
+  display: inline-block; margin-bottom: .3rem;
+  font-family: var(--mono); font-size: .64rem; letter-spacing: .08em;
+  color: var(--fc, var(--ink-faint)); border: 1px solid currentColor; padding: 0 .3rem; border-radius: 2px;
+}
+.mitem p { margin: 0 0 .45rem; font-size: .95rem; color: var(--ink-soft); }
+.mitem p.foryou { color: var(--ink); }
+.mitem .src-line { margin-top: .3rem; padding-top: .3rem; border: none; }
+.col-more { margin: 1.4rem 0 0; padding: 0 0 0 1.1rem; font-size: .9rem; color: var(--ink-soft); }
+.col-more li { margin-bottom: .35rem; }
+@media (max-width: 430px) {
+  .take { grid-template-columns: 1fr; }
+  .take .k { padding-top: 0; }
+}
+
+/* ---------- 用途标签（对你有什么用）：只用既有领域色 ---------- */
+.use {
+  display: inline-block; margin: 0 .35rem .3rem 0; padding: 0 .35rem;
+  font-family: var(--mono); font-size: .64rem; letter-spacing: .06em;
+  color: var(--uc, var(--ink-faint)); border: 1px solid currentColor; border-radius: 2px;
+  vertical-align: .1em; white-space: nowrap;
+}
+.use.u-proj   { --uc: var(--f-sec); }   /* 电机项目决策 */
+.use.u-new    { --uc: var(--f-biz); }   /* 新机会 / 新方向 */
+.use.u-know   { --uc: var(--f-ai); }    /* 保持认知 */
+.use.u-client { --uc: var(--f-eng); }   /* 接项目 / 报价 */
+
+/* ---------- 追踪中 ---------- */
+.threads { display: flex; flex-direction: column; gap: 1.4rem; }
+.thread-item {
+  background: var(--surface); border: 1px solid var(--rule);
+  border-left: 3px solid var(--fc, var(--accent)); padding: .85rem 1rem .5rem;
+}
+.thread-item .th-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; margin-bottom: .35rem;
+}
+.thread-item .th-head b { font-family: var(--display); font-size: 1.08rem; font-weight: 600; color: var(--fc, var(--accent)); }
+.thread-item .th-head .day { font-family: var(--mono); font-size: .68rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.thread-item .th-head a { margin-left: auto; font-family: var(--mono); font-size: .7rem; color: var(--accent); }
+.thread-item .q { margin: 0 0 .5rem; font-size: .86rem; color: var(--ink-faint); }
+.thread-item p { margin: 0 0 .55rem; font-size: .95rem; }
+.thread-item p.judge { color: var(--ink); }
+.thread-item .src-line { margin-top: .2rem; padding-top: .35rem; }
+
+/* ---------- 国内外对照 ---------- */
+p.compare {
+  margin: .4rem 0 .5rem; padding: .45rem .7rem; background: var(--sunken);
+  font-size: .9rem; color: var(--ink-soft);
+}
+p.compare b { color: var(--ink); }
+
+/* ---------- 今天可以做的一件事 ---------- */
+.todo {
+  border: 2px solid var(--accent); background: var(--accent-soft);
+  padding: 1rem 1.15rem;
+}
+.todo .what { margin: 0 0 .4rem; font-size: 1.08rem; font-weight: 600; line-height: 1.55; }
+.todo p { margin: 0 0 .4rem; font-size: .93rem; color: var(--ink-soft); }
+.todo p:last-child { margin-bottom: 0; }
+
+/* ---------- 本周校准（仅周日） ---------- */
+.calib ol { margin: .3rem 0 0; padding-left: 1.3rem; }
+.calib li { margin-bottom: .55rem; font-size: .95rem; }
+.calib h4 { margin: 1.1rem 0 .3rem; font-size: .98rem; font-weight: 600; }
+.calib h4:first-child { margin-top: 0; }
+.calib .ask li { color: var(--ink); }
+
+@media (max-width: 430px) {
+  .thread-item .th-head a { margin-left: 0; flex-basis: 100%; }
+}
+
+/* ---------- 注记 ---------- */
+.note { background: var(--surface); border: 1px solid var(--rule); padding: 1rem 1.1rem; }
+.note > p { margin: 0; font-size: .95rem; }
+.note ul { margin: .5rem 0 0; padding-left: 1.1rem; color: var(--ink-soft); font-size: .93rem; }
+.note li { margin-bottom: .3rem; }
+
+.srcgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: .3rem 1.25rem; }
+.srcgrid div { font-size: .85rem; color: var(--ink-soft); display: flex; gap: .4rem; align-items: baseline; }
+.srcgrid .t1 { color: var(--accent); font-family: var(--mono); font-size: .64rem; }
+.srcgrid .t2 { color: var(--ink-faint); font-family: var(--mono); font-size: .64rem; }
+
+footer {
+  margin-top: 3.5rem; padding-top: 1rem; border-top: 1px solid var(--rule);
+  font-family: var(--mono); font-size: .71rem; color: var(--ink-faint); line-height: 1.85;
+}
+a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+@media (max-width: 430px) {
+  .wrap { padding: 1.75rem 1rem 4rem; }
+  body { font-size: 16px; }
+  .skim .m { margin-left: 0; flex-basis: 100%; }
+  .anchor { flex-direction: column; gap: .2rem; }
+}
+
+.tl { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--rule); }
+.tl li { position: relative; padding: 0 0 1.1rem 1.1rem; }
+.tl li::before { content: ""; position: absolute; left: -6px; top: .55rem; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--paper); border: 2px solid var(--fc, var(--accent)); }
+.tl .d { font-family: var(--mono); font-size: .72rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+.tl p { margin: .15rem 0 0; }
+.tl a { color: var(--accent); }
+.thread-card { border-top: 3px solid var(--fc, var(--accent)); padding-top: .9rem; }
+.thread-card h3 { font-family: var(--display); font-size: 1.35rem; margin: 0 0 .35rem; }
+.thread-card h3 a { color: var(--ink); text-decoration: none; }
+.thread-card h3 a:hover { color: var(--fc, var(--accent)); }
+.thread-card .meta { font-family: var(--mono); font-size: .72rem; color: var(--ink-faint); }
+.thread-list { display: flex; flex-direction: column; gap: 2rem; }
+.closed { opacity: .75; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="masthead" style="--fc:var(--f-ai)">
+  <h1 style="font-size:clamp(1.7rem,5.5vw,2.4rem)">Anthropic 与开发者、开源社区的冲突</h1>
+  <div class="dateline"><span>追踪中</span><span>开始 <b>2026-12-31</b></span>
+    <span>最近更新 <b>2026-12-31</b></span><span>8 条进展</span>
+    <span><a href="./">全部系列 →</a></span><span><a href="../">今日日报 →</a></span></div>
+</header>
+<section style="margin-top:2rem">
+  <p class="standfirst">Anthropic 限制 AI 研究引发的反弹，会怎么收场？会不会改变开发者选模型的习惯？</p>
+  <div class="note"><p><b>当前判断：</b>冲突已经从「一条使用政策的争议」扩散成「信任危机」：许可证排斥、屏蔽流量、隐私和封号指控接连出现。但多数指控至今缺少关键证据，官方只在设备检测这一件事上道歉。对开发者的实际影响，目前是情绪大于行动。</p>
+  <p style="margin-top:.5rem"><b>下一个观察点：</b>有没有知名开源项目或大客户公开换掉 Claude（目前看到的是特斯拉续约）；Anthropic 是否修改预训练研究的限制条款。</p></div>
+  <p class="col-intro" style="margin:.75rem 0 0">这份日报由 Claude 生成，Claude 是 Anthropic 的产品。写这个系列时只列事实和各方论点，不替任何一方下结论。</p>
+</section>
+
+<section style="--fc:var(--f-ai)">
+  <div class="sec-head"><h2>时间线</h2><span class="count">新的在上</span></div>
+  <ul class="tl">
+<li><span class="d">2026-12-31</span><p>《纽约时报》报道，SpaceX 用 Claude 的输出训练 Grok 超过一年。这类「蒸馏」正是 Anthropic 限制研究用途时给出的理由之一。 <a href="https://thenextweb.com/news/spacex-grok-training-claude-anthropic-distillation">原文 →</a></p></li>
+<li><span class="d">2026-12-31</span><p>「拒绝 Anthropic」的 MITNC 许可证已有 18,525 个公开仓库采用，另有 1,318 个用过后换回。同时马斯克称，特斯拉上周与 Anthropic 签了长期使用协议。 <a href="https://www.ifanr.com/1705509">原文 →</a></p></li>
+<li><span class="d">2026-12-30</span><p>Claude 设备检测事件：官方道歉并删除数据，手机版被发现有类似代码。 <a href="https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner">原文 →</a></p></li>
+<li><span class="d">2026-12-29</span><p>「Anthropic 偷研究成果还封号」的指控热度很高，关键证据没有。 <a href="https://www.howtogeek.com/claude-is-accused-of-copying-research-and-banning-the-people-behind-it/">原文 →</a></p></li>
+<li><span class="d">2026-12-24</span><p>有人统计 HN 评论的好评减差评：Anthropic 从去年 12 月的 −5 跌到 −34，和 OpenAI（−33）一样低。 <a href="https://www.adriankrebs.ch/hn-lab-sentiment/">原文 →</a></p></li>
+<li><span class="d">2026-12-22</span><p>有人指控 Anthropic「蓄意破坏」，但没有拿出证据。 <a href="https://news.ycombinator.com/item?id=50988103">原文 →</a></p></li>
+<li><span class="d">2026-12-21</span><p>反弹升级为「屏蔽 Anthropic 流量」，相关帖子 HN 1,243 分；仓库获得 556 星后内容被删，复刻仍在。</p></li>
+<li><span class="d">2026-12-20</span><p>Anthropic 宣布从下一代 Opus 起，Claude 拦截大模型预训练相关研究，自家内部模型不受限。HN 相关帖合计超过 3,300 分，有人写出「对 Anthropic 除外」的 MIT 式许可证（HN 1,238 分）。</p></li>
+  </ul>
+</section>
+</div>
+</body>
+</html>
