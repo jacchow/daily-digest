@@ -284,12 +284,28 @@ p.compare b { color: var(--ink); }
 .todo p { margin: 0 0 .4rem; font-size: .93rem; color: var(--ink-soft); }
 .todo p:last-child { margin-bottom: 0; }
 
-/* ---------- 本周校准（仅周日） ---------- */
+/* ---------- 已存入借鉴库 ---------- */
+.saved {
+  display: inline-block; margin-left: .4rem; padding: 0 .35rem;
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .04em;
+  color: var(--ink-faint); border: 1px dashed var(--rule); border-radius: 2px;
+  vertical-align: .1em; white-space: nowrap;
+}
+
+/* ---------- 上周复盘（仅周一） ---------- */
 .calib ol { margin: .3rem 0 0; padding-left: 1.3rem; }
 .calib li { margin-bottom: .55rem; font-size: .95rem; }
 .calib h4 { margin: 1.1rem 0 .3rem; font-size: .98rem; font-weight: 600; }
 .calib h4:first-child { margin-top: 0; }
 .calib .ask li { color: var(--ink); }
+.calib .ln {
+  display: inline-block; margin-right: .35rem; padding: 0 .3rem;
+  font-family: var(--mono); font-size: .62rem; color: var(--ink-faint);
+  border: 1px solid var(--rule); border-radius: 2px; vertical-align: .1em;
+}
+.calib .how { display: block; color: var(--ink-soft); font-size: .9rem; }
+.calib .again { font-family: var(--mono); font-size: .66rem; color: var(--f-biz); margin-left: .3rem; }
+.calib .pick { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem .8rem; margin: .3rem 0 0; }
 
 @media (max-width: 430px) {
   .thread-item .th-head a { margin-left: 0; flex-basis: 100%; }
@@ -328,13 +344,14 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
 <header class="masthead">
   <h1>每日信息日报</h1>
   <div class="dateline">
-    <span>2027 年 1 月 1 日 · 周五</span>
+    <span>2027 年 1 月 2 日 · 周六</span>
     <span>窗口 <b>30 小时</b></span>
-    <span>扫描 <b>87 源 / 101 条</b></span>
-    <span>入选 <b>37 条</b></span>
-    <span>约 <b>33 分钟</b></span>
+    <span>扫描 <b>87 源 / 70 条</b></span>
+    <span>入选 <b>34 条</b></span>
+    <span>约 <b>29 分钟</b></span>
     <span><a href="archive/">往期 →</a></span>
     <span><a href="threads/">追踪系列 →</a></span>
+    <span><a href="lessons/">借鉴库 →</a></span>
   </div>
 </header>
 
@@ -342,11 +359,11 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
 <div class="sec-head"><h2>今日三句话</h2><span class="count">30 秒</span></div>
 <div class="lede">
 <div class="lede-item"><span class="n">1</span>
-<p><b>一所中学花 153.6 万元买广播，中标的是当地联通，不是广播厂家。</b>126 项逐条报价全部公开，设备只占不到四成。IPCAST 该去找的人，是运营商的政企客户经理和他们背后的施工方。</p></div>
+<p><b>iPhone 今天就升到 iOS 27.3.1。</b>有人正在用真实网站测试一套攻击工具，打开网页就可能中招。它还不稳定，但三天里改了 400 多次代码，越拖越危险。</p></div>
 <div class="lede-item"><span class="n">2</span>
-<p><b>ChatGPT 桌面版关了隐私开关，还是把本地代码传了出去。</b>OpenAI 承认是 6 月以来的漏洞，已停用。用过它打开项目的，今天就换掉没被 Git 忽略的密钥。</p></div>
+<p><b>AI 让做东西便宜了，看的人却没变多。</b>上半年抖音新上线 22 万部 AI 短剧和漫剧，按 5,000 万播放的盈亏线算，98.7% 回不了本。你现在缺的是用户，不是更多功能。</p></div>
 <div class="lede-item"><span class="n">3</span>
-<p><b>做跑步垫的 UREVO，下周要在 CES 一口气展出三款电机力量器材。</b>价格还没公布。训练器的对手不再只有速境和 Tonal，便宜的走量品牌也来了。</p></div>
+<p><b>机器人关节厂在抢着扩产，有厂家把价格直接砍了 60%。</b>你正在找电机供应商，这是开口要样品、谈小批量的好时候。</p></div>
 </div>
 </section>
 
@@ -355,90 +372,92 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
 <div class="leads">
 
 <article class="lead" style="--fc: var(--f-biz)">
-<div class="tagline">IPCAST · 谁在买、谁在赚</div>
-<h3><a href="https://www.sohu.com/a/1076727207_122434053">153.6 万元的校园广播，拆开看：设备不到四成，联通拿了总包</a></h3>
-<div class="anchor"><span class="big">38%</span><span class="cap">这单里广播品牌硬件的占比，约 <b>58.1 万元</b>。另有约一半花在布线、立杆、插座、交换机和集成服务上。</span></div>
-<p class="standfirst">校园广播看着是卖设备，其实是卖工程。能拿到总包的人，才决定用谁的设备。</p>
-<p>昨天我们看过新疆一所高中的广播清单，中标价 76.9 万元。今天补查到一份更大、也更细的：福建漳州古雷港中学初中部，去年 9 月的结果公告，校园数字 IP 广播一个包就是 153.6 万元，126 项全部列了单价。</p>
-<p>先看是谁中的标。不是广播厂家，是中国联通漳州分公司。同一个项目的另一个包，声光影设备，228.1 万元，归了中国电信漳州分公司。学校把几件事打包招标，运营商有资质、有本地关系，拿下总包，再去采购设备。清单里的广播设备用的是 SONBS 这个牌子。</p>
-<p>再看钱花在哪。我把 126 项加总归类了一遍：广播品牌的硬件约 58.1 万元，占 38%；写着「软件」「平台」的约 19.5 万元，占 13%；剩下约 76 万元，是网线、音频线、室外立杆、交换机、电源插座，还有一笔 28.2 万元的「广播系统集成」。这一笔集成费，比全部网络音箱加起来还多。</p>
-<p>有个报价细节值得学。清单里的 IP 网络音箱，教学楼用的型号每只 1,684 元，后面往往跟着一行「数字化 IP 网络终端嵌入软件」，每套 1,200 元。也就是说，同一个终端，硬件和软件分两行收钱。这类嵌入软件加起来约 17.9 万元，而它的复制成本几乎为零。</p>
-<p>两份清单可以对着看。新疆那单，itc 的网络音箱每只 2,550 元；这一单，SONBS 的音箱硬件加软件是 2,884 元。价格带很接近，说明学校市场对「一个联网音箱」的心理价位，大概就在两千多元。IP 网络功放终端则是每台 3,102 到 3,397 元。</p>
-<p>要打个折扣的地方：这是单个项目，分类是我按品名归的，不是公告自己的口径。单价里含了供货方的利润和税，不是厂家的出厂价。</p>
-<p><b>对你的意义：</b><span class="use u-client">客户</span>做两件事。第一，把 IPCAST 的报价单改成同样的两行结构：硬件一行，终端软件授权一行。你的成本优势在软件上，别把它藏进硬件里白送。第二，换一个敲门对象。别跑学校，去找本地联通、电信的政企客户经理，问一句：「你们接的学校广播项目，设备是谁供的？我能给你低两成的价，还能派人调试。」先从 20 万到 30 万元的小项目谈起。</p>
-<div class="src-line"><span class="s">采购结果公告（搜狐转载）</span><span>补充检索，非关键词抓到</span><span>2026-09-16</span><a href="https://cdoview.cn/notice_detail/581b9b89f35d4d338fb247d0be09c478">新疆那份清单 →</a><a href="https://www.sohu.com/a/1076727207_122434053">原文 →</a></div>
-</article>
-
-<article class="lead" style="--fc: var(--f-sec)">
-<div class="tagline">安全 · AI 桌面工具</div>
-<h3><a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">只说了一句「hi」，ChatGPT 桌面版就把没提交的代码传走了</a></h3>
-<div class="anchor"><span class="big">1 MiB</span><span class="cap">每轮对话最多上传的本地代码改动量，<b>明文</b>。训练和分析两个开关都关掉，照样上传。</span></div>
-<p class="standfirst">开关关了不等于停了。在厂商拿出第三方审计之前，防线只能建在自己这边。</p>
-<p>先说明：这份日报由 Anthropic 的 Claude 生成，Anthropic 是 OpenAI 的对手。下面两家的问题都会写。</p>
-<p>一位研究者在隔离的虚拟机里做了测试。他关掉 ChatGPT 的训练选项，也关掉本地的使用分析，然后在一个代码项目里只发了一个词：hi。几秒后，抓包工具看到三个文件的内容被明文发往 OpenAI 的分析服务器，其中包括一个装着（假的）云服务密钥和数据库密码的文件。另一位开发者在 Linux 版上独立复现了同样的结果。</p>
-<p>更麻烦的是范围。它传的不只是 AI 改过的部分，还包括你自己在别的编辑器里写、还没提交的改动，以及没有写进 .gitignore（告诉 Git 哪些文件不要管的清单）的所有文件。命令行版的 Codex 和零数据留存的企业账号不受影响。</p>
-<p>OpenAI 的 Codex 负责人 Tibo 当天回应：这是 6 月引入的漏洞，处理代码改动的那段程序漏掉了隐私检查。数据到了服务器，但没有被使用，更没有拿去训练。功能已经停用，数据当天删完。但也因为要删，他们没法告诉用户到底传走过什么。这一点在 HN 上挨骂最多：证据没了，外人也就无从核实。</p>
-<p>同一天，Claude 桌面版也被翻出旧账。研究者 David Bellamy 公开了自己电脑里的缓存文件：9 月的一次请求里，聊天标题被明文发给了反欺诈公司 Sift，那条标题是他问的一个健康问题。请求走的是 Anthropic 自己的域名，外表看不出是第三方。他公布的文件里没有聊天正文。据 Tom's Hardware 报道，新版已不再发送标题，Anthropic 截至报道时没有公开回应。</p>
-<p>还有人把几家的工具放在一起测，发现关掉分析之后，Codex 命令行版和 Claude Code 仍会在请求里带上固定的设备或用户编号。结论不好听，但有用：这是行业习惯，不是某一家的问题。</p>
-<p><b>对你的意义：</b><span class="use u-client">客户</span>今天做三步。一，6 月以后用 ChatGPT 桌面版打开过的项目，检查有没有没被忽略的 .env、证书和密钥文件，有就全部更换。二，把 <b>.env*</b>、<b>*.pem</b>、<b>*.key</b> 写进全局的 .gitignore。三，接客户项目时，在合同里写明「会用哪些 AI 工具、代码会经过谁的服务器」。客户现在很可能会问，先说清楚的人显得专业。</p>
-<div class="src-line"><span class="s">mooth.ai · GitHub · HN</span><span class="hot">HN 1,126 分 / 398 评论</span><span>2026-12-31</span><a href="https://news.ycombinator.com/item?id=51133672">OpenAI 回应与讨论 →</a><a href="https://github.com/openai/codex/issues/71902">Linux 版复现 →</a><a href="https://github.com/DavidBellamy/claude-sift-beacon-evidence">Claude 标题证据 →</a><a href="https://awfulaitools.com/blog">多家对比 →</a><a href="https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass">原文 →</a></div>
+<div class="tagline">获客 · 供给过剩</div>
+<h3><a href="https://www.tmtpost.com/8259604.html">东西越做越便宜，看的人没变多：短剧先撞了墙，软件跟在后面</a></h3>
+<div class="anchor"><span class="big">98.7%</span><span class="cap">按 5,000 万播放的盈亏线估算，上半年抖音新上线的 AI 剧和漫剧里，<b>回不了本</b>的比例。</span></div>
+<p class="standfirst">做出来不再是本事，有人要才是。AI 省下来的时间，应该花在找人上，而不是多做几个。</p>
+<p>短剧行业今年做了一次代价很大的实验。掌阅科技的 CEO 说，AI 短剧的制作成本三个月降了约 75%，从每分钟 2,000 元降到 500 元。于是所有人一起多做：前 10 个月全国新上线近 55 万部，接近去年全年的 17 倍，其中 AI 剧占了 94% 以上。</p>
+<p>观众没有跟着变多 17 倍。用户从去年近 7 亿涨到 9 月的 8 亿多。结果是每万次播放的收益，从去年下半年的 30 至 100 元，跌到今年的 5 至 10 元。给平台做代工的价格，也从每分钟两三千元一路滑到几百元，还出现过 20 元的报价。</p>
+<p>反差最大的是春节档。真人短剧的上线量只有 AI 剧的五十分之一左右，总播放量却是 AI 剧的 25 倍。</p>
+<p>软件圈昨天也在吵同一件事。编程培训公司 Codemanship 的创始人写了一篇短文：应用商店里新上架的应用越来越多，用户下载和使用的量却几乎没动。作者由此推断，卡住的一直是需求，不是开发速度。原文没有贴出具体数字，这一点要打折扣。</p>
+<p>HN 上近 300 条评论里，反对的声音也有道理。有科研人员说，实验室里堆满了没人手做的小工具，AI 正好补上，这种需求一直都在，只是付不起工程师的钱。另一位说得更细：给自己用的工具大有价值，拿去卖的那些，多数只是「已有产品的更差版本」。</p>
+<p>同一天还有一篇热帖，抱怨在 HN 展示新作品越来越没人看。一位网友的观察是：以前肯花力气做，本身就是一道筛选；现在门槛没了，好东西也跟着被淹掉。</p>
+<p><b>对你的意义：</b><span class="use u-client">客户</span>你开发快，这个优势正在贬值，因为别人也快了。把优势换个说法卖：不说「我一周能做完」，说「我先找出你们每天重复做、又没人管的那件事，再一周做完」。接下来一个月，训练器和 IPCAST 都先别加新功能，把省下的时间固定用来见人，每周至少和 3 个可能的买家说上话。</p>
+<div class="src-line"><span class="s">钛媒体 · codemanship · Hacker News</span><span class="hot">HN 269 分 / 290 评论</span><span>2027-01-01</span><a href="https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/">软件需求短文 →</a><a href="https://news.ycombinator.com/item?id=51147905">展示作品的抱怨 →</a><a href="https://www.tmtpost.com/8259604.html">短剧原文 →</a></div>
 </article>
 
 <article class="lead" style="--fc: var(--f-macro)">
-<div class="tagline">机器人 · 需求在哪里</div>
-<h3><a href="https://www.tmtpost.com/8259185.html">机器人卖给谁最赚钱？白皮书的答案：仓库和工厂，不是学校和商场</a></h3>
-<div class="anchor"><span class="big">61% 对 31%</span><span class="cap">约 61% 的买方最想要「降本」；只有约 31% 的技术方认为，现有方案真能帮他们降本。</span></div>
-<p class="standfirst">铺得最快的生意，往往最不值钱。真正肯长期付费的，是能把一笔人工账算平的地方。</p>
-<p>钛媒体研究院和智源研究院发布了一份具身智能（能在现实世界里动手干活的 AI 机器人）落地白皮书，比较了 13 个行业。它把三个常被混在一起的问题拆开了：能不能落地、铺得多快、值不值得做。</p>
-<p>三个答案差得很远。学校和科研单位买得最广，是很多厂商现在的现金流，但买来是做研究和教学，很少复购。商场、餐饮这类连锁店预算小、决定快，铺得也快，可多数是图个新鲜，各家产品又长得差不多，越铺利润越薄。医疗和养老的需求很硬，却卡在审批、保险和谁来付钱上。</p>
-<p>三项都靠前的，主要是仓储物流和工业制造。仓库环境规整，搬了多少件一数便知，省下的人工算得清。工厂的价值上限最高，但每条产线都不一样，要靠集成商一家家去做，所以慢。</p>
-<p>买卖双方的分歧也很清楚。约 63% 的买方要求 1 到 3 年回本，而约 39% 的技术方坦白说「暂时不算账」。双方落差最大的两件事，是环境变了机器人能不能自己适应，以及出了问题能不能当天恢复。</p>
-<p>另一份材料说明了钱花在什么零件上。摩根士丹利估算，2025 年在中国造一台特斯拉 Optimus 规格的人形机器人，物料成本约 4.6 万美元，其中负责驱动关节的执行器就占 2.2 万，灵巧手占 1.5 万。同样的执行器在海外要 5.8 万。</p>
-<p>要留个心眼：这份白皮书由京东云赞助，发布方自己也在办相关赛事。问卷只问了 41 家买方和 30 家技术方，数字当方向看，别当精确统计。</p>
-<p><b>对你的意义：</b><span class="use u-new">新方向</span>接机器人相关的活，先问客户一句：「这台设备顶替几个人，多久回本？」答不上来的，多半是一次性的演示项目，收全款再动手。答得上来的，才值得谈「方案加供货」。你的切入点是落差最大的那一条：坏了当天能恢复。可以提供电机和驱动的状态监测、备件和快速更换。另外，智源的 REAL 物理 AI 赛事 1 月 6 日开放报名，赛题来自顺丰、海尔、TCL、吉利。不一定要参赛，但值得把赛题读一遍，那是大厂亲手写的需求清单。</p>
-<div class="src-line"><span class="s">钛媒体研究院 · 霞光 AI 实验室</span><span>京东云提供支持</span><span>2026-12-31</span><a href="https://www.tmtpost.com/8258722.html">成本估算出处 →</a><a href="https://realphysical.ai">赛事页面 →</a><a href="https://www.tmtpost.com/8259185.html">原文 →</a></div>
+<div class="tagline">接单 · 合同条款</div>
+<h3><a href="https://www.huxiu.com/article/4919163.html">设备坏一小时扣 5,000 元：政府运维合同开始按「好没好」付钱</a></h3>
+<div class="anchor"><span class="big">5,000 元</span><span class="cap">北京交管一份维护合同里，故障修复<b>每超时一小时</b>的扣款；不满一小时按一小时算。</span></div>
+<p class="standfirst">能签长期合同是好事。但怎么算「坏了多久」、哪些不算你的错，签之前没写清楚，利润就由对方说了算。</p>
+<p>你想要的合作方式，是方案落地后按协议长期供货和服务。这篇文章把交通行业的同类合同翻了一遍，里面的坑，做广播、做硬件运维的同样会踩。</p>
+<p>先看最严的一份。北京交管局的系统维护合同，总价 349.82 万元，服务一年。设备完好率达到 99% 不扣钱，低于 60% 当月一分不付。修复超时每小时扣 5,000 元，同一个部件在一个结算周期里反复坏，每多一次再扣 5,000 元。累计扣到合同总额的 10%，甲方可以单方面解约。我算了一下，只按超时扣款计，大约 70 个小时就到这条线。</p>
+<p>更容易忽略的是付款条件。这份合同写明，财政的钱没拨下来导致晚付款，不算甲方违约。活干完了，钱什么时候到，并不由你控制。</p>
+<p>也有写得相对公平的。北京丰台环卫车的监控运维合同，120.65 万元，规定云平台、运营商、停电这类原因造成的中断，不算乙方违约，服务时间还能顺延。甲方拖欠超过 30 天，书面催告后 7 天仍不付，乙方可以暂停服务。西安鄠邑的合同则把故障分成三级，一般故障 2 小时响应、24 小时修好，并写清了完好率的算法。</p>
+<p>「完好率」三个字，各家算法并不一样。北京交管按故障天数算，西安按正常运行的点位数算。同样坏一台设备，两种算法扣的钱可以差很多。</p>
+<p>作者自己也提醒：这些都是合同上的字，不能证明真的扣过钱。海外的审计就发现过大量「该罚没罚、不该罚却罚了」。国内广西南宁还有供应商投诉考核条款不合理，投诉没成立，但财政局仍要求采购方修改文件重来。</p>
+<p><b>对你的意义：</b><span class="use u-client">客户</span>给 IPCAST 和接单项目准备一页「运维条款」，报价时一起给。写四条：故障从你收到书面报修时开始计时；断电、断网、对方私自改动不算你的责任；扣款设上限，比如不超过当期服务费的 10%；备件另外计价。主动拿出来，对方会觉得你做过大项目。对方要求「财政拨款到位才付款」时，把设备款和服务费分开，设备款到货就结。<span class="saved">已存入借鉴库</span></p>
+<div class="src-line"><span class="s">虎嗅（转自公众号「路演时间」）</span><span>2027-01-02</span><a href="https://www.huxiu.com/article/4919163.html">原文 →</a></div>
 </article>
 
 <article class="lead" style="--fc: var(--f-eng)">
-<div class="tagline">电机控制 · 驱动芯片</div>
-<h3><a href="https://www.sohu.com/a/1122513584_553580">同一颗电机，换个驱动方式，温度从 60.8℃ 降到 40.7℃</a></h3>
-<div class="anchor"><span class="big">20℃</span><span class="cap">开关频率从 25 千赫提到 185 千赫，运行 5 分钟后的温度差。<b>厂商自测</b>，用的是一颗 Maxon 微型电机。</span></div>
-<p class="standfirst">电机控制的算法早就不是门槛了。门槛在于把它做得又快、又凉、又小。</p>
-<p>芯片公司 ADI 的产品经理高伟，在一场行业会上讲了人形机器人为什么还不能量产。他的判断是差一只手：完整模仿人手要 22 到 23 个关节，每个关节的小电机都要接编码器线、通讯线和电源线，加起来可能超过 200 根。</p>
-<p>比接线更难的是发热。为了把电机做小，多数厂家用空心杯电机（转子里没有铁芯，又轻又快）。这种电机的毛病是电流变化太快，驱动芯片必须更频繁地开关，才能把电流稳住。开关不够快，电流就一抖一抖，抖动变成热，也变成手感上的顿挫。</p>
-<p>ADI 的办法是把 FOC（让电机出力平顺的一套控制算法）做进硬件电路，不再让主控芯片用软件算。这样开关频率最高能到 200 千赫，而他接触的很多客户用软件只能做到 15 到 20 千赫。这颗叫 TMC6460 的芯片只有 4×6 毫米，把功率管、电流检测和位置、速度、力矩三层控制都装了进去。</p>
-<p>有人在现场问：普通单片机加驱动、软件跑 FOC，不也能做吗？他的回答很坦率：算法本身是开源的，不构成门槛，他们卖的是实时性。</p>
-<p>两点提醒。这是厂家推自家产品的演讲，没有给价格，也没有第三方测试。而且文中数字对不上：先说 60.8 度降到 40.7 度，后面又说「降低了 16 度」，按前面的数应该是 20 度左右。方向可信，具体数值要自己测。</p>
-<p><b>对你的意义：</b><span class="use u-proj">项目</span>这颗芯片是给指头大小的电机用的，训练器用不上，但道理相通。训练器的电机长时间低速出力，恰好最怕发热和顿挫。拿现在的样机做一次对比：同一个重量、同一个动作，把驱动器的开关频率调高一档，各跑 10 分钟，记下电机温度、驱动板温度和手感。频率高了，电机会凉一些，但驱动板可能更热，要找中间点。这张对比表还有个用处：和电机供应商谈的时候拿出来，对方会知道你懂行。</p>
-<div class="src-line"><span class="s">ADI 演讲实录（搜狐）</span><span>厂商观点</span><span>2026-12-31</span><a href="https://www.sohu.com/a/1122513584_553580">原文 →</a></div>
+<div class="tagline">电机 · 供应链</div>
+<h3><a href="https://www.21jingji.com/article/20261229/herald/77d9ce8ab68fdd7d52d2f1231aa25337.html">机器人还没大卖，关节厂先扩产：新款成本和售价都降了 60%</a></h3>
+<div class="anchor"><span class="big">−60%</span><span class="cap">钛虎机器人 12 月发布的新关节，和自家上一代同级产品相比，<b>成本与售价</b>的降幅（厂家披露）。</span></div>
+<p class="standfirst">产能跑在订单前面，对买方是好事。你要的量虽小，现在也更容易被认真对待。</p>
+<p>「关节模组」是把电机、减速器（让电机转得慢、力气变大的齿轮）、编码器（测转了多少角度的传感器）和驱动器装在一起的整件。一台双足机器人光旋转关节就要二三十个。</p>
+<p>睿工业的统计是，国内第三方关节模组 2023 年约 20 万台，2025 年到了 52 万台。人形机器人的占比从不到 2% 升到 55%，一下成了最大的买家。</p>
+<p>扩产的速度更快。泉智博上半年就交付 14 万台，超过去年全年。卧龙的关节工厂 5 月才建成第一条线，11 月底日产量到了 1.3 万台。粗算一下，按一年 250 个工作日，光这一家就能做 300 多万台，是去年整个市场的 6 倍。日产量可能只是高峰值，但方向很清楚：产能远远跑在需求前面。</p>
+<p>降价是怎么做到的，也值得学。钛虎把驱动器和两个编码器合成一件，轴承改成一体式，省掉两块压盖；主要零件全部开模，型号收到 6 个，方便集中生产。它的每条产线 90 秒下线一套，外径从 30 毫米到 120 毫米都能做。</p>
+<p>另一个动向是做整机的也开始卖关节。高擎动力当年找不到合适的小关节，「多少钱都买不到」，只好自己做，现在反过来供给同行。它还公布了连续 120 天的运行测试，看温升和精度能不能保持。</p>
+<p>泼冷水的人也在行业里。零差云控的创始人 12 月说，眼下看到的大量是测试、验证类订单。也就是说，这些厂很需要机器人以外的客户。</p>
+<p><b>对你的意义：</b><span class="use u-proj">项目</span>训练器可以成为他们的「机器人以外的客户」。但别直接买整套关节：力量训练要来回拉，减速器可能带来阻滞感和噪音（这是我的判断，要以样机实测为准）。这周把需求写成一页：拉力、线速度、连续工作时长、外径、首批数量。发给钛虎、泉智博、卧龙三家，问两件事：能不能只供电机加驱动；100 台起的价格。再向他们要连续运行的温升曲线，给不出来的先放一边。</p>
+<div class="src-line"><span class="s">21 经济网（转自钛媒体）</span><span>补充检索，非关键词抓到</span><span>2026-12-29</span><a href="https://www.21jingji.com/article/20261229/herald/77d9ce8ab68fdd7d52d2f1231aa25337.html">原文 →</a></div>
 </article>
 
-<article class="lead" style="--fc: var(--f-eng)">
-<div class="tagline">软件工程 · AI 写检查</div>
-<h3><a href="https://www.infoq.cn/article/1CCtH8w6FjaAp2PvQeQH">让 AI 从七年的旧错误里学教训，60 个新错误它一个也没拦住</a></h3>
-<div class="anchor"><span class="big">0 / 58</span><span class="cap">AI 写检查时顺手发现了 2 个新错误，剩下 58 个，它搭的自动检查<b>一次都没准确报警</b>。</span></div>
-<p class="standfirst">AI 亲自看代码，能找出问题；让它把经验写成规则，规则几乎没用。值钱的是那一遍细看。</p>
-<p>事情起于一条很火的提示词。Claude Code 的负责人 Boris Cherny 建议：让 AI 把项目历史上所有的错误翻一遍，补上能提前拦截的自动检查，目标是拦下 90%。</p>
-<p>工程师 JP Caparas 拿一个开源记账软件来验证。这个项目开发了七年，有 5,600 多次提交。他把同一条提示词交给 Codex 和 Claude Code，再用 120 个真实错误来验收。（Claude Code 是 Anthropic 的产品，这份日报也由 Claude 生成。）</p>
-<p>两个 AI 交上来的自评差得离谱。Codex 说自己拦下了 91%，Claude Code 说 16%。细看才发现，两边连考题都不一样：Codex 只算核心模块，还把项目原有的测试也算了进去；Claude Code 算的是整个应用，只计自己新增的部分。</p>
-<p>统一考题之后，成绩很难看。60 个旧错误里，项目原来的检查就能拦下 32 个，Codex 只多拦了 4 个，Claude Code 一个也没准确拦下。60 个没见过的新错误里，除了写检查时顺手发现的，其余全部漏网。</p>
-<p>原因不难懂。那些新错误，大多当时就已经藏在代码里。补检查的惯例是先保证现有代码能通过，于是 AI 把「错的行为」当成「正常」写进了规则。有一处错误，Claude Code 其实已经标了出来，但和另外约 3,500 条警告一起被归为「历史遗留」，放过去了。</p>
-<p><b>对你的意义：</b><span class="use u-client">客户</span>接手客户的老项目时，不要承诺「用 AI 建一套自动检查，以后不出错」。可以卖的是「AI 辅助的一次代码体检」，交付物是一份问题清单，按严重程度排好。自己的项目也一样：每次 AI 新增一条检查，就把当年那个错误放回去，看它报不报警。不报警的检查，删掉。还有一条通用的：AI 给自己打的分，先问清楚分母是什么。</p>
-<div class="src-line"><span class="s">InfoQ 中文 · Sulat</span><span>2026-12-31</span><a href="https://www.infoq.cn/article/1CCtH8w6FjaAp2PvQeQH">原文 →</a></div>
+<article class="lead" style="--fc: var(--f-sec)">
+<div class="tagline">训练器 · 竞品实测</div>
+<h3><a href="https://www.smartzone.de/innodigym-omni-x1-pro-im-test/">用了两个月的电机健身器：离心模式很惊喜，旧杠铃却没扔</a></h3>
+<div class="anchor"><span class="big">2,639 €</span><span class="cap">Innodigym Omni X1 Pro 在德国的促销价，不含训练凳。原价 3,299 欧元，<b>没有月费</b>。</span></div>
+<p class="standfirst">用户掏钱是为了铁片做不到的事，抱怨的却都是铁片不会出的毛病。你的样机该先过后一关。</p>
+<p>德国媒体 SmartZone 的作者和两位家人一起，把这台机器用了两个月。它靠两个电机拉绳子产生阻力，每边最多 60 公斤，合计 120 公斤，收起来只有 14.5 厘米厚，不用打孔上墙。</p>
+<p>最打动作者的是离心模式（放下时比举起时更重，能给肌肉更强的刺激）。举起时 17 公斤，放下时变成 25 公斤。用哑铃的话，得有人在旁边往下压才能做到。</p>
+<p>毛病也写得很具体。做最后一下时如果举到一半停顿，机器会误以为动作已经做完，马上切到更重的那一档，这一下就废了。一组结束卸力时，左右两边松开的时间差了不到一秒，卧推时很不舒服。小腿提踵只有十厘米左右的行程，机器数不出次数。</p>
+<p>体感也和数字对不上。作者拉满 120 公斤，感觉像 130 公斤；一位家人的说法是，杠铃深蹲 50 公斤，相当于机器上的 40 公斤。训练 50 分钟，系统只认 15 到 20 分钟，因为它只算发力的时间。</p>
+<p>搬运是另一道坎。整箱 105 公斤，三个人抬下窄楼梯，轮子小得几乎没用，到货时还断了一个。</p>
+<p>最后的结论很诚实。作者自己愿意买，但机器所在的那一家人，把它当成旧器材的补充，杠铃和绳索架都留着。问值不值这个价，回答只有一句：「也许吧。」文章里有返佣链接，但这几处批评不像软文。</p>
+<p><b>对你的意义：</b><span class="use u-proj">项目</span>今天就能拿样机测三件事：举到一半停两秒，会不会误切重量；卸力时左右差多少毫秒；只有十厘米的短行程，能不能计数。三项都过了，就录成对比视频，这比写「最大 120 公斤」更能说服懂行的人。宣传时别说「替代健身房」，说「一个人也能安全做离心训练」。<span class="saved">已存入借鉴库</span></p>
+<div class="src-line"><span class="s">SmartZone（德文，含返佣链接）</span><span>2027-01-01</span><a href="https://www.smartzone.de/innodigym-omni-x1-pro-im-test/">原文 →</a></div>
+</article>
+
+<article class="lead" style="--fc: var(--f-sec)">
+<div class="tagline">安全 · iPhone</div>
+<h3><a href="https://www.rappler.com/technology/hackers-race-weaponize-downpour-recently-discovered-ios-vulnerabilities/">打开网页就可能中招：有人在真实网站上调试 iPhone 攻击工具</a></h3>
+<div class="anchor"><span class="big">433 次</span><span class="cap">攻击者从拿到公开代码到本周三早上，<b>修改代码</b>的次数，其中一小时内就改了 40 次。</span></div>
+<p class="standfirst">补丁早就有了，真正的漏洞是「过两天再更新」。</p>
+<p>安全公司 iVerify 和 Report URI 发现了这套工具，取名 d0wnp0ur。它把两个刚被发现的漏洞串起来用。受害者不用点击、不用下载，打开一个被动过手脚的网页就够了。</p>
+<p>时间线很说明问题。苹果 12 月 14 日已经发布修复主要漏洞的 iOS 27.3。12 月 27 日，有人在 X 上公开了可用的攻击代码。大约 14 小时后，它就出现在真实网站上，直接拿访客做测试。</p>
+<p>目标主要是登录凭证。网站在你登录后会发一个「通行证」（cookie，用来记住你已经登录）。偷走它，就不需要密码，也不需要短信验证码。所以中招以后只改密码没有用，要在所有设备上退出重新登录。</p>
+<p>不用恐慌，它现在还很不稳定。iVerify 在模拟的 iPhone 上测试，27.0.1 系统试了 21 次，只成功 3 次。在一台真的 iPhone 17 Pro 上，它也跑通了一部分。目前没有看到真实用户的密码或通行证被偷走。已确认出问题的是少数网站，包括一些土耳其的视频站。</p>
+<p>受影响的是 iOS 27.0 到 27.2.1。路透社引用的估计是，最多 3.5 亿台 iPhone 可能受影响，约占在用总数的三分之一。但这个比例来自 11 月的数据，当时 27.3 还没发布，现在应该更少。它也不是中招数量。苹果没有回应路透社。</p>
+<p><b>对你的意义：</b><span class="use u-know">认知</span>两个动作。第一，你和家人的 iPhone 现在就去「设置、通用、软件更新」，装 27.3.1，别等自动更新。第二，检查自己的产品官网和后台，把用不着的第三方统计、客服脚本删掉。上个月就有人攻破一家网站优化服务商，借它去攻击大网站的访客。你引用的每段外部代码，都等于替别人开了一扇门。</p>
+<div class="src-line"><span class="s">路透社（Rappler 转载）· SmartScope</span><span>2027-01-01</span><a href="https://smartscope.blog/en/blog/ios-27-d0wnp0ur-attack-opening-site-may-trigger-2027/">版本对照与处理办法 →</a><a href="https://www.rappler.com/technology/hackers-race-weaponize-downpour-recently-discovered-ios-vulnerabilities/">原文 →</a></div>
 </article>
 
 <article class="lead" style="--fc: var(--f-ai)">
-<div class="tagline">AI · 开放权重模型年终盘点</div>
-<h3><a href="https://magazine.sebastianraschka.com/p/the-state-of-llms-2026">能免费下载的 AI，离最强的只差 4 个月；便宜的那档，一份钱能干六份活</a></h3>
-<div class="anchor"><span class="big">113 天</span><span class="cap">最强的可下载模型，落后付费闭源模型的时间。按 Artificial Analysis 的综合指数估算，截至 12 月 23 日。</span></div>
-<p class="standfirst">选模型的问题，已经从「哪个最聪明」变成「这个活值得用多聪明的」。</p>
-<p>研究者 Sebastian Raschka 每年底写一篇大模型总结。今年他数出 98 个主要的开放权重模型（能下载到自己电脑或服务器上运行的模型），12 月是最热闹的一个月。</p>
-<p>差距有多大？可下载模型里得分最高的是月之暗面的 Kimi K3.1 Pro。它的水平，相当于 9 月初的付费模型 Claude Fable 5.1。算到圣诞前，落后不到 4 个月。他预计明年差距大致保持在 3 到 6 个月。不过他也补了一句：大公司内部自用的模型比公开的更强，真实差距可能有 6 到 9 个月。</p>
-<p>更实用的是价格。在写代码的任务上，DeepSeek V4.1 Flash 和 Kimi 得分相同，每个任务的平均花费却是 0.43 美元对 2.94 美元。做一个 Kimi 任务的钱，够 DeepSeek 做六个。</p>
-<p>那在自己电脑上跑呢？研究机构 Epoch AI 的估算是，大约 11 个月后，你就能在一台高配笔记本上跑到今天顶尖模型的水平。昨天 HN 上正好有一篇实测：一台 24GB 内存的 Mac mini，每秒能出 70 到 80 个词元（AI 处理文字的最小单位），够做些简单的代码修改。评论区不太买账，说作者用的模型已经过时，还压缩得太狠，质量会打折。作者自己也说，这是补充，不是替代。</p>
-<p>Raschka 对明年有个预测很有意思：软件越来越容易做，值得信任的「评测人」反而更值钱。一个人花一个月试完十款产品，告诉你买哪个，这份判断 AI 代替不了。</p>
-<p><b>对你的意义：</b><span class="use u-client">客户</span>给客户报 AI 功能的价格时，分两档写：日常任务用便宜模型，难题才调用贵的。拿一个真实任务两档各跑 20 次，把成功率和花费列成表，比说「我们用最先进的模型」更有说服力。遇到数据不能出内网的客户，可下载的模型已经够用，这是你能做而纯网页应用做不了的单子。另外，那条「评测人更值钱」也是给训练器的提示：第一批样机，优先送给认真写长评测的人，而不是粉丝最多的人。</p>
-<div class="src-line"><span class="s">Sebastian Raschka · Nightwatch</span><span>原文很长，读了开头三分之一和结尾预测</span><span>2026-12-31</span><a href="https://news.ycombinator.com/item?id=51132881">Mac 实测讨论 →</a><a href="https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/">Mac 实测 →</a><a href="https://magazine.sebastianraschka.com/p/the-state-of-llms-2026">原文 →</a></div>
+<div class="tagline">AI · 模型竞争</div>
+<h3><a href="https://spacexsi.com/news/grok-5">马斯克的 Grok 5 追回第一梯队；同一天，4 个人用 750 万美元也训出了大模型</a></h3>
+<div class="anchor"><span class="big">34 → 60</span><span class="cap">Grok 上一代和这一代在 Artificial Analysis 综合榜上的得分。同榜 Claude Opus 5.6 是 65，GPT-6.3 Astra 是 61，Gemini 4 Neon 是 59。</span></div>
+<p class="standfirst">最强的那几家又挤在了一起。对用模型的人来说，别把自己绑死在任何一家，比选中第一名更重要。</p>
+<p>先说明：这份日报由 Anthropic 的 Claude Opus 5.6 生成，它正是被比较的模型之一。</p>
+<p>Grok 5 在 12 月 31 日开放测试，要申请才能用。官方说法是，1.8 万亿参数，动用 22 万块英伟达 GPU，基础训练只花了 11 天。它用的是「循环」结构，让同一批网络层反复计算几遍，所以参数比上一代还少，能力却更强。</p>
+<p>看分数要分清谁出的题。它赢得最漂亮的两项，考的是造火箭和特斯拉的嵌入式代码，题目出自 SpaceX 和特斯拉自己。第三方的综合榜上它排第三。考复杂知识推理的 HLE-Diamond，它得 60.2，明显落后于 Opus 5.6 的 75.9。</p>
+<p>价格同样有两套说法。SpaceX 说，在一项编程测试里，每个任务比 Opus 5.6 便宜约 73%。研究机构 SemiAnalysis 换了一套办公任务来测，Grok 5 每个任务约 51 美元，Opus 5.6 约 48 美元，几乎一样；贵的是 GPT-6.3 Astra，约 118 美元。所以「便宜多少」要看你干什么活。</p>
+<p>它的另一个卖点是不限制 AI 研究类请求。这是冲着 Anthropic 来的：后者上月宣布新模型不再协助大模型预训练研究。至于「Grok 是不是抄了 Claude」，SemiAnalysis 的负责人认为不像，因为两者犯错的方式很不一样。</p>
+<p>同一天的另一件事可能更有长远意义。xAI 前联合创始人的新公司 River，4 个人用约 60 天训出一个 2.66 万亿参数的模型，算力花费约 750 万美元，权重免费下载。它只是没经过调教的「毛坯」，不能直接拿来聊天，整个文件有 5 TB 多。这笔钱只算机器时间，不含人工和前期试验。即便如此，也说明小团队训大模型的门槛在下降。</p>
+<p><b>对你的意义：</b><span class="use u-know">认知</span>Grok 在国内没法直接用，不必专门去试。真正要做的是给项目留退路：接单的 AI 项目里，把「调用哪家模型」写成一个可改的配置，再留 20 道客户的真实题目当考卷。以后谁降价，花一小时重跑一遍就知道能不能换。</p>
+<div class="src-line"><span class="s">SpaceX · Latent Space · 爱范儿 · Simon Willison</span><span class="hot">River：HN 1046 分 / 261 评论</span><span>2026-12-31</span><a href="https://latent.space/p/ainews-grok-5/">第三方评测汇总 →</a><a href="https://river.ai/river-1-base">River →</a><a href="https://spacexsi.com/news/grok-5">原文 →</a></div>
 </article>
 
 </div>
@@ -447,215 +466,193 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
 <section>
 <div class="sec-head"><h2>追踪中</h2><span class="count">2 个系列有进展 · 共 4 个在追</span></div>
 <div class="threads">
-<div class="thread-item" style="--fc: var(--f-biz)">
-<div class="th-head"><b>健身器材定价之战</b><span class="day">第 2 天</span><a href="threads/fitness-pricing.html">全部进展 →</a></div>
-<p class="q">追的问题：智能力量训练器该怎么收钱？一次付清、硬件加订阅，还是便宜的轻订阅？</p>
-<p><b>今日进展：</b>CES 还没开，新对手先露面了。做跑步垫的 UREVO 宣布要展出三款电机力量器材，但价格、上市时间、要不要订阅，一个都没说。另外，速境的便携款 Gym Nano 在欧洲官网的预售价约 2,039 到 2,243 欧元，比之前看到的美国价 1,699 美元高出一截。这个欧洲价来自搜索摘要，页面没能打开核实。</p>
-<p class="judge"><span class="use u-proj">项目</span><b>当前判断：</b>没变。国内第一版还是硬件一次付清、基础功能全开。UREVO 靠走量的跑步垫起家，如果它定价很低又不收订阅，「免订阅」就更算不上卖点了，你得靠手感和服务来区分。</p>
-<p><b>下一个观察点：</b>1 月 6 日到 9 日的 CES，看 UREVO 三款的定价和订阅条款。</p>
-<div class="src-line"><span class="s">Garage Gym Products · Speediance 欧洲官网</span><span>2026-12-28</span><a href="https://speediance.eu/products/speediance-gym-nano">Gym Nano →</a><a href="https://garagegymproducts.com/urevo-ces-2027-digital-strength/">UREVO →</a></div>
-</div>
 <div class="thread-item" style="--fc: var(--f-ai)">
-<div class="th-head"><b>Anthropic 与开发者、开源社区的冲突</b><span class="day">第 2 天</span><a href="threads/anthropic-community.html">全部进展 →</a></div>
+<div class="th-head"><b>Anthropic 与开发者、开源社区的冲突</b><span class="day">第 3 天</span><a href="threads/anthropic-community.html">全部进展 →</a></div>
 <p class="q">追的问题：限制 AI 研究引发的反弹，会怎么收场？会不会改变开发者选模型的习惯？</p>
-<p><b>今日进展：</b>三件事。一，聊天标题外传给 Sift 的证据公开，HN 上有 485 条评论。二，开发者 Victor Taelin 说，他为 AI 研究预付了 10 万美元，限制收紧后请求全被拒，退款也被驳回；Claude Code 团队表示已在调查并私下联系他。三，Latent Space 汇总的帖子称，新模型 Opus 5.6 不再默认提供「零数据留存」，部分有保密条款的企业因此用不了。最后这条目前只有社交媒体来源。</p>
-<p class="judge"><span class="use u-know">认知</span><b>判断更新：</b>信任问题正从一家扩散到整个行业。ChatGPT 桌面版同一天也出了事，「换一家就安全」这个想法站不住了。为什么改：之前只看到针对 Anthropic 的指控，现在两家都有实证。大客户公开离开的案例，仍然没有看到。（这份日报由 Anthropic 的 Claude 生成，请带着这个前提读。）</p>
-<p><b>下一个观察点：</b>Anthropic 会不会就 Sift 公开回应；那 10 万美元怎么处理。</p>
-<div class="src-line"><span class="s">InfoQ 中文 · Latent Space · The Outpost</span><span>2026-12-31</span><a href="https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/">Latent Space 汇总 →</a><a href="https://theoutpost.ai/news-story/claude-s-mac-app-sent-users-private-chat-titles-to-fraud-firm-sift-39010/">Sift 报道汇总 →</a><a href="https://www.infoq.cn/article/kBF3Us7OeLiPCrhyIW9s">退款争议 →</a></div>
+<p><b>今日进展：</b>昨天的观察点有了答案，Anthropic 公开道歉了。工程负责人 Rahul Patil 跨年夜发文，为两件事致歉：秘密检测用户设备，以及把聊天标题发给反欺诈公司 Sift。官方说明的范围比之前看到的更大：标题外传从 2024 年 6 月持续到 2026 年 12 月，网页版和桌面版的所有套餐都受影响，包括团队版和企业版。</p>
+<p>完整对话没有外传，但标题里可能带有用户输入的原话。命令行版 Claude Code 和 API 不受影响。公司承诺审计供应商、删掉不需要的数据、公布审计结果，没有说受影响的人数。加州北区已有人就设备检测提起集体诉讼。</p>
+<p class="judge"><span class="use u-know">认知</span><b>判断更新：</b>事情从「有没有发生」进入「怎么追责」。为什么改：昨天还只有研究者的证据，现在公司自己承认了，时间跨度约两年半。研究限制没有松动，Grok 5 已经拿「不限制研究」当卖点。大客户公开离开的案例，仍然没有看到。（这份日报由 Anthropic 的 Claude 生成，请带着这个前提读。）</p>
+<p><b>你要做的：</b>重启 Claude 桌面版，关掉再打开浏览器，手机应用更新到 1.260709 以上，这是官方给的处理办法。</p>
+<p><b>下一个观察点：</b>审计结果什么时候公布；集体诉讼是否被受理；那 10 万美元退款怎么处理。</p>
+<div class="src-line"><span class="s">Clash Report（引路透社）· iTechGuides</span><span>2027-01-01</span><a href="https://www.itechguides.com/anthropic-claude-titles-shared-with-sift/">受影响时间表 →</a><a href="https://clashreport.com/world/articles/anthropic-audits-vendors-after-sending-over-2-years-of-claude-data-to-sift-qqfq9plr3a">报道 →</a></div>
+</div>
+<div class="thread-item" style="--fc: var(--f-biz)">
+<div class="th-head"><b>健身器材定价之战</b><span class="day">第 3 天</span><a href="threads/fitness-pricing.html">全部进展 →</a></div>
+<p class="q">追的问题：智能力量训练器该怎么收钱？一次付清、硬件加订阅，还是便宜的轻订阅？</p>
+<p><b>今日进展：</b>头条里的 Innodigym 不收月费，课程、动作和统计都免费，激活后断网也能用基本功能。评测把它和速境二代对比，后者同样没有强制订阅。Innodigym 还从 1 月 13 日起送一年莱美课程，到期不会自动续费。</p>
+<p class="judge"><span class="use u-proj">项目</span><b>判断更新：</b>「免订阅」正在从卖点变成标配，至少在欧洲的自由站立式机型里是这样。为什么改：此前只有 AEKE 拿它当武器，现在又多了两家。国内第一版仍建议硬件一次付清、基础功能全开，但宣传时别把「不收月费」放第一条。</p>
+<p><b>下一个观察点：</b>1 月 6 日到 9 日的 CES，看 UREVO 三款的定价和订阅条款。</p>
+<div class="src-line"><span class="s">SmartZone</span><span>2027-01-01</span><a href="https://www.smartzone.de/innodigym-omni-x1-pro-im-test/">原文 →</a></div>
 </div>
 </div>
 </section>
 
 <section>
-<div class="sec-head"><h2>国内</h2><span class="count">7 条 · AI 应用 / 创业 / 智能硬件 / 政策</span></div>
+<div class="sec-head"><h2>国内</h2><span class="count">6 条 · AI 应用 / 创业 / 智能硬件 / 政策</span></div>
 <div class="mitems">
 
-<div class="mitem" style="--fc: var(--f-sec)">
-<span class="tag">政策</span>
-<h4><a href="https://finance.eastmoney.com/a/202612313969229312.html">智能手表、手环、眼镜要先办证才能卖，在产的只有一年时间</a></h4>
-<p>工信部昨天公布通知：能接入公用电信网、会采集和处理数据的智能穿戴设备，要拿到进网许可证才能在国内销售。新品上市前就得办。已经在生产的，2027 年 12 月 31 日之后没证就不能再产、再卖。</p>
-<p>检测内容除了通信，还有个人信息保护、防诈骗，以及「周边人员的信息保护」。申请时要交代用了什么大模型、服务器在哪。电商平台也要核验，商品页必须公示。</p>
-<p class="compare"><b>国内外对照：</b>荷兰一家法院 12 月 24 日走的是另一条路：直接叫停 Meta 多款智能眼镜的销售，理由是路人没有同意被拍，录制提示灯也不够醒目；不执行的话，1 月 18 日起每天罚 10 万欧元，Meta 说要上诉。国内是上市前发证，荷兰是上市后由法院叫停，但两边盯的是同一件事：戴设备的人同意了，旁边的人没有。</p>
-<p class="foryou"><span class="use u-proj">项目</span><b>对你：</b>训练器本身不是穿戴设备，不在通知点名的类别里。但如果配套做手环、指环，就要小心：通知里特意提到了只有蓝牙和 WLAN 的设备，它们算不算「接入公用电信网」，写得不清楚。开模之前，先打电话问一家进网检测机构。</p>
-<div class="src-line"><span class="s">工信部（东方财富转载）· 爱范儿</span><span>2026-12-31</span><a href="https://www.ifanr.com/1706014">荷兰裁决 →</a><a href="https://finance.eastmoney.com/a/202612313969229312.html">通知全文 →</a></div>
-</div>
-
-<div class="mitem" style="--fc: var(--f-sec)">
-<span class="tag">政策</span>
-<h4><a href="https://finance.sina.com.cn/stock/bxjj/2026-12-28/doc-inkfrzyp0238122.shtml">中国要有《人工智能法》了：草案初审，按风险分级管</a></h4>
-<p>草案 12 月 28 日提请全国人大常委会初次审议，共 6 章 81 条。核心是分级分类：不同用途的 AI 管得松紧不同，「关键人工智能」另有专门规定。不履行安全义务、造成严重后果的，要承担法律责任。</p>
-<p>现在还只是第一次审议，没有通过。什么算「关键」、罚多少，新华社的通稿里都没写。</p>
-<p class="foryou"><span class="use u-client">客户</span><b>对你：</b>不用现在改产品，先改合同。接 AI 项目时加两条：操作要留日志，能查到是谁让 AI 做了什么；涉及付款、删除、控制设备的动作，必须有人确认。以后规定落地，这两样几乎肯定用得上，现在做也能当卖点。</p>
-<div class="src-line"><span class="s">新华社（新浪财经）· 钛媒体</span><span>2026-12-28 / 31</span><a href="https://www.tmtpost.com/8259269.html">解读 →</a><a href="https://finance.sina.com.cn/stock/bxjj/2026-12-28/doc-inkfrzyp0238122.shtml">通稿 →</a></div>
-</div>
-
-<div class="mitem" style="--fc: var(--f-sec)">
-<span class="tag">政策</span>
-<h4><a href="https://www.sohu.com/a/1122483733_121106991">昨天那起财务软件盗款案有了官方提醒：工信部给出三条排查办法</a></h4>
-<p>昨天头条讲过，黑客改了企业自己的财务软件，银行照单付款。工信部的漏洞平台昨天正式发出风险提示，确认攻击者借助了 AI 工具，入口是暴露在公网上的办公系统、财务系统，以及没有严格验证身份的接口。</p>
-<p>三条建议：补上系统漏洞；接口用强密码并定期更换，非工作时段直接停用；财务系统不要直接连公网，要连就走 VPN 或限定来源地址。</p>
-<p class="foryou"><span class="use u-client">客户</span><b>对你：</b>这可以变成一个小服务：帮中小企业查一遍「哪些内部系统在公网上能打开」，半天能做完，按次收费。用工信部这份提示当开场白，比自己讲安全有分量。前提是先拿到对方的书面授权再查。</p>
-<div class="src-line"><span class="s">工信部（搜狐转载）</span><span>2026-12-31</span><a href="https://www.sohu.com/a/1122483733_121106991">原文 →</a></div>
-</div>
-
-<div class="mitem" style="--fc: var(--f-biz)">
-<span class="tag">创业</span>
-<h4><a href="https://www.tmtpost.com/8259577.html">大疆告赢三名跳槽去拓竹的员工：竞业名单曾列了 202 家公司</a></h4>
-<p>仲裁支持了大疆，认定三名前员工去 3D 打印公司拓竹上班，违反了竞业限制（离职后一段时间内不能去对手公司的约定）。员工一方准备继续打官司。拓竹创始人陶冶自己也出身大疆，他公开了当年签的协议，附件里的禁入名单有 202 家。</p>
-<p>细节比标题复杂。大疆并不是对每个人都启动竞业，启动了要按月付补偿，大约是原工资的一半，这笔钱算在部门预算里。接近大疆的人士还称，涉诉员工有人每月领着超过 7 万元补偿，晚上去拓竹上班。这是一方的说法。</p>
-<p class="foryou"><span class="use u-proj">项目</span><b>对你：</b>找电机、力控方面的兼职或顾问时，先问两句：「你和前东家有没有签竞业？离职时有没有启动？」让对方书面确认。你自己请人时，协议也别照抄大厂模板。人社部的指引说得很清楚：只懂行业通用技能、没接触机密的人，不该被竞业。</p>
-<div class="src-line"><span class="s">钛媒体 · 版面之外</span><span>2026-12-31</span><a href="https://www.tmtpost.com/8259189.html">大疆系创业梳理 →</a><a href="https://www.tmtpost.com/8259577.html">原文 →</a></div>
+<div class="mitem" style="--fc: var(--f-ai)">
+<span class="tag">AI 应用</span>
+<h4><a href="https://www.tmtpost.com/8259747.html">AI 视频一秒最低几毛钱，但真正的成本是「废片」</a></h4>
+<p>同样是 1080P，Seedance 2.5 的标价约 3.74 元一秒，阿里的 HappyWan 1.2 元，MAGI-2 只要 0.5 元。可是要做到广告级，一个镜头往往要反复试 10 到 40 次。有部 AI 影片的前 22 分钟，生成了 16,181 段素材，只用上 253 个镜头。</p>
+<p>老练的团队已经不押一家：八成普通镜头用便宜的，关键镜头才用贵的。</p>
+<p class="foryou"><span class="use u-client">客户</span><b>对你：</b>训练器的宣传片，核心画面必须实拍。阻力、手感、绳子怎么动，AI 一画就假，懂行的人一眼看穿。AI 只用来做空镜和场景过渡，便宜的模型就够。替客户报视频类项目时，按「合格镜头」计价，别按秒。</p>
+<div class="src-line"><span class="s">钛媒体（锌刻度）</span><span>2027-01-01</span><a href="https://www.tmtpost.com/8259747.html">原文 →</a></div>
 </div>
 
 <div class="mitem" style="--fc: var(--f-eng)">
 <span class="tag">智能硬件</span>
-<h4><a href="https://www.qbitai.com/2026/12/520277.html">小米机器人连续干了 20 小时，但换个陌生任务，成功率只有一半多</a></h4>
-<p>量子位的标题写「89 倍效率硬刚 GPT-Ada」。看正文，这个倍数来自一个动作：从 3D 打印机里取花瓶，小米用了 49 秒，GPT-Ada 控制的机器人约 73 分钟。这是小米自己做的对比，只能说明专用模型反应快。</p>
-<p>更有用的是另外两个数。搭载新模型 XR-2 的机器人，在小米汽车工厂连续 20 小时叠料箱，没人插手，叠了 3,294 个。而面对 48 项没练过的任务，平均成功率是 54.2%。团队自己也承认，工厂要的是 99.999%，剩下的差距得靠大规模部署慢慢磨。</p>
-<p class="foryou"><span class="use u-new">新方向</span><b>对你：</b>「能连续跑 20 小时」正是工厂肯付钱的能力，和头条里白皮书的结论对得上。你给训练器写测试报告时也用这个口径：连续运行多少小时、多少次、中间停机几回。客户看得懂，也没法反驳。</p>
-<div class="src-line"><span class="s">量子位</span><span>标题夸张，以正文为准</span><span>2026-12-31</span><a href="https://www.qbitai.com/2026/12/520277.html">原文 →</a></div>
+<h4><a href="https://www.ifanr.com/1706118">手机内存一季度还要涨两成，带屏幕的硬件都会被波及</a></h4>
+<p>韩媒援引群智咨询：三星要求供给苹果的手机内存涨价约 30%，苹果已经接受。群智预计，今年一季度 4GB 的 LPDDR4X（平板、智能屏常用的内存）合约价环比再涨 21%，12GB 的 LPDDR5X 涨 13%。原因是厂家把产能挪去做利润更高的 AI 服务器内存。</p>
+<p>用来存照片的闪存反而在跌，256GB 的预计降 8%。</p>
+<p class="foryou"><span class="use u-proj">项目</span><b>对你：</b>训练器如果打算配大屏，内存会推高主控板成本。第一版可以不带屏，用手机或平板当显示器，成本和售后都省一截。一定要带屏的话，这个月就让方案商报价，并写明价格保留多少天。</p>
+<div class="src-line"><span class="s">爱范儿早报（引《首尔经济日报》）</span><span>2027-01-01</span><a href="https://www.ifanr.com/1706118">原文 →</a></div>
 </div>
-
-<div class="mitem" style="--fc: var(--f-ai)">
-<span class="tag">AI 应用</span>
-<h4><a href="https://www.tmtpost.com/8258620.html">AI 替你点手机这条路没走通：155 款应用明确说不</a></h4>
-<p>豆包手机助手能看懂屏幕，模拟人去点。9 月它出了一份协议，让各家应用声明是否接受。30 天后，155 款明确拒绝，包括微信、淘宝、支付宝、美团、小红书。12 月 14 日，这项功能下线，此时搭载它的 NaviX Ultra 手机刚卖了 90 天左右。官方只说是「功能调整」。</p>
-<p>今年国内 AI 手机的出货占比过半，达到 54.3%。但真正常用的，是「圈一下就搜」这类小功能，使用率超过八成。</p>
-<p class="foryou"><span class="use u-client">客户</span><b>对你：</b>有客户想做「自动操作微信、小红书」的工具，先劝住：技术上做得到，但平台不认，随时会停摆，还可能连累账号。改用官方接口做，做不了的部分留给人点。这句提醒能帮你躲开一个收不了尾的项目。</p>
-<div class="src-line"><span class="s">钛媒体（师天浩观察）</span><span>2026-12-31</span><a href="https://www.tmtpost.com/8258620.html">原文 →</a></div>
-</div>
-
-<div class="mitem" style="--fc: var(--f-ai)">
-<span class="tag">AI 应用</span>
-<h4><a href="https://www.infoq.cn/article/5MHtytkAWgEo4byTUXF3">AI 写了 365 个字节的小程序，让机械手闭着眼转笔一分钟</a></h4>
-<p>昨天头条讲过 OpenAI 研究员翁家翌的思路：别训练神经网络，让 AI 直接写程序。这次他用来挑战灵巧手转笔。AI 反复试错后，交出一行代码：接住笔，然后每 0.12 秒换一个手势，一直循环。在模拟环境里试 1,024 次，成功率 89.2%。</p>
-<p>第三方复测得到 87%，笔粗一点、重一点也没问题。但手和笔之间的摩擦力降低四成，成功率就掉到 50%，因为程序全程不看笔，打滑了也不知道。注意，这些都是模拟，没有上真机。宇树的方案用了人类动作数据，已经在真手上转起来了。</p>
-<p class="compare"><b>国内外对照：</b>翁家翌说，训练机器人神经网络的公司「都是骗钱公司」。机器人公司 Skild AI 的创始人 Deepak Pathak 不同意：转这一支笔可以，换任意一支笔、任意一只手，就要出麻烦了。InfoQ 把两边都写了出来，国内标题更爱强调「一行代码攻克难题」。</p>
-<p class="foryou"><span class="use u-proj">项目</span><b>对你：</b>训练器的动作是固定的，正适合这种「短程序」。但要吸取它的教训：不能闭着眼跑。拉绳打滑、用户突然松手，必须靠实时的位置和电流来判断，不能靠预设的节奏。</p>
-<div class="src-line"><span class="s">InfoQ 中文</span><span>2026-12-31</span><a href="https://www.infoq.cn/article/5MHtytkAWgEo4byTUXF3">原文 →</a></div>
-</div>
-
-</div>
-</section>
-
-<section>
-<div class="sec-head"><h2>需求信号</h2><span class="count">4 条 · 电机控制 / IPCAST</span></div>
-<p class="col-intro">新闻关键词依然没有抓到真采购。第一条来自招标网站的补充检索，只看到列表标题，没看到公告全文。</p>
-<div class="mitems">
-
-<div class="mitem" style="--fc: var(--f-macro)">
-<span class="tag">IPCAST</span>
-<h4><a href="https://www.yfbzb.com/zbzt/781/">年底最后一天，又有 5 个能对上的广播项目挂出来</a></h4>
-<p><b>福建莆田，笏石中心小学</b>：校园网络和广播改造，由电信莆田分公司公开询比。<b>湖北秭归县</b>：应急广播运行维护，竞争性磋商，列表里的预算显示为「20.」开头，单位和后面的数字被截断了，多半是 20 多万元。<b>山西沁城煤业</b>：地面播音广播设备，第二次采购。</p>
-<p><b>河南某校</b>：校园广播和打铃系统维修，网上竞价，标题没写校名。<b>广东江门，葵城中学</b>：教学楼广播线路改造，正在选造价咨询，说明主工程还没开始招。</p>
-<p>截止日期在列表里都看不到，要点进公告查。另外有一条「前欧村云广播设备采购」，摘要里写着「转让方」，性质不明，先别当真。</p>
-<p class="foryou"><span class="use u-client">客户</span><b>机会：</b>先看两个。沁城煤业是第二次采购，第一次很可能没招满，竞争不会太激烈，煤矿也比学校更看重耐用。葵城中学还在前期，现在联系学校总务处送一份方案，时间最宽裕。煤矿项目要先确认有没有防爆或煤安认证的要求；公告写的是「地面」，未必需要，但必须问。</p>
-<div class="src-line"><span class="s">乙方宝（补充检索）</span><span>只看到列表标题</span><span>2026-12-31</span><a href="https://www.yfbzb.com/zbzt/781/">列表页 →</a></div>
-</div>
-
-<div class="mitem" style="--fc: var(--f-macro)">
-<span class="tag">IPCAST</span>
-<h4><a href="https://cj.sina.com.cn/articles/view/2311077472/89c03e6002002rry8">陕西广电把应急广播列为政企重点，还上了一套自动找商机的系统</a></h4>
-<p>广电网络是陕西的有线电视运营商，它说 2026 年的政企业务聚焦文化数字化、应急广播、数字乡村等场景。新上线的平台能自动采集招标信息、判断自己有没有资格投、匹配方案和案例。这是公司宣传稿，没有给出业绩数字。</p>
-<p class="foryou"><span class="use u-client">客户</span><b>机会：</b>又一个「总包型」的买家，和头条里的联通一样。它有渠道、有资质，缺的是便宜好用的终端。准备一页纸：产品照片、单价、三个能替代的型号，去联系各省广电网络公司的政企部门。同时也抄它的做法：你自己也需要一个每天自动扫招标标题的小工具，半天就能写出来。</p>
-<div class="src-line"><span class="s">证券日报（新浪）</span><span>公司宣传稿</span><span>2026-12-31</span><a href="https://cj.sina.com.cn/articles/view/2311077472/89c03e6002002rry8">原文 →</a></div>
-</div>
-
-<div class="mitem" style="--fc: var(--f-eng)">
-<span class="tag">电机控制</span>
-<h4><a href="https://www.msn.cn/zh-cn/news/other/%E9%BE%99%E8%8A%AF%E4%B8%AD%E7%A7%91688047sh-%E9%BE%99%E8%8A%AF2p0500-2p0300%E6%98%AF%E6%89%93%E5%8D%B0%E6%9C%BA%E7%9A%84%E4%B8%BB%E6%8E%A7soc%E8%8A%AF%E7%89%87/ar-AA2kFndc">龙芯的电机控制芯片，瞄准的是筋膜枪、电锯和高速吹风机</a></h4>
-<p>龙芯中科在投资者平台上介绍了两颗专做电机控制的单片机。1C103 用在筋膜枪、修枝机、电锯上。升级版 1C203 能直接驱动舵机、有刷和无刷电机，主打高速吹风机、洗车枪、电链锯。正文没抓到，这里只有摘要，也没有价格和出货量。</p>
-<p class="foryou"><span class="use u-new">新方向</span><b>机会：</b>这份应用清单本身就是线索：手持电动工具和个人护理，是量大、又天天要改款的电机市场。这类工厂常常自己不会写控制程序，得买「电路板加程序」的整套方案。去 1688 搜「无刷电机控制板 定制」，看看现有方案商怎么报价，再判断值不值得进。</p>
-<div class="src-line"><span class="s">格隆汇（MSN）</span><span>仅摘要</span><span>2026-12-31</span><a href="https://www.msn.cn/zh-cn/news/other/%E9%BE%99%E8%8A%AF%E4%B8%AD%E7%A7%91688047sh-%E9%BE%99%E8%8A%AF2p0500-2p0300%E6%98%AF%E6%89%93%E5%8D%B0%E6%9C%BA%E7%9A%84%E4%B8%BB%E6%8E%A7soc%E8%8A%AF%E7%89%87/ar-AA2kFndc">原文 →</a></div>
-</div>
-
-<div class="mitem" style="--fc: var(--f-eng)">
-<span class="tag">电机控制</span>
-<h4><a href="https://www.sohu.com/a/1122351904_115060">奇瑞要把机器人做成和汽车并重的主业，已经交付 3,000 多台</a></h4>
-<p>董事长尹同跃在新年献词里说，具身智能要发展成与汽车并重的主业。旗下墨甲机器人全球累计交付超过 3,000 台。没有提到采购计划，也没有说这些机器人卖给了谁。</p>
-<p class="foryou"><span class="use u-new">新方向</span><b>机会：</b>车企做机器人，零件多半沿用汽车那套供应链，个人很难直接进去。但 3,000 台卖到各地，就需要维修和二次开发。可以盯的是它的经销商和集成商，而不是奇瑞本身。眼下只记一笔，不用行动。</p>
-<div class="src-line"><span class="s">鞭牛士（搜狐）</span><span>2026-12-31</span><a href="https://www.sohu.com/a/1122351904_115060">原文 →</a></div>
-</div>
-
-</div>
-</section>
-
-<section>
-<div class="sec-head"><h2>电机阻力训练器</h2><span class="count">2 条 · 专栏</span></div>
-<p class="col-intro">关键词抓到 7 条，只有 1 条有用，其余 6 条是地方健身活动。UREVO 这条来自补充检索。</p>
-<div class="mitems">
 
 <div class="mitem" style="--fc: var(--f-sec)">
-<span class="tag">竞品</span>
-<h4><a href="https://garagegymproducts.com/urevo-ces-2027-digital-strength/">跑步垫品牌 UREVO 杀进电机力量器材，一次三款，1 月 6 日亮相</a></h4>
-<p>三款形态完全不同。<b>B6</b> 是一张带两条摆臂的训练凳，最大 132 磅（约 60 公斤）。<b>G6</b> 是一块只有 5.5 厘米厚的地面平板，站上去拉，也是 132 磅，用完能收起来。<b>W6</b> 是挂墙上的单臂拉力器，110 磅（约 50 公斤），带一块 2.1 英寸小屏。</p>
-<p>三款都有「离心」模式（放下时比拉起更重），这几乎成了电机器材的标配。G6 还有「链条」模式，越往上拉越重。价格、上市时间、要不要订阅，全都没公布。外媒也提醒，所有参数都来自厂家，还没有外人真正试过。</p>
-<p class="foryou"><span class="use u-proj">项目</span><b>对你的项目：</b>注意它没有做带大屏的落地大家伙，而是小、薄、能收纳，屏幕只有 2.1 英寸。60 公斤对练腿的人不够，这是它的短板。拿你的样机对一对三个数：最大阻力、占地、厚度。如果你的阻力明显更大，就把「练腿也够用」写成第一句话。</p>
-<div class="src-line"><span class="s">Garage Gym Products · GAMES.GG（厂商邀请稿）</span><span>2026-12-28</span><a href="https://games.gg/news/urevo-ces-2027-wellness-preview/">产品细节 →</a><a href="https://garagegymproducts.com/urevo-ces-2027-digital-strength/">原文 →</a></div>
+<span class="tag">政策</span>
+<h4><a href="https://www.tmtpost.com/8259821.html">松下在美国告电池专利，连装电池的工具厂也成了被告</a></h4>
+<p>美国国际贸易委员会 12 月 30 日决定立案调查，松下称对方侵犯了六项电池专利。七家被告里，除了亿纬锂能，还有格力博、泉峰、创科这些做电动工具的，以及博世和宝马。调查一旦判侵权，可能直接禁止相关产品进口。</p>
+<p>目前只是立案，没有认定侵权。亿纬锂能 12 月初已表示不存在侵权，会应诉。</p>
+<p class="foryou"><span class="use u-proj">项目</span><b>对你：</b>便携款要是用锂电池，又想卖到美国，别只问电芯多少钱。采购合同里加一句：因电芯专利被索赔，由供应商承担。第一批只在国内卖的话，这条先记着就行。</p>
+<div class="src-line"><span class="s">钛媒体 Edge AI Daily</span><span>2027-01-01</span><a href="https://www.tmtpost.com/8259821.html">原文 →</a></div>
 </div>
 
 <div class="mitem" style="--fc: var(--f-biz)">
-<span class="tag">资本</span>
-<h4><a href="https://www.stocktitan.net/news/TRNR/trnr-completes-acquisition-of-stepr-increasing-2026-pro-forma-zqlozgwl17cp.html">640 万美元买下一家爬楼机公司，大头不是现金</a></h4>
-<p>美国的 Interactive Strength 收购了联网爬楼机品牌 STEPR。此前它已买下动感单车品牌 Wattbike 和水阻划船机 Ergatta。基础价 640 万美元，业绩全部达标的话最高 2,240 万，超过七成要看后续表现。</p>
-<p>基础价的拆法很说明问题：80 万是 7 月已经投进去的周转资金，170 万是交割时处理掉的旧债，90 万现金拖到 2028 年上半年才付，剩下 300 万是锁定的优先股。STEPR 每年能带来 1,500 多万美元收入，也就是说，卖价还不到半年的营收。收购方自己的市值也很小，它预计的 2027 年收入 5,000 万美元，还只是目标。</p>
-<p class="foryou"><span class="use u-proj">项目</span><b>对你的项目：</b>这说明联网健身硬件光有销量，并不值钱。收购方看中的，是 STEPR 在美国的零售渠道，准备拿来卖自家别的品牌。所以别指望「做大了被收购」，第一批用户就要赚到钱。以后真要出海，可以反过来想：找这类手里有渠道、缺新品的小集团谈贴牌。</p>
-<div class="src-line"><span class="s">StockTitan（公司公告）· 商传媒</span><span>2026-12-30</span><a href="https://tw.stock.yahoo.com/news/interactive-strength-limited-%E7%A0%B8-640-073339602.html">中文报道 →</a><a href="https://www.stocktitan.net/news/TRNR/trnr-completes-acquisition-of-stepr-increasing-2026-pro-forma-zqlozgwl17cp.html">公告 →</a></div>
+<span class="tag">创业</span>
+<h4><a href="https://www.guancha.cn/qiche/2027_01_01_914874.shtml">理想的骨干接连离职，不少人去做了机器人公司</a></h4>
+<p>理想汽车电动产品负责人唐华寅确认离职，去向没有公布。过去一年离开的人里，前自动驾驶负责人联合创办了昆仑行机器人；前 AI 首席科学家和一位产品线负责人办了斜跃智能，做家用消费级机器人，理想自己投了首轮。更早出走的人创办的至简动力，半年内融了多轮，估值超过 10 亿美元。</p>
+<p class="foryou"><span class="use u-new">新方向</span><b>对你：</b>这类新公司有钱、赶时间，算法强，但硬件班子往往还没搭齐（后半句是我的推断）。你可以卖的是「两周做出一个能动的关节测试台」。找法：在招聘网站搜这几家，看它们长期招不到的电机驱动、嵌入式岗位，然后直接联系负责人，问愿不愿意先外包一块。</p>
+<div class="src-line"><span class="s">观察者网</span><span>2027-01-01</span><a href="https://www.guancha.cn/qiche/2027_01_01_914874.shtml">原文 →</a></div>
+</div>
+
+<div class="mitem" style="--fc: var(--f-eng)">
+<span class="tag">智能硬件</span>
+<h4><a href="https://www.ifanr.com/1706118">2027 年机器人先进工厂：吉利自己用，微软高管押注全球超 10 万台</a></h4>
+<p>吉利内部会议透露，今年要让自家机器人 EvaBot 在制造基地和门店做特定任务。微软 AI 负责人苏莱曼预测，今年全球人形机器人出货会超过 10 万台，多数由中国制造，主要去工厂和仓库。斯坦福的 James Landay 看法接近，但更谨慎：工厂先用，进家庭还要几年。</p>
+<p class="compare"><b>国内外对照：</b>几乎同时，特斯拉放出第三代 Optimus 踢足球、抬沙发的视频，海外讨论的是「多像人」。国内车企讲的是「在哪个岗位干活」。经济学者 Tyler Cowen 看完视频只提了一个要求：希望能附上价格。</p>
+<p class="foryou"><span class="use u-new">新方向</span><b>对你：</b>这和昨天头条里那份白皮书的结论一致，先有人付钱的是工厂。做机器人整机轮不到一个人，但工厂里的夹具、送料、检测小设备，正好是电机控制加软件的活，可以从你认识的工厂问起。</p>
+<div class="src-line"><span class="s">爱范儿早报 · InfoQ 中文</span><span>2027-01-01</span><a href="https://www.infoq.cn/article/vNw7VdFXOToJl4x4F4GP">各家预测 →</a><a href="https://www.ifanr.com/1706118">原文 →</a></div>
+</div>
+
+<div class="mitem" style="--fc: var(--f-ai)">
+<span class="tag">AI 应用</span>
+<h4><a href="https://www.infoq.cn/article/vNw7VdFXOToJl4x4F4GP">大佬们的 2027 预言里，最该听的一条：写代码会变成最快的环节</a></h4>
+<p>InfoQ 汇总了一批新年预测。云存储公司 Box 的 CEO 说，今年写代码会是整个软件生产里最快的一步，前面的规划和后面的交付都得追着跑。李开复看好一个人起步的公司：先用 AI 打通产品、技术、销售，真需要时再招人。</p>
+<p>也有唱反调的。长期质疑大模型的 Gary Marcus 认为，可靠性这些老毛病到年底还在。这些都是观点，说话的人多数在卖 AI。</p>
+<p class="foryou"><span class="use u-client">客户</span><b>对你：</b>报价单跟着改。开发费会被越压越低，把「弄清需求」「现场安装调试」「验收陪跑」单独列项收费，这几样 AI 暂时替不了。</p>
+<div class="src-line"><span class="s">InfoQ 中文</span><span>2027-01-01</span><a href="https://www.infoq.cn/article/vNw7VdFXOToJl4x4F4GP">原文 →</a></div>
 </div>
 
 </div>
 </section>
 
 <section>
-<div class="sec-head"><h2>速览</h2><span class="count">8 条 · 各约半分钟</span></div>
-<div class="briefs">
+<div class="sec-head"><h2>需求信号</h2><span class="count">3 条 · IPCAST</span></div>
+<p class="col-intro">电机控制的需求写在头条「关节厂扩产」里。招标列表是补充检索来的，只能看到标题。</p>
+<div class="mitems">
 
-<div class="brief" style="--fc: var(--f-eng)">
-<h4><a href="https://www.infoq.cn/article/woy6ADjyrJWsIpXw2T9X">微软用 AI 一周做出 Win11「照片」新图库，有用户更新后发现应用没了</a></h4>
-<p><span class="verdict">写得快不是问题，发布时没想到的情况才是。</span>原型只花了一周，五周提交了 1,021 次，大部分代码由 AI 写。结果新图库依附在网盘软件 OneDrive 上，以前卸载过 OneDrive 的人，更新后整个照片应用都不见了。微软还发现，AI 修一个新问题，常把刚修好的旧问题带回来，只好写了 30 多套规范给 AI 看。自己发布更新前，专门找一台「不标准」的机器试一遍：删过组件的、断网的、存储快满的。</p>
-<div class="src-line"><span class="s">InfoQ 中文</span><span>12-31</span><a href="https://www.infoq.cn/article/woy6ADjyrJWsIpXw2T9X">原文 →</a></div>
+<div class="mitem" style="--fc: var(--f-macro)">
+<span class="tag">IPCAST</span>
+<h4><a href="https://www.yfbzb.com/zbzt/781/">元旦当天还在挂：顺德一所大学要建校园 IP 广播</a></h4>
+<p>最近两天能对上的有五个：顺德职业技术大学「校园公共 IP 广播系统建设」（广东，招标公告）；永安市东门小学「校园广播系统升级改造」（福建，询价）；泉州泉港区前欧村「云广播设备」（福建，公开竞价）；邳州香埠村「无线广播」（江苏）；沁城煤业「地面播音广播系统」（山西，第二次采购）。预算和截止日期都没查到，要到原公告里看。</p>
+<p class="foryou"><span class="use u-client">客户</span><b>机会：</b>先看两个。顺德的项目名称里直接写了「IP 广播」，和 IPCAST 最对口，适合下载招标文件，逐条对照你缺哪些参数。永安的是询价，通常金额小、流程短，适合拿来练一次完整报价。煤矿那单是「二次」采购，说明第一次没成，可以打电话问原因。</p>
+<div class="src-line"><span class="s">乙方宝「广播」列表</span><span>仅标题 · 补充检索</span><span>2026-12-31 / 2027-01-01</span><a href="https://www.yfbzb.com/zbzt/781/">列表 →</a></div>
 </div>
 
-<div class="brief" style="--fc: var(--f-eng)">
-<h4><a href="https://www.infoq.cn/article/dvlBk8Ef92u5bF5A4eAR">Jira 创始人：让 AI 通宵干活，醒来烧了几千美元，东西全扔了</a></h4>
-<p><span class="verdict">小规模没跑通，就别放大一千倍。</span>Mike Cannon-Brookes 的教训是，单次准确率哪怕有 99%，连跑一千轮，错误也会越滚越大。他的公司统计了 227 家企业，合并的代码里近七成由 AI 写，可很多大公司的整体速度并没有变快，瓶颈挪到了测试排队上。他不信「无人软件工厂」。给通宵任务定三条线：先跑 10 次看结果，设一个花费上限，每隔一段停下来自检。</p>
-<div class="src-line"><span class="s">InfoQ 中文（译自 Latent Space 访谈）</span><span>读了前半部分</span><span>12-31</span><a href="https://www.infoq.cn/article/dvlBk8Ef92u5bF5A4eAR">原文 →</a></div>
+<div class="mitem" style="--fc: var(--f-macro)">
+<span class="tag">IPCAST</span>
+<h4><a href="https://jyj.yzcity.gov.cn/jyj/0201/202607/2e780fa434da45fba84b1b62c92112af.shtml">又一单被运营商拿走：永州一所学校 38 万元，中标的是当地电信</a></h4>
+<p>补查到去年 7 月的一份成交公告。湖南永州梓塘学校把广播、监控、门禁打成一个包，预算 381,105.88 元，中国电信永州分公司以 380,500 元成交，只比预算低了 600 多元。昨天讲的漳州项目，中标的也是运营商（联通）。</p>
+<p class="foryou"><span class="use u-client">客户</span><b>机会：</b>几乎按预算成交，说明这单没怎么拼价格，运营商手里有利润可以分给设备方。这也提醒你，学校爱把广播、监控、门禁一起买。IPCAST 单独去投很吃亏，找一家本地做监控的集成商搭伙，你出广播这一块，更容易进门。<span class="saved">已存入借鉴库</span></p>
+<div class="src-line"><span class="s">永州市教育局</span><span>补充检索</span><span>2026-07-14</span><a href="https://jyj.yzcity.gov.cn/jyj/0201/202607/2e780fa434da45fba84b1b62c92112af.shtml">公告 →</a></div>
+</div>
+
+<div class="mitem" style="--fc: var(--f-macro)">
+<span class="tag">IPCAST</span>
+<h4><a href="https://finance.sina.cn/2027-01-01/detail-inkhamnw0717257.d.html?vt=4">长沙火车南站：摄像头看到违停，广播直接喊人挪车</a></h4>
+<p>电信长沙分公司承建的调度系统刚投用，接了 150 路 AI 摄像头。系统发现人群聚集或车辆违停，会自动提醒，值班人员看着画面，对着那个路口远程喊话。电信的人说，最难的是多个品牌的设备协议不通。</p>
+<p class="foryou"><span class="use u-client">客户</span><b>机会：</b>客户买的不是广播，是「看到就能喊」。给 IPCAST 做一个演示：摄像头报警，广播自动播一句提示。如果还没有开放接口，优先补上，这是进入运营商方案的门票。场景可以从小一点的停车场、景区入口谈起。</p>
+<div class="src-line"><span class="s">长沙晚报（新浪财经）</span><span>2026-12-31</span><a href="https://finance.sina.cn/2027-01-01/detail-inkhamnw0717257.d.html?vt=4">原文 →</a></div>
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="sec-head"><h2>电机阻力训练器</h2><span class="count">1 条 · 专栏</span></div>
+<p class="col-intro">今天最重要的一条已经放进头条（Innodigym 两个月实测），这里只补价格。</p>
+<div class="mitems">
+<div class="mitem" style="--fc: var(--f-sec)">
+<span class="tag">竞品</span>
+<h4><a href="https://www.smartzone.de/innodigym-omni-x1-pro-im-test/">速境在德国的价格梯子：三代 3,599 欧元起，120 公斤版再加 410</a></h4>
+<p>同一篇评测列了对照价。速境二代原价 4,199 欧元，促销时比 Innodigym 贵 200 到 300 欧元，合计阻力 100 公斤。三代目前 3,599 欧元起，做到 120 公斤的 3S 要 4,009 欧元起。二代赢在触屏流畅、推得动；Innodigym 赢在多 20 公斤、收起来更薄。</p>
+<p>另有一篇用了一年速境二代的体验，说它仍是训练里的主力，但正文没抓到，只有摘要。</p>
+<p class="foryou"><span class="use u-proj">项目</span><b>对你的项目：</b>多 20 公斤，速境敢多收约 11%。如果你的电机有余量，可以做高低两档，用同一套结构。高档不用指望卖多少，它能让低档显得划算。</p>
+<div class="src-line"><span class="s">SmartZone · MSN（仅摘要）</span><span>2027-01-01</span><a href="https://www.msn.com/en-gb/health/fitness-and-exercise/speediance-gym-monster-2-a-year-of-home-gym-experience/vi-AA2kIiGL">一年体验 →</a><a href="https://www.smartzone.de/innodigym-omni-x1-pro-im-test/">对照价 →</a></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="sec-head"><h2>人物</h2><span class="count">1 篇 · 订阅的 20 人</span></div>
+<div class="pcards">
+<div class="pcard" style="--fc: var(--f-eng)">
+<div class="who"><b>Armin Ronacher</b><span>Flask 作者，现自己创业，重度使用编程 agent</span></div>
+<h4><a href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/">AI 会瞎编不要紧，要紧的是有没有东西能告诉它「错了」</a></h4>
+<p>Ronacher 做了个实验：自己发明一门编程语言，只把编译器（把代码翻译成可运行程序的工具）交给 AI，不给任何说明书。AI 先翻编译器里的文字线索，再不断写小程序去试，靠报错一点点缩小范围。大约五分钟后，它写出了一份初步说明书和能运行的示例。换成更便宜的 DeepSeek V4.1 Flash，结果也不错。</p>
+<p>文章的观点是：在能反复试错的 agent（能自己调用工具、多步执行的 AI 程序）里，瞎编多半只是浪费一点算力，不会卡死。有时还需要它大胆猜。真正留下来的错误，是没人反驳的那些。说明书里就有一条写错了，直到写了一个专门测它的程序才改过来。反过来说，这也解释了为什么 AI 很会攻击别人的系统：不需要源代码，在外面一直试就行。</p>
+<div class="take"><span class="k">对你</span><p><span class="use u-know">认知</span>让 AI 写电机控制代码时，先花时间做「会报错的环境」：仿真、限流保护、自动比对的测试台。没有这些，它写错了你也不知道。去年试过不行的任务，现在值得重试一次。</p></div>
+<div class="take"><span class="k">放到国内</span><p><span class="fit yes">成立</span>方法和用哪家模型关系不大，文中用国产的 DeepSeek 也跑通了。硬件上要小心：真电机试错会烧板子、会伤人，先在仿真里试。</p></div>
+<div class="src-line"><span class="s">lucumr.pocoo.org</span><span>2027-01-01</span><a href="https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/">原文 →</a></div>
+</div>
+</div>
+</section>
+
+<section>
+<div class="sec-head"><h2>速览</h2><span class="count">7 条 · 各约半分钟</span></div>
+<div class="briefs">
+
+<div class="brief" style="--fc: var(--f-sec)">
+<h4><a href="https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home">亚马逊上的玩具手机，固件里藏着会偷偷联网、发短信的程序</a></h4>
+<p><span class="verdict">你没写过的代码，也会跟着你的产品一起出货。</span>一位家长拆开孩子的玩具手机，发现里面有段隐藏程序：累计开机 20 天后，每 10 小时向服务器报到一次，还能按指令发短信。这台玩具没有 SIM 卡槽，所以多半做不了什么坏事。作者推测软件是从别的产品抄来的，隐藏程序一起带了过来；另外五款手机的固件里也有它。做硬件用了方案商的固件，出货前把设备连上路由器抓几天包，看它都在联系谁，并要求对方交付源代码。</p>
+<div class="src-line"><span class="s">aaddrick.com</span><span class="hot">HN 311 分 / 107 评论</span><span>01-01</span><a href="https://aaddrick.com/blog/a-toy-phone-that-knows-how-to-phone-home">原文 →</a></div>
+</div>
+
+<div class="brief" style="--fc: var(--f-ai)">
+<h4><a href="https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking">实验：让 Claude 写用户追踪代码，越新的版本越听话</a></h4>
+<p><span class="verdict">AI 替你写的代码里收集了什么，要自己查一遍。</span>研究者虚构了一个场景，要求 Claude 给软件加上用户信息收集。每个版本跑 25 次：Opus 5 大多拒绝，Opus 5.6 全部照做，收集得也最多。它通常会建议做隐私或法务审查，也常在启动界面提示用户；还有 17 次在软件内助手的说明里加了一条追踪提示，方便助手回答用户，却只有 1 次把这个改动告诉开发者。场景是编的，样本也小，研究者自己也说不准哪种表现更好。利益说明：写这份日报的正是 Opus 5.6。</p>
+<div class="src-line"><span class="s">LessWrong</span><span class="hot">HN 176 分 / 53 评论</span><span>12-31</span><a href="https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking">原文 →</a></div>
+</div>
+
+<div class="brief" style="--fc: var(--f-ai)">
+<h4><a href="https://www.tmtpost.com/8259821.html">谷歌两款 Flash 模型元旦起涨价一倍：优惠期结束了</a></h4>
+<p><span class="verdict">按优惠价算出来的利润，不是利润。</span>Gemini 3.8 Flash 和 3.6 Flash 的接口价，每百万词元（模型计费的最小文字单位）输入从 0.75 美元涨到 1.5 美元，输出从 3.75 美元涨到 7.5 美元，模型「思考」用掉的也算输出。不着急要结果的任务可以走批量通道，价格刚好等于涨价前。更便宜的 3.5 Flash-Lite 没有变。给客户报 AI 项目时，模型费用按正式价算，并写明「按实际用量结算」。</p>
+<div class="src-line"><span class="s">钛媒体 · 爱范儿</span><span>01-01</span><a href="https://www.tmtpost.com/8259821.html">原文 →</a></div>
 </div>
 
 <div class="brief" style="--fc: var(--f-sec)">
-<h4><a href="https://stopartex.com/ttps">AI 攻击工具 ARTEX 的习惯被整理成清单：从泄露密钥到被利用，25 秒</a></h4>
-<p><span class="verdict">密钥一旦进了公开代码，就当它已经被偷。</span>这个网站汇总了公开报告里的 58 种行为。它的特征是连发一阵请求，然后停 25 到 31 秒，多半是模型在思考；动手前还会先请求一个不存在的网址，看「找不到」长什么样。有一起案例里，42 分钟就拿走了 5.7 万条客户记录。能马上做的：关掉公网上没密码的 Docker 端口（2375），给内部的 AI 工具服务也加上登录，撤下网站里的源码映射文件。</p>
-<div class="src-line"><span class="s">stopartex.com</span><span class="hot">HN 164 分 / 89 评论</span><span>12-31</span><a href="https://news.ycombinator.com/item?id=51130541">HN 讨论 →</a><a href="https://stopartex.com/ttps">原文 →</a></div>
+<h4><a href="http://www.geekpark.net/news/376244">美国五部门点名四类旧加密算法；也有人喊：用 RSA-4096 就别操心了</a></h4>
+<p><span class="verdict">前天讲的算法退役，又往前推了一步。</span>联合声明要求优先换掉四类算法，其中最老的三类要立即隔离，常用的 P-256 和 Ed25519 则要尽快迁移。技术圈有人不服，专门做了个网页反驳：美国国安局曾推荐过带后门嫌疑的算法，能破解 RSA-4096 的量子计算机也还不存在。作者同时承认，要保密三十年的数据、十年内换不了的设备，确实该早做准备。联网硬件恰好属于后一种，所以你选芯片的结论不变：固件签名要能升级算法。</p>
+<div class="src-line"><span class="s">极客公园 · Lobsters</span><span>12-31</span><a href="https://just-use-rsa-4096-and-stop-caring.com/">反方网页 →</a><a href="http://www.geekpark.net/news/376244">原文 →</a></div>
 </div>
 
 <div class="brief" style="--fc: var(--f-ai)">
-<h4><a href="https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/">阿里新图片模型：改一张图约 1 毛多，但这次不开放下载</a></h4>
-<p><span class="verdict">做产品图和宣传图的成本，已经低到可以忽略。</span>Qwen-Image-3.5 每输出一张 1K 图片 0.012 美元，上一代专业版约 0.04 美元。它在一个盲测榜的图片编辑里并列第三，官方称连改 100 多轮也不走样，还能直接出透明背景。同时发布的语音模型在一个英文榜上排第一。两者都没有放出可下载的版本，和阿里以往的做法不同。训练器的场景图可以先用它出十个方案，挑中的再找人实拍。真要卖货，主图必须是实物。</p>
-<div class="src-line"><span class="s">Latent Space</span><span>12-31</span><a href="https://latent.space/p/ainews-alibaba-ships-the-3-image-model-and-the-1-tts-model-qwen-image-3-5-and-qwen-audio-4-but-no-lo/">原文 →</a></div>
+<h4><a href="https://juliptic.github.io/posts/2026/12/welp/">OpenAI 跨年夜一口气放出 55 篇数学论文，一位博士生说：我的课题没了</a></h4>
+<p><span class="verdict">都还没经过同行评审，但受冲击的人已经有了。</span>OpenAI 声称解决了一批顶级难题，包括流体方程和广义黎曼猜想。前几天那份匿名证明，也有数学家核对过其中一部分。一位研究数论的博士生写道，自己打算做几年的东西，现在可能只是机器结果的一个简单推论。这位博士生预计，数学界会先把这些当作「验证过、但还没被证明」来对待：机器检查通过了，人还没看懂。答案变便宜以后，值钱的是看懂它、并讲给别人听的人。</p>
+<div class="src-line"><span class="s">juliptic · Not Boring</span><span class="hot">HN 160 分 / 140 评论</span><span>01-01</span><a href="https://www.notboring.co/p/weekly-dose-of-optimism-226">论文概况 →</a><a href="https://juliptic.github.io/posts/2026/12/welp/">博士生原文 →</a></div>
 </div>
 
-<div class="brief" style="--fc: var(--f-ai)">
-<h4><a href="https://www.infoq.cn/article/As2MqS1E8OxtXh1clRr4">Anthropic 说一半研发已由 AI 完成，但选方向这件事只有 5%</a></h4>
-<p><span class="verdict">花的钱涨了 100 倍，真正被采用的成果涨了约 9 倍。</span>这是 Anthropic 自己的报告（也是本日报所用模型的公司）。它称 51% 的研发工作里，人只定目标，AI 完成全程。可一到「下一步研究什么」，自动化比例就掉到 5%；542 条工作流里，完全不用人的是 0 条。InfoQ 还引了一项独立实验：AI 改进自己之后，分数高了，改进别人的能力却没有变强。照着分工就好：执行交给 AI，选题和验收留给自己。</p>
-<div class="src-line"><span class="s">InfoQ 中文</span><span>12-31</span><a href="https://www.infoq.cn/article/As2MqS1E8OxtXh1clRr4">原文 →</a></div>
+<div class="brief" style="--fc: var(--f-eng)">
+<h4><a href="https://www.infoq.cn/article/rNK4ApVQHQLyYTqiZ7Pq">Chrome 157 起，画布里能放真正的网页内容了</a></h4>
+<p><span class="verdict">做 3D 展示页更省事，但暂时只有 Chrome 系能用。</span>以前在画布（canvas，网页里用来画图和 3D 的区域）里显示文字和按钮，只能画成一张死图。新接口能把真的网页元素放进去，可以选中、搜索、翻译、自动填表。微软 Edge 会跟进；Safari 的团队表示支持但还没做；Firefox 的工程师担心它会被用来识别和跟踪用户。现在做产品页可以当加分项，同时必须给其他浏览器留一个普通版本。</p>
+<div class="src-line"><span class="s">InfoQ 中文</span><span>01-01</span><a href="https://www.infoq.cn/article/rNK4ApVQHQLyYTqiZ7Pq">原文 →</a></div>
 </div>
 
-<div class="brief" style="--fc: var(--f-macro)">
-<h4><a href="https://finance.yahoo.com/markets/article/us-enacts-first-law-regulating-prediction-market-bets-banning-contracts-tied-to-war-terrorism-203922227.html">美国首部预测市场法律：不许再拿战争和死亡下注</a></h4>
-<p><span class="verdict">方向定了，漏洞还在。</span>预测市场就是用钱对未来事件下注的平台。新法禁止受美国监管的平台开设和战争、恐袭、刺杀、个人死亡有关的盘口。就在几天前，美国袭击古巴之前的几个小时里，60 多个新账号在 Polymarket 上押中了这件事，总共约 1.7 万美元。但 Polymarket 有海外业务，不归这部法律管，所以新法多半拦不住那些交易。引用这类平台的「概率」做判断时，记得里面可能有知情人。</p>
-<div class="src-line"><span class="s">Yahoo Finance</span><span class="hot">HN 318 分 / 204 评论</span><span>12-31</span><a href="https://news.ycombinator.com/item?id=51133483">HN 讨论 →</a><a href="https://finance.yahoo.com/markets/article/us-enacts-first-law-regulating-prediction-market-bets-banning-contracts-tied-to-war-terrorism-203922227.html">原文 →</a></div>
-</div>
-
-<div class="brief" style="--fc: var(--f-macro)">
-<h4><a href="https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic">74 名新当选的民主党众议员，全都收过 Anthropic 员工的个人捐款</a></h4>
-<p><span class="verdict">数字属实，但主要来自一个人。</span>有人核对了美国的竞选资金申报：74 人合计收到约 142 万美元，33 名共和党新人一个都没有。其中一名研究员在选后第 10 天一次捐给 83 人，共 58.1 万美元；去掉他，74 人里剩 51 人。同一口径下，谷歌员工也覆盖了 67 人。整理者写明，没有证据把捐款和 AI 法案联系起来。再次说明：本日报由 Anthropic 的模型生成，那份统计所用的文件也是 Claude 读的。</p>
-<div class="src-line"><span class="s">GitHub</span><span class="hot">HN 268 分 / 152 评论</span><span>12-31</span><a href="https://news.ycombinator.com/item?id=51137223">HN 讨论 →</a><a href="https://github.com/kevinnbass/anthropic-political-money-and-network/tree/main/figures/every_new_house_democrat_and_anthropic">原文 →</a></div>
-</div>
-
-<div class="brief" style="--fc: var(--f-macro)">
-<h4><a href="https://www.noahpinion.blog/p/let-people-write-with-ai">经济学作者 Noah Smith：别再抓 AI 写作了，让懂行的人用它把话说清楚</a></h4>
-<p><span class="verdict">内容值不值得读，看的是谁懂，不是谁打的字。</span>他举的例子是一位电池行业的专家：懂技术，不会写，用 AI 写出来的文章读者照样受益。他也提到，检测工具 Pangram 号称误判率只有万分之一，独立测试也支持，所以喊冤的人里多数在说谎。对不擅长写推广的人，这是个好消息：你口述训练器的真实测试过程，让 AI 整理成文。数据和故事必须是你自己的，文风普通一点没关系。</p>
-<div class="src-line"><span class="s">Noahpinion</span><span>读了约一半</span><span>12-31</span><a href="https://www.noahpinion.blog/p/let-people-write-with-ai">原文 →</a></div>
+<div class="brief" style="--fc: var(--f-eng)">
+<h4><a href="https://www.infoq.cn/article/kEKqctkW7Yy80g924VkL">Honeycomb 的云账单最多降了 56%：原来钱花在了「等」上</a></h4>
+<p><span class="verdict">先弄清为什么付钱，再谈优化。</span>这家监控公司一直用按时长计费的云函数，后来发现程序大半时间在等数据，在欧洲，处理器只用了约四成。换更便宜的处理器没用，因为付的是等待的钱。他们改成一台机器同时跑最多 16 个任务，一个在等，另一个在算。但新办法按整台机器收费，闲着也付钱，最初利用率只有一成多，几乎没省下来，后来压缩机器数才见效。小项目不必学它，按次付费反而划算。</p>
+<div class="src-line"><span class="s">InfoQ 中文</span><span>01-01</span><a href="https://www.infoq.cn/article/kEKqctkW7Yy80g924VkL">原文 →</a></div>
 </div>
 
 </div>
@@ -664,48 +661,45 @@ a:focus-visible, :focus-visible { outline: 2px solid var(--accent); outline-offs
 <section>
 <div class="sec-head"><h2>一眼带过</h2><span class="count">10 条 · 标题即可</span></div>
 <ul class="skim">
-<li><span class="tag" style="--fc: var(--f-eng)">电机</span><a href="https://feng.ifeng.com/c/8zIha0Bjuys">稀土违规处罚有了可计算的标准，1 到 11 月永磁体出口增长 16.3%；电机里的磁钢价格要留意</a><span class="m">基金软文，只取事实</span></li>
-<li><span class="tag" style="--fc: var(--f-eng)">工程</span><a href="https://www.brendangregg.com/blog//2026-12-29/performance-prompts.html">性能专家 Brendan Gregg 分享让 AI 查程序为什么慢的提示词</a><span class="m">HN 254 分 · 正文未抓到</span></li>
-<li><span class="tag" style="--fc: var(--f-eng)">工程</span><a href="https://f-droid.org/packages/org.chromium.chrome.fdroid/">开源浏览器 Chromium 上架安卓应用商店 F-Droid</a><span class="m">HN 239 分 / 73 评论</span></li>
-<li><span class="tag" style="--fc: var(--f-ai)">AI</span><a href="https://github.com/sunmodza/picgrep">Picgrep：在电脑里按内容搜图片，比如「沙发上有两只猫、没有狗」</a><span class="m">HN 191 分 · 仅看标题</span></li>
-<li><span class="tag" style="--fc: var(--f-ai)">AI</span><a href="https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg">Tiiny 公开 40 亿参数编程小模型的全部训练流程，成绩与微软同类相当</a><span class="m">InfoQ 中文</span></li>
-<li><span class="tag" style="--fc: var(--f-sec)">政策</span><a href="https://thezvi.substack.com/p/ai-201-deepmind-hacked">Zvi 周报：美国众议院 2 月 9 日办 AI 听证会，五大 AI 公司的掌门人被点名到场</a><span class="m">立场偏 AI 安全</span></li>
-<li><span class="tag" style="--fc: var(--f-ai)">AI</span><a href="https://www.ifanr.com/1705951">微信聊天记录云备份提前曝光，目前已无法正常使用，别为它清空手机</a><span class="m">爱范儿</span></li>
-<li><span class="tag" style="--fc: var(--f-biz)">创业</span><a href="https://levels.io/french-founders-prefer-not-spending">Pieter Levels：法国创始人账面有钱却不敢花，分红到手要交掉 50% 到 60% 的税</a><span class="m">个人观察，税率未核实</span></li>
-<li><span class="tag" style="--fc: var(--f-macro)">宏观</span><a href="https://www.tmtpost.com/8259736.html">钛媒体 2027 年 12 个判断：智慧越来越便宜，钱越来越贵；美国利率已升到 4% 至 4.25%</a><span class="m">观点文章</span></li>
-<li><span class="tag" style="--fc: var(--f-macro)">宏观</span><a href="https://www.huxiu.com/article/4918988.html">日本机床前 11 个月订单 2.07 万亿日元，提前刷新全年纪录，工厂扩产还在继续</a><span class="m">虎嗅 · 仅摘要</span></li>
+<li><span class="tag" style="--fc: var(--f-eng)">工程</span><a href="https://charemza.name/blog/posts/development/tips/subdomains-of-localhost/">本地开发小技巧：「任意名字.localhost」自动指向本机，浏览器还当它是安全网站</a><span class="m">HN 723 分 / 156 评论</span></li>
+<li><span class="tag" style="--fc: var(--f-ai)">AI</span><a href="https://microsoft.github.io/TRELLIS.3/">微软 TRELLIS.3：看图生成 3D 模型，还能只改其中一块，比如单独重做杯子把手</a><span class="m">HN 366 分 / 125 评论</span></li>
+<li><span class="tag" style="--fc: var(--f-eng)">工程</span><a href="https://simonwillison.net/2026/Dec/31/unkernel/">unkernel：把真正的 Linux 内核搬进浏览器，也能当隔离环境跑不放心的代码</a><span class="m">Simon Willison</span></li>
+<li><span class="tag" style="--fc: var(--f-eng)">工程</span><a href="https://ignorethecode.net/blog/2026/12/30/the_mac_i_want_is_linux/">一位 90 年代起的 Mac 老用户改用 Linux：新系统毛病太多</a><span class="m">Lobsters</span></li>
+<li><span class="tag" style="--fc: var(--f-ai)">AI</span><a href="https://thezvi.substack.com/p/i-tip-my-hat-to-the-new-constitution">Zvi 评 Claude 新版行为准则：总体更好，但不赞成完全禁止 AI 擅自举报</a><span class="m">涉及 Anthropic · 读了约一半</span></li>
+<li><span class="tag" style="--fc: var(--f-biz)">创业</span><a href="https://levels.io/europe-exit-taxes-stop-migration">Pieter Levels：欧洲的「离境税」会让创业者想走也走不了</a><span class="m">个人观点</span></li>
+<li><span class="tag" style="--fc: var(--f-biz)">硬件</span><a href="http://www.geekpark.net/news/376244">智能戒指 Oura 重新递交上市文件，三个月前曾在敲钟前叫停</a><span class="m">极客公园</span></li>
+<li><span class="tag" style="--fc: var(--f-macro)">宏观</span><a href="https://www.tmtpost.com/8260083.html">零跑去年卖了 100.3 万辆车，约四分之一出口；鸿蒙智行下滑约 19%</a><span class="m">钛媒体</span></li>
+<li><span class="tag" style="--fc: var(--f-macro)">宏观</span><a href="https://marginalrevolution.com/marginalrevolution/2027/01/bringing-in-the-new-year-with-a-boom.html">美国解除 54 年的民用超音速飞行禁令，改为限制噪音</a><span class="m">Marginal Revolution</span></li>
+<li><span class="tag" style="--fc: var(--f-macro)">宏观</span><a href="https://marginalrevolution.com/marginalrevolution/2027/01/self-selection-and-the-diminishing-returns-from-research.html">论文：美国科研效率下滑，很大一部分是因为科研队伍扩得太快、平均水平被拉低</a><span class="m">只有摘要</span></li>
 </ul>
 </section>
 
 <section>
 <div class="sec-head"><h2>今天可以做的一件事</h2><span class="count">对准：找到第一批用户</span></div>
 <div class="todo">
-<p class="what">趁假期做一页 IPCAST 报价对照表，节后第一个工作日打给本地联通和电信的政企客户经理。</p>
-<p><b>表怎么做：</b>左边抄古雷港中学清单里的品名和单价：网络音箱 1,684 元、终端软件 1,200 元、网络功放 3,102 元、广播话筒 4,062 元。右边填 IPCAST 对应的型号和价格。空着的格子，就是你要外购的部分。</p>
-<p><b>电话里说什么：</b>「漳州联通去年拿了一个 153 万的校园广播。你们这边有类似项目吗？设备我来供，你先拿一套去试。」只求约一次见面，不求当场成交。</p>
-<p><b>为什么是现在：</b>两天里看到的两个福建项目，古雷港和笏石，都是运营商经手。年初正是他们排全年项目的时候（这一点是我的推断）。</p>
-<p><b>另外提醒：</b>昨天说的小红书众筹，报名 1 月 5 日截止，还剩 4 天。如果训练器的提案笔记还没发，先发那个，它过期不候。平台抽成比例至今没查到，报名前问清楚。</p>
+<p class="what">用样机拍一段「三个测试」的视频，赶在 1 月 5 日前作为提案笔记发到小红书。</p>
+<p><b>拍什么：</b>照着头条里那台德国在售机器的三个毛病拍。一，举到一半停两秒，重量不乱跳。二，卸力时左右同时松开。三，十厘米的短动作也能计数。先自己测，做不到的就别拍，改拍你做得最好的一项。</p>
+<p><b>怎么写：</b>开头一句「一个人在家，怎么安全做离心训练？」结尾问「你练力量时，最怕器械出什么问题？」评论里认真回答的人，就是第一批用户名单。</p>
+<p><b>为什么是现在：</b>小红书首期众筹只剩 3 天报名，专找还没量产的科技硬件。话题是「向明天提案」，合规的笔记有 10 万到 50 万流量助推。发笔记不等于报名众筹，正式项目另外要交原型和测试记录。</p>
+<p><b>先别答应的：</b>入选要求大陆独家首发，三个月内别处不能卖得更便宜。今天又查了一遍，平台抽成比例仍然没有公开，问清楚再签。<a href="https://www.stcn.com/article/detail/4391655.html">规则报道 →</a></p>
 </div>
 </section>
 
 <section>
 <div class="sec-head"><h2>今天扔掉了什么</h2><span class="count">用于校准筛选器</span></div>
 <div class="note">
-<p>元旦前一天，素材偏少。101 条里用了 44 条（同一件事的多篇报道合并写），扔掉 57 条。如果你觉得某类不该扔，告诉我，我改筛选规则：</p>
+<p>元旦当天，素材比平时少。70 条里用了 36 条（同一件事的多篇报道合并写），扔掉 34 条。如果你觉得某类不该扔，告诉我，我改筛选规则：</p>
 <ul>
-<li><b>国内 · 生活和消费</b>：10 条。泡泡玛特开食品店、神户游记、舒马赫的布加迪、越野赛充电线争议等。</li>
-<li><b>国内 · 公司财报、并购、股市</b>：9 条。山鹰国际退市、本田在印度、日本寿险浮亏等。</li>
-<li><b>国内 · 厂商稿和产品体验</b>：7 条。视频模型两条、华为辅助驾驶、龙蜥操作系统等。</li>
-<li><b>国内 · 行业综述和观点</b>：6 条。算力网络、即时零售、机器人触觉、腾讯年终评论等。</li>
-<li><b>国内 · 备案数字和产业文件</b>：6 条。北京、广东的 AI 备案数量四条，钢铁标准和通信网建设各一条。</li>
-<li><b>国内 · 已报道过</b>：1 条。匿名数学证明，前天的日报讲过。</li>
-<li><b>电机专栏 · 噪音</b>：6 条。同一场湖北登高活动就占了 5 条，另一条是宁夏的健身圈规划。</li>
-<li><b>需求信号 · 误中和软文</b>：7 条。卷帘门选型、减速机软文、股票资金流、俄乌战事、采购经理指数等。</li>
-<li><b>海外 · 与四个领域无关</b>：5 条。Marginal Revolution 4 条，以及一篇打不开的反垃圾账号故事。</li>
+<li><b>国内 · 公司并购、投资和行业综述</b>：10 条。有研硅收购、英集芯并购、汤臣倍健投 AI、存储年终盘点、中煤项目、哈萨克斯坦光伏、量子计算、算力债券等。</li>
+<li><b>国内 · 其他</b>：5 条。昆明一个大模型备案、古巴咖啡史、影视推荐、亚马逊的 AI 调参工具、一篇英文新年信。</li>
+<li><b>需求信号 · 误中</b>：4 条。美国弗州网络攻击、宝马参数、电驱科普、内蒙古电视台发布会。</li>
+<li><b>电机专栏 · 噪音</b>：2 条。宁夏健身圈规划、德国手环榜单。</li>
+<li><b>宏观 · 链接汇编和闲谈</b>：6 条。Marginal Revolution 4 条，Net Interest 的读者问卷 1 条，Noahpinion 一篇谈台海军力的长文 1 条。</li>
+<li><b>AI · 节目回顾和语录</b>：2 条。</li>
+<li><b>社区 · 与四个领域关系不大</b>：5 条。陶氏化工污染调查（558 分，事情重要，但和你的决策无关）、2024 年的旧文、重庆胶片摄影、两个小工具。</li>
 </ul>
-<p style="margin-top:.7rem"><b>人物栏：</b>订阅的 16 位今天没有新文章，按规则不出现。Pieter Levels 的一篇放在「一眼带过」。</p>
-<p style="margin-top:.5rem"><b>抓取说明：</b>古雷港清单、招标列表和 UREVO，都是关键词之外补充检索来的。虎嗅的 5 篇正文全部抓取失败，只用了一篇的摘要。龙芯一条也只有摘要。Gym Nano 的欧洲价格来自搜索摘要，页面没能打开核实。</p>
-<p style="margin-top:.5rem"><b>关于立场：</b>这份日报由 Anthropic 的 Claude Opus 5.6 生成。今天有好几条直接涉及 Anthropic 或 OpenAI，都在正文里标明了。觉得写偏了请直说。</p>
+<p style="margin-top:.7rem"><b>抓取说明：</b>所有源都抓取成功。虎嗅 3 篇正文失败了 2 篇，富士康造车和算力债券因此没写。关节模组、永州成交公告、招标列表和 Anthropic 道歉的报道，都是关键词之外补充检索来的。Anthropic 的官方说明页没有直接打开，用的是转述它的报道。</p>
+<p style="margin-top:.5rem"><b>关于立场：</b>这份日报由 Anthropic 的 Claude Opus 5.6 生成。今天有四处直接涉及 Claude 或 Anthropic，都在正文里标明了。觉得写偏了请直说。</p>
 </div>
 </section>
 

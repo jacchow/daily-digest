@@ -284,12 +284,28 @@ p.compare b { color: var(--ink); }
 .todo p { margin: 0 0 .4rem; font-size: .93rem; color: var(--ink-soft); }
 .todo p:last-child { margin-bottom: 0; }
 
-/* ---------- 本周校准（仅周日） ---------- */
+/* ---------- 已存入借鉴库 ---------- */
+.saved {
+  display: inline-block; margin-left: .4rem; padding: 0 .35rem;
+  font-family: var(--mono); font-size: .62rem; letter-spacing: .04em;
+  color: var(--ink-faint); border: 1px dashed var(--rule); border-radius: 2px;
+  vertical-align: .1em; white-space: nowrap;
+}
+
+/* ---------- 上周复盘（仅周一） ---------- */
 .calib ol { margin: .3rem 0 0; padding-left: 1.3rem; }
 .calib li { margin-bottom: .55rem; font-size: .95rem; }
 .calib h4 { margin: 1.1rem 0 .3rem; font-size: .98rem; font-weight: 600; }
 .calib h4:first-child { margin-top: 0; }
 .calib .ask li { color: var(--ink); }
+.calib .ln {
+  display: inline-block; margin-right: .35rem; padding: 0 .3rem;
+  font-family: var(--mono); font-size: .62rem; color: var(--ink-faint);
+  border: 1px solid var(--rule); border-radius: 2px; vertical-align: .1em;
+}
+.calib .how { display: block; color: var(--ink-soft); font-size: .9rem; }
+.calib .again { font-family: var(--mono); font-size: .66rem; color: var(--f-biz); margin-left: .3rem; }
+.calib .pick { border-left: 3px solid var(--accent); padding: .3rem 0 .3rem .8rem; margin: .3rem 0 0; }
 
 @media (max-width: 430px) {
   .thread-item .th-head a { margin-left: 0; flex-basis: 100%; }
